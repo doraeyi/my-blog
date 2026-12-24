@@ -228,3 +228,19 @@
 	object-fit: contain;
 	object-position: left;
 }
+
+/* A few pages' own furniture */
+.date-stamp {
+	background: #ffc22e;
+	color: #2d1f00;
+}
+.toolset .tool-chip {
+	background: var(--cap-dish);
+	box-shadow:
+		0 0 0 1px var(--line),
+		0 4px 0 var(--cap-side);
+}
+.portrait {
+	background: var(--case);
+	box-shadow: 0 0.6rem 0 var(--case-edge);
+}

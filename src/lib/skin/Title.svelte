@@ -10,7 +10,7 @@
 	);
 </script>
 
-<h1 class="caps">
+<h1 class="caps" class:many={caps.length > 5}>
 	<span class="sr-only">{text}</span>
 	{#each caps as cap, i (i)}
 		<span class="kc" class:first={i === 0} style="--i: {Math.min(i, 12)}" aria-hidden="true"
@@ -28,6 +28,9 @@
 		view-transition-name: page-key;
 		width: fit-content;
 		max-width: 100%;
+	}
+	.many {
+		--k: clamp(2.7rem, 6.4vw, 4.6rem);
 	}
 	.kc {
 		display: block;

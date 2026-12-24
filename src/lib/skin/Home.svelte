@@ -202,12 +202,12 @@
 
 	<div class="case on-desk" bind:this={desk}>
 		<!-- The coiled cable, off the top of the desk -->
-		<svg class="cable" viewBox="0 0 300 520" aria-hidden="true">
+		<svg class="cable" viewBox="0 0 300 330" aria-hidden="true">
 			<path
-				d="M250 524V214c0-26-30-20-44-36{Array.from(
+				d="M250 334V214c0-26-30-20-44-36{Array.from(
 					{ length: 9 },
 					() => 'c-26-22-46 8-26 20s34-22 8-40'
-				).join('')}c-20-14-30-60-20-160"
+				).join('')}c-20-14-30-160-20-400"
 			/>
 		</svg>
 		{#each rows as row, r (r)}
