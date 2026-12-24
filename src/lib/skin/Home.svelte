@@ -19,15 +19,16 @@
 	let near = $state<Thing | null>(null);
 	let heap: Heap | undefined;
 
+	const flatShare = () => (box.clientWidth < 700 ? 0.44 : 0.36);
 	function layFlat() {
 		flat = true;
-		fit(box, 0.34);
+		fit(box, flatShare());
 	}
 
 	$effect(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			layFlat();
-			const ro = new ResizeObserver(() => fit(box, 0.34));
+			const ro = new ResizeObserver(() => fit(box, flatShare()));
 			ro.observe(box);
 			return () => ro.disconnect();
 		}
@@ -247,7 +248,8 @@
 	.shake {
 		position: absolute;
 		z-index: 30;
-		top: 1rem;
+		/* A leather tab sewn over the pocket's edge */
+		top: -1.45rem;
 		right: 2.6rem;
 		min-height: 2.9rem;
 		padding: 0 1.3rem;
@@ -273,7 +275,7 @@
 			min-height: 40rem;
 		}
 		.says {
-			padding: 3rem 1.25rem 1rem;
+			padding: 3rem 1.25rem 2rem;
 		}
 	}
 	@media (max-height: 560px) {

@@ -420,7 +420,7 @@
 		font-size: 11px;
 	}
 	:global(.small) .badge img {
-		height: 9.2em;
+		height: 8em;
 	}
 	:global(.small) .receipt :is(.cols, .row) {
 		font-size: 9.5px;
