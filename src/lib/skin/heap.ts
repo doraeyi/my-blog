@@ -73,11 +73,9 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	);
 
 	// Things settle roughly the right way up, so they can still be read.
-	// After a few seconds that stops, or a wedged one would fidget forever.
 	let age = 0;
 	let held: Constraint | null = null;
 	M.Events.on(engine, 'beforeUpdate', () => {
-		if (age > 8000) return;
 		for (const { body, turn } of items) {
 			if (held?.bodyB === body) continue;
 			const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
@@ -101,7 +99,8 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 		let dt = Math.min(48, last ? now - last : 16);
 		last = now;
 		age = held ? 0 : age + dt;
-		if (age > 12000) for (const { body } of items) M.Sleeping.set(body, true);
+		// By now it's settled; a wedged one would otherwise fidget forever.
+		if (age > 8000) for (const { body } of items) M.Sleeping.set(body, true);
 		for (; dt > 0; dt -= 8) M.Engine.update(engine, Math.min(8, dt));
 		for (const { body, w, h } of items) {
 			// Thrown clean out of the pocket: it comes back in from the top.
