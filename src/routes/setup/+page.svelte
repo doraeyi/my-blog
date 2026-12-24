@@ -1,5 +1,5 @@
 <script lang="ts">
-	import EmptyEvidence from '$lib/components/EmptyEvidence.svelte';
+	import EmptyState from '$lib/components/EmptyState.svelte';
 	import { fade } from 'svelte/transition';
 	import { tilt } from '$lib/actions/tilt';
 	import Seo from '$lib/components/Seo.svelte';
@@ -41,13 +41,13 @@
 	}
 </script>
 
-<Seo title="裝備清單" description="每天在用的硬體與工具。" />
+<Seo title="我的裝備" description="每天在用的硬體與工具。" />
 
 <div class="mx-auto max-w-5xl px-6 pb-16">
-	<PageHeader title="裝備清單" stamp="清點" description="每天在用的硬體與工具，一覽。" />
+	<PageHeader title="我的裝備" description="每天在用的硬體與工具，一覽。" />
 
 	{#if gear.length === 0}
-		<EmptyEvidence title="配備清單整理中" note="桌上的東西太多，還在一樣一樣登記。" tag="登記中" />
+		<EmptyState title="配備清單整理中" note="桌上的東西太多，還在一樣一樣登記。" />
 	{:else}
 		{#if onStand}
 			{@const wide = onStand.model?.kind === 'gpro-x-tkl'}
@@ -74,27 +74,27 @@
 							type="button"
 							onclick={() => (in3d = !in3d)}
 							aria-pressed={in3d}
-							class="absolute top-3 right-3 z-10 rounded-full border border-border-case bg-surface-alt/80 px-3 py-1 font-mono-hack text-[0.65rem] tracking-widest text-ink-muted backdrop-blur transition hover:text-ink"
+							class="absolute top-3 right-3 z-10 rounded-full border border-border-case bg-surface-alt/80 px-3 py-1 font-mono text-[0.65rem] tracking-widest text-ink-muted backdrop-blur transition hover:text-ink"
 						>
 							{in3d ? '看實拍' : '3D 模型'}
 						</button>
 					{/if}
 				</div>
 				<div class="flex flex-col justify-center gap-3 px-7 py-8">
-					<p class="font-mono-hack text-xs tracking-[0.3em] text-ink-muted">
-						EXHIBIT {String(standNo + 1).padStart(2, '0')}
+					<p class="font-mono text-xs tracking-[0.3em] text-ink-muted">
+						No. {String(standNo + 1).padStart(2, '0')}
 						<span class="opacity-60">/ {String(exhibits.length).padStart(2, '0')}</span>
 					</p>
 					{#key onStand}
 						<div class="flex flex-col gap-3" in:fade={{ duration: 250 }}>
 							<p class="font-display text-3xl text-ink sm:text-4xl">{onStand.name}</p>
 							{#if onStand.spec}
-								<p class="font-mono-hack text-sm text-ink-muted">{onStand.spec}</p>
+								<p class="font-mono text-sm text-ink-muted">{onStand.spec}</p>
 							{/if}
 							{#if onStand.note}
 								<p class="text-sm leading-relaxed text-ink-muted">{onStand.note}</p>
 							{/if}
-							<span class="date-stamp mt-2 self-start">已登記</span>
+							<span class="date-stamp mt-2 self-start">使用中</span>
 						</div>
 					{/key}
 					{#if exhibits.length > 1}
@@ -122,7 +122,7 @@
 						: 'border-border-case text-ink-muted hover:text-ink'}"
 				>
 					{tab.name === 'all' ? '全部' : tab.name}
-					<span class="font-mono-hack text-xs opacity-70">{tab.count}</span>
+					<span class="font-mono text-xs opacity-70">{tab.count}</span>
 				</button>
 			{/each}
 		</div>
@@ -156,7 +156,7 @@
 											<div class="min-w-0">
 												<p class="font-medium text-ink">{item.name}</p>
 												{#if item.spec}
-													<p class="mt-1 truncate font-mono-hack text-xs text-ink-muted">
+													<p class="mt-1 truncate font-mono text-xs text-ink-muted">
 														{item.spec}
 													</p>
 												{/if}
@@ -178,7 +178,7 @@
 								>
 									<p class="font-medium text-ink">{item.name}</p>
 									{#if item.spec}
-										<p class="mt-1 font-mono-hack text-xs text-ink-muted">{item.spec}</p>
+										<p class="mt-1 font-mono text-xs text-ink-muted">{item.spec}</p>
 									{/if}
 									{#if item.note}
 										<p class="mt-2 text-sm text-ink-muted">{item.note}</p>
@@ -197,11 +197,8 @@
 	.exhibit {
 		background: var(--color-surface-alt);
 	}
-	/* Evidence pedestal: a pool of light under the object, darker toward the edges. */
 	.stage {
-		background:
-			radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255, 238, 200, 0.16), transparent 70%),
-			linear-gradient(to bottom, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32));
+		background: var(--stage, var(--card-2));
 	}
 	.plinth {
 		position: absolute;

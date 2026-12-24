@@ -13,7 +13,7 @@
 	<h1 class="text-2xl font-bold text-ink">文章管理</h1>
 	<a
 		href={resolve('/admin/posts/new')}
-		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		<Plus class="size-4" />
 		新增文章
@@ -60,7 +60,7 @@
 					<input type="hidden" name="id" value={post.id} />
 					<button
 						type="submit"
-						class="flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600 dark:text-stamp-300 dark:hover:text-stamp-200"
+						class="dark:text-stamp-300 dark:hover:text-stamp-200 flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600"
 					>
 						<Trash2 class="size-3.5" /> 移除
 					</button>

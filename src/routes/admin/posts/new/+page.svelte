@@ -15,7 +15,7 @@
 			<select
 				name="kind"
 				required
-				class="ml-2 rounded-lg border border-border-case bg-surface px-2 py-1.5 text-ink"
+				class="ml-2 rounded-lg border border-border-case bg-surface py-1.5 pr-9 pl-2 text-ink"
 			>
 				<option value="article">技術文章</option>
 				<option value="mood">心情</option>
@@ -58,11 +58,11 @@
 	<MarkdownEditor />
 	<button
 		type="submit"
-		class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+		class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		建立
 	</button>
 </form>
 {#if form?.message}
-	<p class="mt-2 text-sm text-stamp-500 dark:text-stamp-300">{form.message}</p>
+	<p class="dark:text-stamp-300 mt-2 text-sm text-stamp-500">{form.message}</p>
 {/if}

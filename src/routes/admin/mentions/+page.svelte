@@ -35,7 +35,7 @@
 </p>
 
 {#if form && 'message' in form && form.message}
-	<p class="mt-4 rounded-lg border border-stamp-300 bg-stamp-50 px-3 py-2 text-sm text-stamp-600">
+	<p class="border-stamp-300 bg-stamp-50 mt-4 rounded-lg border px-3 py-2 text-sm text-stamp-600">
 		{form.message}
 	</p>
 {/if}
@@ -87,7 +87,7 @@
 					</span>
 				</div>
 				{#if m.excerpt}<p class="mt-1.5 line-clamp-2 text-xs text-ink-muted">…{m.excerpt}…</p>{/if}
-				<p class="mt-1 truncate font-mono-hack text-[11px] text-ink-muted">{m.source}</p>
+				<p class="mt-1 truncate font-mono text-[11px] text-ink-muted">{m.source}</p>
 			</li>
 		{/each}
 	</ul>

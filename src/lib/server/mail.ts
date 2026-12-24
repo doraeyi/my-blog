@@ -22,7 +22,7 @@ export function mailEnabled(): boolean {
 	return Boolean(env.RESEND_API_KEY) || dev;
 }
 
-const from = () => env.MAIL_FROM || 'Liam 偵探手記 <newsletter@doraeyi.com>';
+const from = () => env.MAIL_FROM || 'Liam 的部落格 <newsletter@doraeyi.com>';
 
 async function resend(path: string, body: unknown) {
 	const res = await fetch(`https://api.resend.com${path}`, {
@@ -86,7 +86,7 @@ export function layout(opts: {
 <body style="margin:0;background:#efe6cf;padding:32px 12px;font-family:-apple-system,'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif;color:#2c2118">
 <span style="display:none;max-height:0;overflow:hidden">${esc(opts.preheader)}</span>
 <div style="max-width:560px;margin:0 auto">
-<p style="margin:0 0 12px;font:12px/1 monospace;letter-spacing:3px;color:#8a6d45">LIAM 偵探手記 · CASE FILE</p>
+<p style="margin:0 0 12px;font:12px/1 monospace;letter-spacing:3px;color:#8a6d45">Liam 的部落格</p>
 <div style="background:#f8f1df;border-top:4px solid #b3362b;border-radius:4px;padding:28px 28px 24px;box-shadow:0 12px 30px -16px rgba(44,33,24,.45)">
 <h1 style="margin:0 0 14px;font-size:22px;line-height:1.4;color:#2c2118">${esc(opts.heading)}</h1>
 <div style="font-size:15px;line-height:1.8;color:#4a3925">${opts.body}</div>

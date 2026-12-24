@@ -54,7 +54,7 @@ export const actions: Actions = {
 		};
 		// All empty means "no report" — the project page falls back to the README only.
 		const empty = Object.values(report).every((v) => !v);
-		await projectsService.saveCaseReport(id, empty ? null : report);
+		await projectsService.saveProjectReport(id, empty ? null : report);
 		return { savedId: id };
 	},
 	remove: async ({ request }) => {

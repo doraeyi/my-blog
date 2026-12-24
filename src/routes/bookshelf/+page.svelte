@@ -1,5 +1,5 @@
 <script lang="ts">
-	import EmptyEvidence from '$lib/components/EmptyEvidence.svelte';
+	import EmptyState from '$lib/components/EmptyState.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import { reveal } from '$lib/actions/reveal';
@@ -47,20 +47,20 @@
 	};
 </script>
 
-<Seo title="參考卷宗" description="讀過、正在讀、想讀的書。" />
+<Seo title="書櫃" description="讀過、正在讀、想讀的書。" />
 
 <div class="mx-auto max-w-5xl px-6 pb-16">
-	<PageHeader title="參考卷宗" stamp="館藏" description="讀過的、正在讀的、還在清單上的。">
+	<PageHeader title="書櫃" description="讀過的、正在讀的、還在清單上的。">
 		{#if books.length}
-			<p class="font-mono-hack text-sm text-ink-muted">
-				館藏清點：{#each stats as st, i (st.label)}{i ? ' · ' : ''}{st.label}
+			<p class="font-mono text-sm text-ink-muted">
+				{#each stats as st, i (st.label)}{i ? ' · ' : ''}{st.label}
 					<span class="text-ink">{st.value}</span>{/each}
 			</p>
 		{/if}
 	</PageHeader>
 
 	{#if books.length === 0}
-		<EmptyEvidence title="書櫃還空著" note="書還在搬，下次來就會有了。" />
+		<EmptyState title="書櫃還空著" note="書還在搬，下次來就會有了。" />
 	{:else}
 		<div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center" use:reveal>
 			<label
@@ -117,7 +117,7 @@
 								class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/30 to-transparent"
 							></span>
 							<span
-								class="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[0.65rem] font-medium text-white {statusStyle[
+								class="absolute top-2 left-2 rounded-full px-2 py-0.5 text-[0.65rem] font-medium text-on-accent {statusStyle[
 									book.status
 								]}"
 							>

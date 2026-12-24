@@ -12,10 +12,9 @@
 <Seo title="#{data.tag}" description="標籤「{data.tag}」下的所有文章。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title={`#${data.tag}`} stamp="證物" description={`共 ${data.posts.length} 篇`}>
-		<a
-			href={resolve('/tags')}
-			class="font-mono-hack text-xs tracking-widest text-accent hover:underline">← 所有標籤</a
+	<PageHeader title={`#${data.tag}`} description={`共 ${data.posts.length} 篇`}>
+		<a href={resolve('/tags')} class="font-mono text-xs tracking-widest text-accent hover:underline"
+			>← 所有標籤</a
 		>
 	</PageHeader>
 
@@ -28,7 +27,7 @@
 					use:tilt
 					class="case-card block rounded-lg border border-border-case bg-surface p-5"
 				>
-					<p class="font-mono-hack text-xs tracking-widest text-accent">
+					<p class="font-mono text-xs tracking-widest text-accent">
 						{post.type} · {post.date.toLocaleDateString('zh-TW')}
 					</p>
 					<p class="mt-1 text-xl font-semibold text-ink">{post.title}</p>
