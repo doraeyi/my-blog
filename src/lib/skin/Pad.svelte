@@ -131,4 +131,23 @@
 			grid-column: span 3;
 		}
 	}
+	/* A tablet held upright has room to spare: bigger keys, four to a row. */
+	@media (min-width: 560px) and (min-height: 700px) {
+		.pad {
+			--cols: 4;
+			--u: 8.5rem;
+		}
+		.pad :global(.key) {
+			height: 8.5rem;
+		}
+		.wide {
+			grid-column: 1 / -1;
+		}
+		.wide :global(.key) {
+			height: 5.5rem;
+		}
+		.name {
+			font-size: 1.8rem;
+		}
+	}
 </style>
