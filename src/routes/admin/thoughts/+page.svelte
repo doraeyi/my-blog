@@ -9,7 +9,7 @@
 	let formEl: HTMLFormElement | undefined = $state();
 </script>
 
-<h1 class="text-2xl font-bold text-ink">碎念</h1>
+<h1 class="text-2xl font-bold text-ink">筆記</h1>
 <p class="mt-1 text-sm text-ink-muted">想到什麼寫什麼，送出就直接公開在 /thinking。</p>
 
 <form
@@ -47,7 +47,7 @@
 		{/if}
 		<button
 			type="submit"
-			class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+			class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 		>
 			發佈
 		</button>
@@ -55,7 +55,7 @@
 </form>
 
 {#if data.thoughts.length === 0}
-	<p class="mt-6 text-sm text-ink-muted">還沒有碎念。</p>
+	<p class="mt-6 text-sm text-ink-muted">還沒有筆記。</p>
 {/if}
 
 <ul class="mt-6 space-y-3">
@@ -71,7 +71,7 @@
 					<input type="hidden" name="id" value={t.id} />
 					<button
 						type="submit"
-						class="flex items-center gap-1 text-stamp-500 hover:text-stamp-600 dark:text-stamp-300"
+						class="dark:text-stamp-300 flex items-center gap-1 text-stamp-500 hover:text-stamp-600"
 					>
 						<Trash2 class="size-3.5" /> 刪除
 					</button>

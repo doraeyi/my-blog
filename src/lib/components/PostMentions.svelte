@@ -1,7 +1,6 @@
 <!--
 	"Mentioned elsewhere": pages on other sites (and friends' posts) that link to
-	this one, collected through Webmention. Each is a clipping pinned to the file,
-	with the sentence around the link quoted.
+	this one, collected through Webmention. The sentence around the link is quoted.
 -->
 <script lang="ts">
 	import Link2 from '@lucide/svelte/icons/link-2';
@@ -45,7 +44,7 @@
 	<section class="mt-12" aria-labelledby="mentions-title">
 		<h2 id="mentions-title" class="flex items-center gap-2 font-display text-lg text-ink">
 			<Link2 class="size-4 text-accent" /> 其他地方提到這篇
-			<span class="font-mono-hack text-xs text-ink-muted">{mentions.length}</span>
+			<span class="font-mono text-xs text-ink-muted">{mentions.length}</span>
 		</h2>
 
 		{#if likes.length}
@@ -125,7 +124,7 @@
 						href={m.source}
 						target="_blank"
 						rel="noopener nofollow ugc"
-						class="mt-2 block truncate font-mono-hack text-xs text-stamp-600 hover:underline"
+						class="mt-2 block truncate font-mono text-xs text-stamp-600 hover:underline"
 					>
 						{m.title ?? host(m.source)} ↗
 					</a>

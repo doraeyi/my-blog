@@ -8,7 +8,7 @@ export async function list(limit?: number) {
 
 export async function create(input: { body: string; linkUrl?: string | null }) {
 	const body = input.body.trim();
-	if (!body) throw new Error('碎念不能是空的');
+	if (!body) throw new Error('筆記不能是空的');
 	const linkUrl = input.linkUrl?.trim() || null;
 	if (linkUrl && !/^https?:\/\//i.test(linkUrl))
 		throw new Error('連結要以 http:// 或 https:// 開頭');

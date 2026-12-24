@@ -14,7 +14,7 @@
 <Seo title="標籤" description="依主題瀏覽所有文章。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="標籤" stamp="索引" description="依主題瀏覽所有文章。" />
+	<PageHeader title="標籤" description="依主題瀏覽所有文章。" />
 
 	{#if data.tags.length === 0}
 		<p class="mt-8 text-sm text-ink-muted">還沒有任何標籤。</p>
@@ -29,7 +29,7 @@
 						style="font-size: {0.85 + (count / max) * 0.5}rem"
 					>
 						#{tag}
-						<span class="font-mono-hack text-xs text-ink-muted">{count}</span>
+						<span class="font-mono text-xs text-ink-muted">{count}</span>
 					</a>
 				</li>
 			{/each}

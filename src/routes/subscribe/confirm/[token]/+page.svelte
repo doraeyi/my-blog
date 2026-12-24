@@ -13,14 +13,12 @@
 	{#if data.email}
 		<PageHeader
 			title="訂閱成功"
-			stamp="已登記"
 			description="之後有新文章會寄到 {data.email}。謝謝你願意收這些信。"
 		/>
 		<a href={resolve('/blog')} class="text-sm text-accent hover:underline">先去翻翻文章 →</a>
 	{:else}
 		<PageHeader
 			title="連結失效了"
-			stamp="作廢"
 			description="這個確認連結找不到對應的訂閱，可能已經取消過了。可以重新訂閱一次。"
 		/>
 		<a href={resolve('/subscribe')} class="text-sm text-accent hover:underline">重新訂閱 →</a>

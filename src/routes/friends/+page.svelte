@@ -1,9 +1,7 @@
 <script lang="ts">
-	import EmptyEvidence from '$lib/components/EmptyEvidence.svelte';
+	import EmptyState from '$lib/components/EmptyState.svelte';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { pinned } from '$lib/actions/pinned';
-	import PinString from '$lib/components/PinString.svelte';
 	import { page } from '$app/state';
 	import Seo from '$lib/components/Seo.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
@@ -103,14 +101,14 @@
 		'站點能正常瀏覽，有原創內容（轉貼站、純廣告、SEO 農場就不交換了）。',
 		'HTTPS、有自己的網域（免費子網域也可以）。',
 		'先在你站上掛本站連結；填了友鏈頁，系統會自動確認，審核會快很多。',
-		'掛上之後每 3 小時巡一次：連不上超過 3 天會先移到「失聯檔案」，恢復了就自動回來。'
+		'掛上之後每 3 小時巡一次：連不上超過 3 天會先移到「暫時連不上」，恢復了就自動回來。'
 	];
 
 	const input =
 		'mt-1 w-full rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/40 focus:outline-none';
 </script>
 
-<Seo title="線人名單" description="友鏈：在網海裡看見彼此。還有朋友們最近寫的文章。" />
+<Seo title="友站" description="友鏈：在網海裡看見彼此。還有朋友們最近寫的文章。" />
 
 {#snippet face(f: { name: string; avatar: string | null }, size = 'size-12')}
 	<span
@@ -134,8 +132,8 @@
 {#snippet friendCard(f: Friend, i: number)}
 	{@const s = signal(f)}
 	<article
-		use:pinned={{ delay: Math.min(i, 8) * 90, tilt: [-1.1, 0.7, -0.4, 1][i % 4] }}
-		class="informant group flex h-full flex-col rounded-[3px] p-4 pt-5"
+		use:reveal={{ delay: Math.min(i, 8) * 90, y: 12 }}
+		class="friend index-card group flex h-full flex-col rounded-md p-4"
 	>
 		<div class="flex items-start gap-3">
 			<span class="relative">
@@ -152,7 +150,7 @@
 						>{f.name}</a
 					>
 				</h3>
-				<p class="mt-0.5 flex items-center gap-2 font-mono-hack text-[11px] text-ink-muted">
+				<p class="mt-0.5 flex items-center gap-2 font-mono text-[11px] text-ink-muted">
 					<span class="truncate">{host(f.url)}</span>
 					{#if f.backlinkOk}
 						<span
@@ -176,7 +174,7 @@
 			>
 				<span class="shrink-0 text-accent">最近</span>
 				<span class="min-w-0 flex-1 truncate">{f.latest.title}</span>
-				<time class="shrink-0 font-mono-hack" datetime={f.latest.publishedAt.toISOString()}
+				<time class="shrink-0 font-mono" datetime={f.latest.publishedAt.toISOString()}
 					>{mmdd(f.latest.publishedAt)}</time
 				>
 			</a>
@@ -187,13 +185,12 @@
 
 <div class="mx-auto max-w-5xl px-6 pb-16">
 	<PageHeader
-		title="線人名單"
-		stamp="機密"
+		title="友站"
 		description="散落在網路各處的朋友。友鏈對我來說，是「我在這片網海裡看見了你，幫你掛個牌子」。"
 	>
-		<dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 font-mono-hack text-xs text-ink-muted">
+		<dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-ink-muted">
 			<div>
-				<dt class="inline">線人</dt>
+				<dt class="inline">朋友</dt>
 				<dd class="inline text-base text-ink">{active.length}</dd>
 			</div>
 			<div>
@@ -210,7 +207,7 @@
 	<div class="flex flex-wrap items-center gap-2" use:reveal={{ delay: 60 }}>
 		<a
 			href={resolve('/friends/circle')}
-			class="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-sm text-white transition hover:bg-accent-strong"
+			class="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-sm text-on-accent transition hover:bg-accent-strong"
 		>
 			看看朋友們最近寫了什麼 <ArrowRight class="size-4" />
 		</a>
@@ -258,21 +255,21 @@
 	<section class="mt-6" use:reveal={{ delay: 80 }}>
 		<h2 class="sr-only">目前的朋友</h2>
 		{#if shown.length === 0}
-			<EmptyEvidence title="還沒有人，這裡空著" note="歡迎成為第一個。" tag="線人" />
+			<EmptyState title="還沒有人，這裡空著" note="歡迎成為第一個。" />
 		{:else}
-			<PinString>
+			<div>
 				<ul class="grid gap-x-5 gap-y-9 pt-2 sm:grid-cols-2 lg:grid-cols-3">
 					{#each shown as f, i (f.id)}
 						<li class="min-w-0">{@render friendCard(f, i)}</li>
 					{/each}
 				</ul>
-			</PinString>
+			</div>
 		{/if}
 	</section>
 
 	{#if lost.length}
 		<section class="mt-12" use:reveal={{ delay: 80 }}>
-			<h2 class="section-title">失聯檔案</h2>
+			<h2 class="section-title">暫時連不上</h2>
 			<p class="mt-1 text-sm text-ink-muted">這幾位最近連不上。恢復之後會自動回到名單。</p>
 			<ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{#each lost as f (f.id)}
@@ -282,7 +279,7 @@
 						{@render face(f, 'size-10')}
 						<div class="min-w-0">
 							<p class="truncate text-sm text-ink">{f.name}</p>
-							<p class="truncate font-mono-hack text-[11px] text-ink-muted">{host(f.url)}</p>
+							<p class="truncate font-mono text-[11px] text-ink-muted">{host(f.url)}</p>
 						</div>
 						<span class="date-stamp absolute top-2 right-3">失聯</span>
 					</li>
@@ -300,7 +297,7 @@
 			<button
 				type="button"
 				onclick={() => (applyClicked = true)}
-				class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent px-4 py-1.5 text-sm text-accent transition hover:bg-accent hover:text-white"
+				class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent px-4 py-1.5 text-sm text-accent transition hover:bg-accent hover:text-on-accent"
 			>
 				填寫申請
 			</button>
@@ -323,7 +320,7 @@
 							複製{/if}
 					</button>
 				</div>
-				<dl class="mt-4 space-y-2 font-mono-hack text-sm">
+				<dl class="mt-4 space-y-2 font-mono text-sm">
 					{#each card as [k, v] (k)}
 						<div class="flex gap-3">
 							<dt class="w-10 shrink-0 text-ink-muted">{k}</dt>
@@ -457,7 +454,7 @@
 							<button
 								type="submit"
 								disabled={sending}
-								class="shrink-0 rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition hover:bg-accent-strong disabled:opacity-60"
+								class="shrink-0 rounded-lg bg-accent px-5 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong disabled:opacity-60"
 							>
 								{sending ? '送出中…' : '送出申請'}
 							</button>
@@ -465,7 +462,7 @@
 					</form>
 
 					<aside aria-label="卡片預覽">
-						<p class="mb-2 font-mono-hack text-xs tracking-widest text-ink-muted">
+						<p class="mb-2 font-mono text-xs tracking-widest text-ink-muted">
 							PREVIEW · 掛上去長這樣
 						</p>
 						<div class="rounded-2xl border border-border-case bg-surface-alt/70 p-4">
@@ -487,7 +484,7 @@
 								</span>
 								<div class="min-w-0">
 									<p class="truncate font-medium text-ink">{app.name || '你的網站'}</p>
-									<p class="truncate font-mono-hack text-[11px] text-ink-muted">
+									<p class="truncate font-mono text-[11px] text-ink-muted">
 										{host(app.url) || 'example.com'}
 									</p>
 								</div>
@@ -517,27 +514,3 @@
 		</div>
 	{/if}
 </div>
-
-<style>
-	/* An informant's card, pinned up: an index card with a faint ruled head. */
-	.informant {
-		border: 1px solid rgb(60 40 20 / 0.1);
-		background:
-			linear-gradient(
-				180deg,
-				transparent 2.6rem,
-				rgb(179 38 30 / 0.18) 2.6rem 2.66rem,
-				transparent 0
-			),
-			linear-gradient(180deg, rgb(255 255 255 / 0.6), transparent 45%), #fffcf5;
-		box-shadow:
-			0 1px 2px rgb(40 25 10 / 0.08),
-			0 12px 26px -14px rgb(40 25 10 / 0.36);
-	}
-	.informant:hover {
-		box-shadow:
-			0 1px 2px rgb(40 25 10 / 0.08),
-			0 26px 44px -18px rgb(40 25 10 / 0.46),
-			0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
-	}
-</style>

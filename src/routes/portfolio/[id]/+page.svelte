@@ -5,7 +5,7 @@
 	import { reveal } from '$lib/actions/reveal';
 	import ReadingSidebar from '$lib/components/ReadingSidebar.svelte';
 	import ContributionGraph from '$lib/components/ContributionGraph.svelte';
-	import CaseReport from '$lib/components/CaseReport.svelte';
+	import ProjectReport from '$lib/components/ProjectReport.svelte';
 	import Star from '@lucide/svelte/icons/star';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import type { ActionData, PageData } from './$types';
@@ -55,9 +55,9 @@
 			{/if}
 
 			{#if data.report}
-				<CaseReport {...data.report} />
+				<ProjectReport {...data.report} />
 				{#if data.project.readmeHtml}
-					<h2 class="section-title mt-10">附件：README</h2>
+					<h2 class="mt-10 section-title">README</h2>
 				{/if}
 			{/if}
 
