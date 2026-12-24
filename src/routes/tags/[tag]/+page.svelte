@@ -13,9 +13,8 @@
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
 	<PageHeader title={`#${data.tag}`} description={`共 ${data.posts.length} 篇`}>
-		<a
-			href={resolve('/tags')}
-			class="font-mono text-xs tracking-widest text-accent hover:underline">← 所有標籤</a
+		<a href={resolve('/tags')} class="font-mono text-xs tracking-widest text-accent hover:underline"
+			>← 所有標籤</a
 		>
 	</PageHeader>
 

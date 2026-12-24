@@ -197,11 +197,8 @@
 	.exhibit {
 		background: var(--color-surface-alt);
 	}
-	/* Evidence pedestal: a pool of light under the object, darker toward the edges. */
 	.stage {
-		background:
-			radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255, 238, 200, 0.16), transparent 70%),
-			linear-gradient(to bottom, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32));
+		background: var(--stage, var(--card-2));
 	}
 	.plinth {
 		position: absolute;

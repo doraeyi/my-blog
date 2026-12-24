@@ -60,14 +60,14 @@
 
 	{#if a.status === 'rejected' && a.reviewNote}
 		<p
-			class="mt-4 rounded-xl border border-stamp-300/60 bg-stamp-50/60 p-4 text-sm text-stamp-700 dark:bg-transparent dark:text-stamp-300"
+			class="border-stamp-300/60 bg-stamp-50/60 text-stamp-700 dark:text-stamp-300 mt-4 rounded-xl border p-4 text-sm dark:bg-transparent"
 		>
 			理由：{a.reviewNote}
 		</p>
 	{/if}
 
 	{#if a.status !== 'rejected'}
-		<h2 class="section-title mt-10">自動檢查</h2>
+		<h2 class="mt-10 section-title">自動檢查</h2>
 		{#if !a.checkedAt}
 			<p class="mt-2 text-sm text-ink-muted">還在檢查，過幾分鐘再重新整理看看。</p>
 		{:else}

@@ -1,7 +1,6 @@
 <!--
 	"Mentioned elsewhere": pages on other sites (and friends' posts) that link to
-	this one, collected through Webmention. Each is a clipping pinned to the file,
-	with the sentence around the link quoted.
+	this one, collected through Webmention. The sentence around the link is quoted.
 -->
 <script lang="ts">
 	import Link2 from '@lucide/svelte/icons/link-2';

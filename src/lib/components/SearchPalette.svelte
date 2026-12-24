@@ -142,7 +142,7 @@
 					class="h-14 w-full border-0 bg-transparent p-0 text-base text-ink placeholder:text-ink-muted/70 focus:ring-0 focus:outline-none"
 				/>
 				<kbd
-					class="hidden rounded border border-border-case px-1.5 py-0.5  text-[0.65rem] text-ink-muted sm:block"
+					class="hidden rounded border border-border-case px-1.5 py-0.5 text-[0.65rem] text-ink-muted sm:block"
 					>ESC</kbd
 				>
 			</div>
@@ -169,8 +169,7 @@
 								class="hit flex w-full items-start gap-3 rounded-sm px-3 py-2.5 text-left"
 								class:is-active={i === active}
 							>
-								<span class="kind mt-0.5 shrink-0 px-1.5 py-0.5  text-[0.65rem]"
-									>{hit.doc.type}</span
+								<span class="kind mt-0.5 shrink-0 px-1.5 py-0.5 text-[0.65rem]">{hit.doc.type}</span
 								>
 								<span class="min-w-0 flex-1">
 									<span class="block truncate text-sm font-medium text-ink">

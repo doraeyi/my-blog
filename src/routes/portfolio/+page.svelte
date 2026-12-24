@@ -28,9 +28,7 @@
 				use:reveal={{ delay: (index % 3) * 110, y: 12 }}
 			>
 				<span class="project-no font-mono">No. {String(index + 1).padStart(2, '0')}</span>
-				<span class="owner font-mono"
-					><FolderGit2 class="size-3.5" />{project.githubOwner}</span
-				>
+				<span class="owner font-mono"><FolderGit2 class="size-3.5" />{project.githubOwner}</span>
 				<h2 class="project-title font-display">
 					<span class="ink-line">{project.githubRepo}</span>
 				</h2>

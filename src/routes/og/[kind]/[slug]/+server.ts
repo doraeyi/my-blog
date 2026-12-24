@@ -6,7 +6,13 @@ import { formatDate, readingMinutes } from '$lib/format';
 
 const kinds = new Set<string>(['blog', 'article', 'mood']);
 
-const OG_KIND: Record<string, string> = { blog: '文章', articles: '技術文章', article: '技術文章', moods: '心情', mood: '心情' };
+const OG_KIND: Record<string, string> = {
+	blog: '長文',
+	articles: '技術文章',
+	article: '技術文章',
+	moods: '心情',
+	mood: '心情'
+};
 
 export const GET: RequestHandler = async ({ params }) => {
 	if (!kinds.has(params.kind)) throw error(404);

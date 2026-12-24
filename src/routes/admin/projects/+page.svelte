@@ -42,7 +42,7 @@
 	</button>
 </form>
 {#if form?.message}
-	<p class="mt-2 text-sm text-stamp-500 dark:text-stamp-300">{form.message}</p>
+	<p class="dark:text-stamp-300 mt-2 text-sm text-stamp-500">{form.message}</p>
 {/if}
 
 {#if data.projects.length === 0}
@@ -90,7 +90,7 @@
 					<input type="hidden" name="id" value={project.id} />
 					<button
 						type="submit"
-						class="flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600 dark:text-stamp-300 dark:hover:text-stamp-200"
+						class="dark:text-stamp-300 dark:hover:text-stamp-200 flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600"
 					>
 						<Trash2 class="size-3.5" /> 移除
 					</button>

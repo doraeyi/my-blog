@@ -77,9 +77,7 @@
 		class="rounded-md border border-border-case bg-surface/70 p-5 backdrop-blur-sm"
 	>
 		<div class="flex flex-wrap items-baseline justify-between gap-2">
-			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">
-				每天寫了什麼
-			</h2>
+			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">每天寫了什麼</h2>
 			<p class="font-mono text-xs text-ink-muted">
 				一年內 {data.days.filter((d) => d.posts || d.thoughts).length} 天有紀錄 · 最長連續 {data
 					.streak.longest} 週
@@ -104,9 +102,7 @@
 				onpointerleave={() => (hovered = null)}
 			>
 				{#each monthLabels as label, i (i)}
-					<span class="h-4 font-mono text-[10px] whitespace-nowrap text-ink-muted"
-						>{label}</span
-					>
+					<span class="h-4 font-mono text-[10px] whitespace-nowrap text-ink-muted">{label}</span>
 				{/each}
 				{#each weeks as week, wi (week[0].date)}
 					<div class="grid gap-[3px]" style="grid-column: {wi + 1}; grid-row: 2">
@@ -160,9 +156,7 @@
 			use:reveal
 			class="rounded-md border border-border-case bg-surface/70 p-5 backdrop-blur-sm"
 		>
-			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">
-				每月篇數
-			</h2>
+			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">每月篇數</h2>
 			<ol class="mt-5 flex h-40 items-end gap-1.5">
 				{#each data.months as m (m.label)}
 					<li class="flex h-full flex-1 flex-col items-center justify-end gap-1">
@@ -187,9 +181,7 @@
 			use:reveal={{ delay: 80 }}
 			class="rounded-md border border-border-case bg-surface/70 p-5 backdrop-blur-sm"
 		>
-			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">
-				最常寫的主題
-			</h2>
+			<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">最常寫的主題</h2>
 			<ul class="mt-5 flex flex-wrap gap-2">
 				{#each data.tags as t (t.tag)}
 					<li>
@@ -208,9 +200,7 @@
 
 	<!-- ── Records ── -->
 	<section class="mt-10">
-		<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">
-			紀錄保持人
-		</h2>
+		<h2 class="font-mono text-xs tracking-[0.3em] text-ink-muted uppercase">紀錄保持人</h2>
 		<div class="mt-4 grid gap-4 sm:grid-cols-3">
 			{#each [{ label: '最長的一篇', r: data.records.longest, unit: (n: number) => wordCountLabel(n) }, { label: '最多人讀', r: data.records.mostRead, unit: (n: number) => `${n.toLocaleString()} 次` }, { label: '最新發布', r: data.records.latest, unit: () => '' }] as item, i (item.label)}
 				{#if item.r}

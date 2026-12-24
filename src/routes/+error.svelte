@@ -11,7 +11,9 @@
 
 	const missing = $derived(page.status === 404);
 	const message = $derived(
-		missing ? '這一頁不在這裡。可能搬走了、改名了，或是網址少打一個字。' : (page.error?.message ?? '')
+		missing
+			? '這一頁不在這裡。可能搬走了、改名了，或是網址少打一個字。'
+			: (page.error?.message ?? '')
 	);
 </script>
 

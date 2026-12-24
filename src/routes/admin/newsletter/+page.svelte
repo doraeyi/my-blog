@@ -29,7 +29,7 @@
 	</p>
 {/if}
 {#if form && 'message' in form && form.message}
-	<p class="mt-4 rounded-lg border border-stamp-300 bg-stamp-50 px-3 py-2 text-sm text-stamp-600">
+	<p class="border-stamp-300 bg-stamp-50 mt-4 rounded-lg border px-3 py-2 text-sm text-stamp-600">
 		{form.message}
 	</p>
 {:else if form && 'notice' in form && form.notice}

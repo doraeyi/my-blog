@@ -83,8 +83,7 @@
 	<p class="text-right text-sm">
 		<a
 			href={resolve('/about')}
-			class="text-ink-muted underline-offset-4 hover:text-accent hover:underline"
-			>中文版關於我 →</a
+			class="text-ink-muted underline-offset-4 hover:text-accent hover:underline">中文版關於我 →</a
 		>
 	</p>
 
@@ -100,8 +99,8 @@
 				animation, the feel of a card, whether colours still hold up in dark mode.
 			</p>
 			<p>
-				This site is my workbench. The page transitions, the homepage and the
-				post map were all built by hand — no templates.
+				This site is my workbench. The page transitions, the homepage and the post map were all
+				built by hand — no templates.
 			</p>
 		</div>
 

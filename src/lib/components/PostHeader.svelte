@@ -19,7 +19,7 @@
 		tags?: string[];
 	} = $props();
 
-	const kindLabel = { blog: '文章', article: '技術文章', mood: '心情' } as const;
+	const kindLabel = { blog: '長文', article: '技術文章', mood: '心情' } as const;
 </script>
 
 <header class="post-head kind-{kind}">

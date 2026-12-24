@@ -114,7 +114,7 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 		height: 630,
 		fonts: [
 			{ name: 'Noto Sans TC', data: sans, weight: 400, style: 'normal' },
-			{ name: 'Noto Sans TC', data: sansBold, weight: 900, style: 'normal' },
+			{ name: 'Noto Sans TC', data: sansBold, weight: 900, style: 'normal' }
 		]
 	});
 	const png = new Resvg(svg).render().asPng();

@@ -72,7 +72,6 @@ a:focus-visible .ink-line {
 	background-size: 100% 1.5px;
 }
 
-
 /* A card you can open: it lifts on hover. */
 .case-card {
 	box-shadow: var(--shadow);
@@ -325,6 +324,17 @@ html {
 	line-height: 1.4;
 	white-space: nowrap;
 }
+/* Headings always take the display weight; the old typewriter labels read as text. */
+.font-display {
+	font-weight: var(--display-weight);
+}
+.page .font-mono:not(pre, code, kbd) {
+	font-family: var(--sk-font-body);
+	letter-spacing: normal;
+}
+.page [class*='tracking-']:not(pre, code) {
+	letter-spacing: normal;
+}
 @utility section-title {
 	font-family: var(--font-display);
 	font-size: 1.5rem;
@@ -390,9 +400,6 @@ html {
 	max-width: none;
 	transform-origin: 0 0;
 	background: var(--card);
-}
-.lightbox-pin {
-	display: none;
 }
 .lightbox-caption {
 	position: absolute;
@@ -554,10 +561,10 @@ main:focus {
 .page-extra {
 	margin-top: 1.5rem;
 }
-.post-kind {
+.post-head .post-kind {
 	font-weight: 700;
 }
-.post-title {
+.post-head .post-title {
 	margin-top: 0.6rem;
 	font-family: var(--font-display);
 	font-size: clamp(1.9rem, 5vw, 3.1rem);
@@ -566,14 +573,14 @@ main:focus {
 	text-wrap: balance;
 	overflow-wrap: anywhere;
 }
-.post-facts {
+.post-head .post-facts {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem 1.25rem;
 	margin-top: 1rem;
 	color: var(--muted);
 }
-.post-tags {
+.post-head .post-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.4rem;
@@ -1050,25 +1057,25 @@ main:focus {
 	margin-top: 0.3rem;
 	color: var(--muted);
 }
-.tools {
+.toolset {
 	display: grid;
 	gap: 1.25rem;
 	margin-top: 1.25rem;
 }
-.tools > div {
+.toolset > div {
 	display: grid;
 	gap: 0.5rem;
 }
 @media (min-width: 720px) {
-	.tools > div {
+	.toolset > div {
 		grid-template-columns: 6rem 1fr;
 		align-items: center;
 	}
 }
-.tools dt {
+.toolset dt {
 	font-weight: 700;
 }
-.tools dd {
+.toolset dd {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
@@ -1085,4 +1092,31 @@ main:focus {
 .tool-chip svg {
 	width: 1.1rem;
 	height: 1.1rem;
+}
+
+/* Finding a post */
+.finder {
+	display: grid;
+	gap: 0.4rem;
+	max-width: 34rem;
+	color: var(--ink);
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+.finder input {
+	min-height: 3rem;
+	padding-inline: 1rem;
+	border: 2px solid var(--line);
+	border-radius: var(--radius-btn);
+	background: var(--card);
+	color: var(--ink);
+	font-size: 1.05rem;
+	font-weight: 400;
+}
+.finder input::placeholder {
+	color: var(--muted);
+}
+.finder input:focus {
+	border-color: var(--accent);
+	box-shadow: none;
 }

@@ -8,9 +8,7 @@
 </script>
 
 <aside class="mt-8 rounded-md border border-border-case bg-surface-alt/70 p-5">
-	<p
-		class="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase"
-	>
+	<p class="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
 		<Layers class="size-3.5 text-accent" />
 		系列 · {series.name}
 		<span class="ml-auto tracking-normal">第 {index} / {series.items.length} 篇</span>

@@ -25,9 +25,7 @@
 				去信箱按一下確認連結就完成了（沒看到的話翻一下垃圾郵件）。
 			</p>
 		{:else}
-			<p class="text-lg font-bold text-ink">
-				新文章寄給你
-			</p>
+			<p class="text-lg font-bold text-ink">新文章寄給你</p>
 			{#if !compact}
 				<p class="mt-2 text-sm text-ink-muted">
 					有新文章時寄一封信通知你，一個月頂多幾封，隨時一鍵取消。
@@ -69,11 +67,7 @@
 					aria-hidden="true"
 					class="absolute -left-[9999px] h-0 w-0 opacity-0"
 				/>
-				<button
-					type="submit"
-					disabled={phase === 'sending'}
-					class="btn primary shrink-0"
-				>
+				<button type="submit" disabled={phase === 'sending'} class="btn primary shrink-0">
 					{phase === 'sending' ? '寄送中…' : '訂閱'}
 				</button>
 			</form>
