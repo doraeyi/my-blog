@@ -117,7 +117,7 @@
 			{@render list()}
 		</nav>
 	{:else}
-		<nav aria-label="這篇的目錄" class="toc-card inline mt-8">
+		<nav aria-label="這篇的目錄" class="toc-card mt-8 inline">
 			<button
 				type="button"
 				class="toc-head toc-toggle"

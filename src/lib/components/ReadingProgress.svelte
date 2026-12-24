@@ -1,8 +1,7 @@
 <!--
-	If you left a post half-way, a slip at the bottom offers to take you back
-	to where you stopped (how far you've read shows on the red thread down the
-	sheet's margin, ReadingThread). Positions are kept per post in
-	localStorage, on this device only.
+	If you left a post half-way, a slip at the bottom offers to take you back to
+	where you stopped. Positions are kept per post in localStorage, on this
+	device only.
 -->
 <script lang="ts">
 	import { fly } from 'svelte/transition';
@@ -86,21 +85,16 @@
 {#if resumeAt !== null}
 	<div
 		transition:fly={{ y: 24, duration: 260 }}
-		class="fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-1 rounded-full border border-border-case bg-surface/95 py-1 pr-1 pl-4 text-sm shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur"
+		class="index-card fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-2 p-2 pl-4 text-sm"
 	>
 		<span class="text-ink-muted">上次讀到 {Math.round(resumeAt * 100)}%</span>
-		<button
-			type="button"
-			onclick={() => jumpTo(resumeAt!)}
-			class="ml-2 rounded-full bg-accent px-3 py-1 text-on-accent transition hover:bg-accent-strong"
-		>
-			繼續閱讀
-		</button>
+		<button type="button" onclick={() => jumpTo(resumeAt!)} class="btn primary"> 繼續閱讀 </button>
 		<button
 			type="button"
 			onclick={() => (resumeAt = null)}
 			aria-label="關閉"
-			class="rounded-full p-1.5 text-ink-muted hover:text-ink"><X class="size-3.5" /></button
+			class="grid size-11 place-items-center text-ink-muted hover:text-ink"
+			><X class="size-3.5" /></button
 		>
 	</div>
 {/if}

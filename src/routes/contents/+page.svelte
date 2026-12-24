@@ -9,10 +9,7 @@
 <Seo title="目錄" description="這個網站有哪些頁面：關於、作品收藏、文章、筆記和留言。" />
 
 <div class="mx-auto max-w-4xl px-6 pb-16">
-	<PageHeader
-		title="目錄"
-		description="整個網站的頁面都在這裡。"
-	/>
+	<PageHeader title="目錄" description="整個網站的頁面都在這裡。" />
 
 	<ol class="chapters">
 		{#each chapters as d, i (d.id)}

@@ -81,7 +81,9 @@
 	}
 
 	const pageTitle = $derived(
-		data.tag ? `#${data.tag}` : (data.categories.find((c) => c.key === data.cat)?.label ?? '文章')
+		data.tag
+			? `#${data.tag}`
+			: (data.cat && data.categories.find((c) => c.key === data.cat)?.label) || '文章'
 	);
 </script>
 
@@ -91,21 +93,13 @@
 />
 
 <div class="mx-auto max-w-4xl px-6 pb-16">
-	<PageHeader
-		title={pageTitle}
-		description="踩過的坑、做東西的過程，還有一些當下的心情。"
-	>
-				<div class="space-y-4 font-mono text-sm text-ink-muted">
-			<label class="flex items-baseline gap-3">
-				<span class="shrink-0 tracking-widest">找文章</span>
-				<input
-					bind:value={query}
-					type="search"
-					placeholder="標題、內容或標籤…"
-					class="w-full border-0 border-b border-dashed border-border-case bg-transparent px-0 py-1 font-sans text-base text-ink placeholder:text-ink-muted/60 focus:border-accent focus:ring-0"
-				/>
+	<PageHeader title={pageTitle} description="踩過的坑、做東西的過程，還有一些當下的心情。">
+		<div class="space-y-3 text-ink-muted">
+			<label class="finder">
+				<span>找文章</span>
+				<input bind:value={query} type="search" placeholder="標題、內容或標籤…" />
 			</label>
-			<!-- Sorting and the clue tags are the second thing you reach for: folded
+			<!-- Sorting and the tags are the second thing you reach for: folded
 			     away until asked for (or already in use), so the list starts sooner. -->
 			<details class="more" open={data.sort !== 'new' || !!data.tag}>
 				<summary class="tracking-widest">
@@ -210,11 +204,7 @@
 			</h2>
 			<div class="files">
 				{#each group.items as entry, k (entry.path)}
-					{@const n = filtered.indexOf(entry)}
-					<article
-						class="file kind-{entry.kind}"
-						use:reveal={{ delay: (k % 4) * 90, y: 12 }}
-					>
+					<article class="file kind-{entry.kind}" use:reveal={{ delay: (k % 4) * 90, y: 12 }}>
 						<p class="file-meta font-mono">
 							<span class="file-kind">{entry.kindLabel}</span>
 							<time datetime={entry.date.toISOString()}>{stampDate(entry.date)}</time>

@@ -71,7 +71,7 @@
 					<input type="hidden" name="id" value={t.id} />
 					<button
 						type="submit"
-						class="flex items-center gap-1 text-stamp-500 hover:text-stamp-600 dark:text-stamp-300"
+						class="dark:text-stamp-300 flex items-center gap-1 text-stamp-500 hover:text-stamp-600"
 					>
 						<Trash2 class="size-3.5" /> 刪除
 					</button>

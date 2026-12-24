@@ -127,11 +127,7 @@
 			>
 				取消
 			</button>
-			<button
-				type="submit"
-				disabled={sending}
-				class="btn primary"
-			>
+			<button type="submit" disabled={sending} class="btn primary">
 				<Send class="size-3.5" />
 				{sending ? '送出中…' : '回覆'}
 			</button>
@@ -168,11 +164,7 @@
 			</div>
 			<div class="mt-2 flex items-center justify-between gap-3 pl-12">
 				<p class="text-xs text-ink-muted">以 {user.name} 的身分留言</p>
-				<button
-					type="submit"
-					disabled={sending}
-					class="btn primary"
-				>
+				<button type="submit" disabled={sending} class="btn primary">
 					<Send class="size-3.5" />
 					{sending ? '送出中…' : '送出'}
 				</button>
@@ -184,12 +176,7 @@
 		>
 			<p class="text-sm text-ink-muted">登入後就能留言和回覆，頭像跟暱稱會自動帶入。</p>
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- loginHref() builds an app path -->
-			<a
-				href={loginHref(`${page.url.pathname}#comments`)}
-				class="btn primary"
-			>
-				登入留言
-			</a>
+			<a href={loginHref(`${page.url.pathname}#comments`)} class="btn primary"> 登入留言 </a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</div>
 	{/if}

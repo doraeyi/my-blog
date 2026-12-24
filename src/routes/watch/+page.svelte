@@ -16,7 +16,7 @@
 <div class="mx-auto max-w-5xl px-6 pb-16">
 	<PageHeader title="追劇" description="最近在看的，和已經看完的。" />
 
-	<h2 class="section-title mt-10" use:reveal>正在觀看</h2>
+	<h2 class="mt-10 section-title" use:reveal>正在觀看</h2>
 	{#if data.current}
 		{@const current = data.current}
 		<a
@@ -89,7 +89,7 @@
 		<p class="mt-4 text-sm text-ink-muted">目前沒有正在觀看的作品。</p>
 	{/if}
 
-	<h2 class="section-title mt-12" use:reveal>看過的</h2>
+	<h2 class="mt-12 section-title" use:reveal>看過的</h2>
 	{#if data.watched.length === 0}
 		<p class="mt-4 text-sm text-ink-muted">還沒有紀錄。</p>
 	{/if}

@@ -101,7 +101,7 @@
 
 {#if form?.message}
 	<p
-		class="mt-3 rounded-lg border border-stamp-200 bg-stamp-50 px-3 py-2 text-sm text-stamp-600 dark:border-stamp-700 dark:bg-stamp-700/10 dark:text-stamp-300"
+		class="border-stamp-200 bg-stamp-50 dark:border-stamp-700 dark:bg-stamp-700/10 dark:text-stamp-300 mt-3 rounded-lg border px-3 py-2 text-sm text-stamp-600"
 	>
 		{form.message}
 	</p>
@@ -115,7 +115,7 @@
 			<li
 				class="flex items-center gap-1.5 {result.ok
 					? 'text-ink'
-					: 'text-stamp-500 dark:text-stamp-300'}"
+					: 'dark:text-stamp-300 text-stamp-500'}"
 			>
 				{#if result.ok}
 					<Check class="size-3.5 shrink-0 text-green-600 dark:text-green-400" />
@@ -236,7 +236,7 @@
 						<button
 							type="submit"
 							title="移除"
-							class="rounded-full p-1.5 text-ink-muted transition hover:bg-stamp-50 hover:text-stamp-500 dark:hover:bg-stamp-700/20"
+							class="hover:bg-stamp-50 dark:hover:bg-stamp-700/20 rounded-full p-1.5 text-ink-muted transition hover:text-stamp-500"
 						>
 							<Trash2 class="size-4" />
 						</button>
@@ -371,7 +371,7 @@
 							<button
 								type="submit"
 								title="移除"
-								class="rounded-full p-1.5 text-ink-muted transition hover:bg-stamp-50 hover:text-stamp-500 dark:hover:bg-stamp-700/20"
+								class="hover:bg-stamp-50 dark:hover:bg-stamp-700/20 rounded-full p-1.5 text-ink-muted transition hover:text-stamp-500"
 							>
 								<Trash2 class="size-3.5" />
 							</button>

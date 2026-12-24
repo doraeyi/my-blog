@@ -5,7 +5,7 @@
 
 	let { nav }: { nav: PostNav } = $props();
 
-	const kindLabel = { blog: '文章', article: '技術文章', mood: '心情' } as const;
+	const kindLabel = { blog: '長文', article: '技術文章', mood: '心情' } as const;
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- paths come from the server-built content index -->
@@ -37,11 +37,7 @@
 		<h2 class="related-head font-mono">你可能也會想看</h2>
 		<div class="related">
 			{#each nav.related as item, i (item.path)}
-				<a
-					href={item.path}
-					class="rel kind-{item.kind}"
-					use:reveal={{ delay: i * 110, y: 12 }}
-				>
+				<a href={item.path} class="rel kind-{item.kind}" use:reveal={{ delay: i * 110, y: 12 }}>
 					<span class="rel-kind font-mono">{kindLabel[item.kind]}</span>
 					<span class="rel-title font-display"><span class="ink-line">{item.title}</span></span>
 					<span class="rel-date font-mono">{item.date.toLocaleDateString('zh-TW')}</span>

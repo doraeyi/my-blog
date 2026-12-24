@@ -11,7 +11,7 @@
 	import Timer from '@lucide/svelte/icons/timer';
 	import Hand from '@lucide/svelte/icons/hand';
 	import MoonStar from '@lucide/svelte/icons/moon-star';
-	import seal from '$lib/assets/brand/seal.svg';
+	import seal from '$lib/skin/mark.svg';
 	import logo from '$lib/assets/logo-mark.jpg';
 	import {
 		siSvelte,
@@ -151,7 +151,7 @@
 
 	<section class="about-block">
 		<h2 class="section-title">常用的工具</h2>
-		<dl class="tools">
+		<dl class="toolset">
 			{#each techGroups as group (group.label)}
 				<div use:reveal>
 					<dt>{group.label}</dt>

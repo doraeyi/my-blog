@@ -85,7 +85,8 @@
 
 	<p class="mt-8 text-sm text-ink-muted" use:reveal={{ delay: 120 }}>
 		繼續瞭解：
-		<a href={resolve('/history')} class="text-accent underline-offset-4 hover:underline">網站改版史</a
+		<a href={resolve('/history')} class="text-accent underline-offset-4 hover:underline"
+			>網站改版史</a
 		>
 		— 站點走過的路
 	</p>

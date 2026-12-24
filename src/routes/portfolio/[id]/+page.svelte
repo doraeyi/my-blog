@@ -57,7 +57,7 @@
 			{#if data.report}
 				<ProjectReport {...data.report} />
 				{#if data.project.readmeHtml}
-					<h2 class="section-title mt-10">README</h2>
+					<h2 class="mt-10 section-title">README</h2>
 				{/if}
 			{/if}
 

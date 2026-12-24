@@ -246,7 +246,7 @@ export function entryName(c: CabinetCard): { plain: string; label?: string } {
 export const noteCategories = [
 	{ key: 'all', label: '全部' },
 	{ key: 'article', label: '技術文章' },
-	{ key: 'blog', label: '文章' },
+	{ key: 'blog', label: '長文' },
 	{ key: 'mood', label: '心情' }
 ] as const;
 

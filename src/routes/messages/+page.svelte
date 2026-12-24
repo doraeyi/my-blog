@@ -20,10 +20,7 @@
 <Seo title="留言板" description="這裡是留言板，想說什麼都可以。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader
-		title="留言板"
-		description="不一定要跟文章有關，路過留個記號也很好。"
-	/>
+	<PageHeader title="留言板" description="不一定要跟文章有關，路過留個記號也很好。" />
 
 	<!-- The board is what the page is for: the few house rules ride along in
 	     one short note above it instead of a wall of cards to scroll past. -->
@@ -43,9 +40,7 @@
 				{contactEmail}
 			</a>
 			。想交換友鏈的話，可以去
-			<a href={resolve('/friends')} class="text-accent underline-offset-4 hover:underline"
-				>友站</a
-			>
+			<a href={resolve('/friends')} class="text-accent underline-offset-4 hover:underline">友站</a>
 			看看。
 		</p>
 	</section>

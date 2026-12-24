@@ -61,5 +61,5 @@
 	</button>
 </form>
 {#if form?.message}
-	<p class="mt-2 text-sm text-stamp-500 dark:text-stamp-300">{form.message}</p>
+	<p class="dark:text-stamp-300 mt-2 text-sm text-stamp-500">{form.message}</p>
 {/if}
