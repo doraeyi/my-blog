@@ -392,6 +392,10 @@
 		color: #ffb04a;
 	}
 	@media (max-width: 379px) {
+		.brand {
+			margin-left: 0.35rem;
+			padding: 0 0.8rem 0 1.6rem;
+		}
 		.lang {
 			display: none !important;
 		}
