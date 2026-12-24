@@ -5,8 +5,8 @@ import { SITE_DESCRIPTION } from '$lib/site';
 export const GET: RequestHandler = async () => {
 	const png = await renderOgImage(
 		{
-			eyebrow: 'CASE FILE // SITE',
-			title: 'Liam 的偵探手記',
+			eyebrow: 'blog.doraeyi.com',
+			title: 'Liam 的部落格',
 			subtitle: SITE_DESCRIPTION,
 			footer: '文章 · 心情 · 作品 · 追劇'
 		},

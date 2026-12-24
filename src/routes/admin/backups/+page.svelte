@@ -33,7 +33,7 @@
 		}}
 	>
 		<button
-			class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-60"
+			class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-strong disabled:opacity-60"
 			disabled={running}
 		>
 			<DatabaseBackup class="size-4" />
@@ -81,8 +81,8 @@
 >
 	{#each data.backups as b (b.name)}
 		<li class="flex items-center gap-3 p-3">
-			<span class="min-w-0 flex-1 truncate font-mono-hack text-ink">{b.name}</span>
-			<span class="font-mono-hack text-xs text-ink-muted">{size(b.size)}</span>
+			<span class="min-w-0 flex-1 truncate font-mono text-ink">{b.name}</span>
+			<span class="font-mono text-xs text-ink-muted">{size(b.size)}</span>
 			<a
 				href={resolve('/admin/backups/[name]', { name: b.name })}
 				class="inline-flex items-center gap-1 rounded-md border border-border-case px-2.5 py-1 text-xs text-ink-muted hover:border-accent hover:text-accent"

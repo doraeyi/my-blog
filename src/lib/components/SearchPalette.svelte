@@ -116,7 +116,7 @@
 
 {#if search.open}
 	<div
-		class="fixed inset-0 z-[100] flex items-start justify-center bg-case-950/50 px-4 pt-[12vh] backdrop-blur-sm"
+		class="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
 		transition:fade={{ duration: 120 }}
 		onclick={(e) => e.target === e.currentTarget && close()}
 		role="presentation"
@@ -125,11 +125,9 @@
 			role="dialog"
 			aria-modal="true"
 			aria-label="全站搜尋"
-			class="search-file w-full max-w-xl"
+			class="search-box w-full max-w-xl"
 			transition:scale={{ duration: 160, start: 0.96 }}
 		>
-			<span class="file-pin" aria-hidden="true"></span>
-			<p class="file-kicker font-mono-hack">調閱 · CASE INDEX</p>
 			<div class="flex items-center gap-3 border-b border-border-case px-4">
 				<Search class="size-4 shrink-0 text-ink-muted" />
 				<!-- svelte-ignore a11y_autofocus -->
@@ -144,7 +142,7 @@
 					class="h-14 w-full border-0 bg-transparent p-0 text-base text-ink placeholder:text-ink-muted/70 focus:ring-0 focus:outline-none"
 				/>
 				<kbd
-					class="hidden rounded border border-border-case px-1.5 py-0.5 font-mono-hack text-[0.65rem] text-ink-muted sm:block"
+					class="hidden rounded border border-border-case px-1.5 py-0.5  text-[0.65rem] text-ink-muted sm:block"
 					>ESC</kbd
 				>
 			</div>
@@ -156,10 +154,10 @@
 				role="listbox"
 			>
 				{#if loading}
-					<li class="px-3 py-8 text-center font-mono-hack text-sm text-ink-muted">調閱卷宗中…</li>
+					<li class="px-3 py-8 text-center text-sm text-ink-muted">搜尋中…</li>
 				{:else if hits.length === 0}
-					<li class="px-3 py-8 text-center font-mono-hack text-sm text-ink-muted">
-						NO MATCH — 找不到「{query}」
+					<li class="px-3 py-8 text-center text-sm text-ink-muted">
+						找不到「{query}」
 					</li>
 				{:else}
 					{#each hits as hit, i (hit.doc.path)}
@@ -171,7 +169,7 @@
 								class="hit flex w-full items-start gap-3 rounded-sm px-3 py-2.5 text-left"
 								class:is-active={i === active}
 							>
-								<span class="kind mt-0.5 shrink-0 px-1.5 py-0.5 font-mono-hack text-[0.65rem]"
+								<span class="kind mt-0.5 shrink-0 px-1.5 py-0.5  text-[0.65rem]"
 									>{hit.doc.type}</span
 								>
 								<span class="min-w-0 flex-1">
@@ -203,86 +201,27 @@
 {/if}
 
 <style>
-	/* The palette is the card index: a drawer card pulled up over the board,
-	   pinned at the top, the matching files filed on it. */
-	.search-file {
-		position: relative;
-		border: 1px solid rgb(60 40 20 / 0.14);
-		border-top: 3px solid var(--color-accent);
-		border-radius: 3px;
-		background: linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 30%), #fffcf5;
-		box-shadow:
-			0 2px 4px rgb(40 25 10 / 0.12),
-			0 40px 70px -24px rgb(0 0 0 / 0.6);
-		color-scheme: light;
-		--color-ink: #2a1f16;
-		--color-ink-muted: #7a6a58;
-		--color-border-case: rgb(60 40 20 / 0.14);
+	.search-box {
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--card);
+		color: var(--ink);
+		box-shadow: var(--shadow-up);
 	}
-	.file-pin {
-		position: absolute;
-		top: -9px;
-		left: 50%;
-		width: 15px;
-		height: 15px;
-		margin-left: -7.5px;
-		border-radius: 50%;
-		background: radial-gradient(circle at 35% 30%, #ff8b80, var(--b-red, #b3261e) 45%, #6d0b0b);
-		box-shadow: 0 3px 4px rgb(0 0 0 / 0.35);
-	}
-	.file-kicker {
-		padding: 0.85rem 1rem 0;
-		color: var(--color-accent);
-		font-size: 0.62rem;
-		letter-spacing: 0.24em;
-	}
-	/* The browser's clear button, redrawn in ink instead of its system blue. */
-	.search-file input::-webkit-search-cancel-button {
-		width: 14px;
-		height: 14px;
-		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='%237a6a58' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
-			center / contain no-repeat;
-		cursor: pointer;
-		-webkit-appearance: none;
-		appearance: none;
-	}
-	/* The file under the cursor gets the red thread down its edge. */
-	.hit {
-		position: relative;
-		transition:
-			background 0.2s,
-			translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-	}
-	.hit::before {
-		content: '';
-		position: absolute;
-		top: 0.5rem;
-		bottom: 0.5rem;
-		left: 0;
-		width: 2px;
-		border-radius: 2px;
-		background: var(--color-accent);
-		scale: 1 0;
-		transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	.search-box input::-webkit-search-cancel-button {
+		display: none;
 	}
 	.hit.is-active {
-		background: rgb(60 40 20 / 0.06);
-		translate: 3px 0;
+		background: var(--accent);
+		color: var(--on-accent);
 	}
-	.hit.is-active::before {
-		scale: 1 1;
+	.hit.is-active :global(*) {
+		color: inherit;
+		background: transparent;
 	}
-	/* What kind of file: a slip of paper clipped to it. */
 	.kind {
-		background: #f3e6c2;
-		color: #6b5336;
-		letter-spacing: 0.06em;
-		rotate: -2deg;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.hit,
-		.hit::before {
-			transition: none;
-		}
+		border-radius: var(--radius-chip);
+		background: var(--card-2);
+		color: var(--ink);
 	}
 </style>

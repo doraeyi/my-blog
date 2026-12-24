@@ -12,8 +12,8 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	const sections = [
-		{ key: 'problem', label: '案件背景／卡在哪', hint: '要解決什麼問題、遇到什麼限制' },
-		{ key: 'investigation', label: '調查過程', hint: '試過什麼、怎麼找到原因' },
+		{ key: 'problem', label: '問題／卡在哪', hint: '要解決什麼問題、遇到什麼限制' },
+		{ key: 'investigation', label: '過程', hint: '試過什麼、怎麼找到原因' },
 		{ key: 'solution', label: '解法', hint: '最後怎麼做、關鍵技術決定' },
 		{ key: 'result', label: '成果', hint: '數字、截圖、上線後的回饋' }
 	] as const;
@@ -35,7 +35,7 @@
 	/>
 	<button
 		type="submit"
-		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		<Plus class="size-4" />
 		新增
@@ -99,7 +99,7 @@
 			<details class="w-full rounded-lg border border-dashed border-border-case bg-surface p-3">
 				<summary class="flex cursor-pointer items-center gap-1.5 text-sm text-ink-muted">
 					<FileText class="size-3.5" />
-					結案報告 {project.caseReport ? '（已撰寫）' : '（尚未撰寫）'}
+					專案回顧 {project.caseReport ? '（已撰寫）' : '（尚未撰寫）'}
 				</summary>
 				<form method="post" action="?/saveReport" use:enhance class="mt-3 space-y-3">
 					<input type="hidden" name="id" value={project.id} />
@@ -127,7 +127,7 @@
 							<textarea
 								name={s.key}
 								rows="4"
-								class="mt-1 w-full rounded-lg border border-border-case bg-surface px-3 py-2 font-mono-hack text-sm"
+								class="mt-1 w-full rounded-lg border border-border-case bg-surface px-3 py-2 font-mono text-sm"
 								>{project.caseReport?.[s.key] ?? ''}</textarea
 							>
 						</label>
@@ -135,7 +135,7 @@
 					<div class="flex items-center gap-3">
 						<button
 							type="submit"
-							class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+							class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 						>
 							儲存報告
 						</button>

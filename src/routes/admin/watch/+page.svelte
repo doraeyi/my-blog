@@ -60,7 +60,7 @@
 			</select>
 			<button
 				type="submit"
-				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 			>
 				<Plus class="size-4" />
 				新增
@@ -90,7 +90,7 @@
 			/>
 			<button
 				type="submit"
-				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 			>
 				<Upload class="size-4" />
 				匯入

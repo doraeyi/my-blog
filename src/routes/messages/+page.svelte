@@ -17,13 +17,12 @@
 	];
 </script>
 
-<Seo title="證詞" description="這裡是留言板，想說什麼都可以。" />
+<Seo title="留言板" description="這裡是留言板，想說什麼都可以。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
 	<PageHeader
-		title="證詞"
-		stamp="受理中"
-		description="這裡是留言板。不一定要跟文章有關，路過留個記號也很好。"
+		title="留言板"
+		description="不一定要跟文章有關，路過留個記號也很好。"
 	/>
 
 	<!-- The board is what the page is for: the few house rules ride along in
@@ -45,27 +44,9 @@
 			</a>
 			。想交換友鏈的話，可以去
 			<a href={resolve('/friends')} class="text-accent underline-offset-4 hover:underline"
-				>線人名單</a
+				>友站</a
 			>
 			看看。
 		</p>
 	</section>
 </div>
-
-<style>
-	.rules-note {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 1.1rem;
-		margin-top: 1.2rem;
-		padding: 0.7rem 0.95rem;
-		border-left: 3px solid var(--color-stamp-400, #c0392b);
-		background: rgb(60 40 20 / 0.04);
-		color: var(--color-case-700, #5a4632);
-		font-size: 0.85rem;
-	}
-	.rules-note li::before {
-		content: '✓ ';
-		color: var(--color-accent, #8e1d12);
-	}
-</style>

@@ -87,7 +87,7 @@
 					</span>
 				</div>
 				{#if m.excerpt}<p class="mt-1.5 line-clamp-2 text-xs text-ink-muted">…{m.excerpt}…</p>{/if}
-				<p class="mt-1 truncate font-mono-hack text-[11px] text-ink-muted">{m.source}</p>
+				<p class="mt-1 truncate font-mono text-[11px] text-ink-muted">{m.source}</p>
 			</li>
 		{/each}
 	</ul>

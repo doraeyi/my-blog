@@ -86,7 +86,7 @@
 					>
 						<input type="hidden" name="key" value={issue.key} />
 						<button
-							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-white hover:bg-accent-strong disabled:opacity-50"
+							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-on-accent hover:bg-accent-strong disabled:opacity-50"
 							disabled={busy === `s-${issue.key}` || active.length === 0}
 						>
 							<Send class="size-3.5" />
@@ -117,7 +117,7 @@
 								? 'text-brass'
 								: 'text-ink-muted'}">{statusLabel[s.status]}</span
 					>
-					<span class="hidden font-mono-hack text-xs text-ink-muted sm:inline"
+					<span class="hidden font-mono text-xs text-ink-muted sm:inline"
 						>{s.createdAt.toLocaleDateString('zh-TW')}</span
 					>
 					<form

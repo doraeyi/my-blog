@@ -92,7 +92,7 @@
 		<button
 			type="button"
 			onclick={() => jumpTo(resumeAt!)}
-			class="ml-2 rounded-full bg-accent px-3 py-1 text-white transition hover:bg-accent-strong"
+			class="ml-2 rounded-full bg-accent px-3 py-1 text-on-accent transition hover:bg-accent-strong"
 		>
 			繼續閱讀
 		</button>

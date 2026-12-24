@@ -13,7 +13,7 @@
 	<h1 class="text-2xl font-bold text-ink">文章管理</h1>
 	<a
 		href={resolve('/admin/posts/new')}
-		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		<Plus class="size-4" />
 		新增文章

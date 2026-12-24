@@ -17,7 +17,7 @@ const confirmUrl = (token: string) => `${SITE_ORIGIN}/subscribe/confirm/${token}
 const unsubscribeUrl = (token: string) => `${SITE_ORIGIN}/subscribe/unsubscribe/${token}`;
 
 function unsubscribeFooter(token: string) {
-	return `你會收到這封信，是因為你訂閱了 Liam 偵探手記。<a href="${unsubscribeUrl(token)}" style="color:#8a6d45">取消訂閱</a>只要按一下。`;
+	return `你會收到這封信，是因為你訂閱了 Liam 的部落格。<a href="${unsubscribeUrl(token)}" style="color:#8a6d45">取消訂閱</a>只要按一下。`;
 }
 
 /**
@@ -47,13 +47,13 @@ export async function subscribe(rawEmail: string, ip: string) {
 
 	await sendMail({
 		to: email,
-		subject: '確認訂閱 Liam 偵探手記',
+		subject: '確認訂閱 Liam 的部落格',
 		text: `按下這個連結完成訂閱：${confirmUrl(row.token)}\n\n如果不是你本人申請的，忽略這封信就好，不會收到任何東西。`,
 		html: layout({
 			preheader: '按一下確認，之後有新文章就會寄給你。',
 			heading: '再一步就訂閱好了',
 			body:
-				paragraph('有人（希望是你）用這個信箱訂閱了 Liam 偵探手記。') +
+				paragraph('有人（希望是你）用這個信箱訂閱了 Liam 的部落格。') +
 				paragraph('按下面的按鈕確認，之後有新文章就會寄給你，大概一個月幾封，不會更多。'),
 			button: { label: '確認訂閱', href: confirmUrl(row.token) },
 			footer: '如果不是你本人申請的，忽略這封信就好，不會收到任何東西。'

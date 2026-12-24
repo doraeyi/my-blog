@@ -84,13 +84,13 @@
 		<a
 			href={resolve('/about')}
 			class="text-ink-muted underline-offset-4 hover:text-accent hover:underline"
-			>中文版人物檔案 →</a
+			>中文版關於我 →</a
 		>
 	</p>
 
 	<!-- ── Hero ── -->
 	<section use:reveal class="mt-6">
-		<p class="font-mono-hack text-xs tracking-[0.3em] text-ink-muted">SUBJECT PROFILE · ENGLISH</p>
+		<p class="font-mono text-xs tracking-[0.3em] text-ink-muted">ENGLISH PROFILE</p>
 		<h1 class="mt-3 font-display text-5xl text-ink sm:text-6xl">Liam</h1>
 		<p class="mt-2 text-ink-muted">李俊逸 · Frontend Engineer at MSI · Taiwan</p>
 		<div class="mt-6 max-w-2xl space-y-3 text-[1.02rem] leading-relaxed text-ink">
@@ -100,15 +100,15 @@
 				animation, the feel of a card, whether colours still hold up in dark mode.
 			</p>
 			<p>
-				This site is my workbench. The page transitions, the 3D case desk on the cover and the
-				evidence board were all built by hand — no templates.
+				This site is my workbench. The page transitions, the homepage and the
+				post map were all built by hand — no templates.
 			</p>
 		</div>
 
 		<div class="mt-7 flex flex-wrap items-center gap-3">
 			<a
 				href="mailto:{contactEmail}"
-				class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent-strong"
+				class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 			>
 				<Mail class="size-4" /> Contact me
 			</a>
@@ -146,7 +146,7 @@
 				<ol class="mt-6 space-y-4">
 					{#each block.rows as row (row.period + row.org)}
 						<li use:reveal class="index-card rounded-sm px-5 py-4">
-							<p class="font-mono-hack text-xs tracking-widest text-case-700">{row.en.period}</p>
+							<p class="font-mono text-xs tracking-widest text-case-700">{row.en.period}</p>
 							<p class="mt-1 font-display text-lg text-case-900">{row.en.role}</p>
 							<p class="text-sm text-case-700">{row.en.org}</p>
 							<ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-case-800">
@@ -183,7 +183,7 @@
 		<div class="mt-6 grid gap-5 md:grid-cols-3">
 			{#each tools as group (group.label)}
 				<div use:reveal class="rounded-md border border-border-case bg-surface/75 p-5">
-					<p class="font-mono-hack text-xs tracking-[0.25em] text-ink-muted">{group.label}</p>
+					<p class="font-mono text-xs tracking-[0.25em] text-ink-muted">{group.label}</p>
 					<ul class="mt-4 grid grid-cols-2 gap-2">
 						{#each group.items as icon (icon.slug)}
 							<li
@@ -215,7 +215,7 @@
 							href={resolve('/portfolio/[id]', { id: p.id })}
 							class="case-card flex h-full flex-col rounded-lg border border-border-case bg-surface p-5"
 						>
-							<span class="font-mono-hack text-xs text-ink-muted">{p.owner}</span>
+							<span class="font-mono text-xs text-ink-muted">{p.owner}</span>
 							<span class="mt-1 font-display text-lg text-ink">{p.name}</span>
 							{#if p.description}
 								<span class="mt-1.5 line-clamp-2 flex-1 text-sm text-ink-muted"
@@ -226,7 +226,7 @@
 								<span class="flex items-center gap-1"
 									><Star class="size-3.5 text-accent" />{p.stars}</span
 								>
-								{#if p.hasReport}<span class="date-stamp">case report</span>{/if}
+								{#if p.hasReport}<span class="date-stamp">write-up</span>{/if}
 							</span>
 						</a>
 					</li>
@@ -252,7 +252,7 @@
 							hreflang="zh-Hant"
 						>
 							<span class="text-ink group-hover:text-accent">{a.title}</span>
-							<time class="shrink-0 font-mono-hack text-xs text-ink-muted">{a.date}</time>
+							<time class="shrink-0 font-mono text-xs text-ink-muted">{a.date}</time>
 						</a>
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</li>
@@ -262,20 +262,20 @@
 				href={resolve('/board')}
 				class="mt-5 inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-accent"
 			>
-				See every post on the evidence board <ArrowRight class="size-4" />
+				See every post on the map <ArrowRight class="size-4" />
 			</a>
 		</section>
 	{/if}
 
 	<!-- ── Contact ── -->
 	<section use:reveal class="mt-20 rounded-md bg-case-950 px-8 py-12 text-center">
-		<p class="font-mono-hack text-xs tracking-[0.3em] text-phosphor-400/90">OPEN A NEW CASE</p>
+		<p class="font-mono text-xs tracking-[0.3em] text-phosphor-400/90">SAY HELLO</p>
 		<p class="mt-3 font-display text-2xl text-cream-100 sm:text-3xl">
 			Have something in mind? Write to me.
 		</p>
 		<a
 			href="mailto:{contactEmail}"
-			class="mt-6 inline-flex items-center gap-2 rounded-full border border-phosphor-400/40 px-5 py-2 font-mono-hack text-sm text-phosphor-300 transition hover:border-phosphor-400 hover:bg-phosphor-400/10"
+			class="mt-6 inline-flex items-center gap-2 rounded-full border border-phosphor-400/40 px-5 py-2 font-mono text-sm text-phosphor-300 transition hover:border-phosphor-400 hover:bg-phosphor-400/10"
 		>
 			<Mail class="size-4" />
 			{contactEmail}

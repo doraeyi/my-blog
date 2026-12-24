@@ -1,8 +1,7 @@
 /**
- * The site as Liam's case board: each section is a chapter (a card on the
- * board, a line on its contents page), and its items are the entries under it.
- * The board, the contents page and the page chrome all read from here, so a
- * page is registered once.
+ * Every page on the site, grouped into sections. The homepage, the menus, the
+ * contents page and the search index all read from here, so a page is
+ * registered once.
  * Hrefs are plain app paths (some carry a query string).
  */
 
@@ -11,7 +10,7 @@ export interface CabinetCard {
 	href: string;
 	/** One typed line on the index card. */
 	note: string;
-	/** What the page is in plain words, shown before its case-file name (omit when the label already says it). */
+	/** What the page is in plain words, for when the label alone doesn't say it. */
 	plain?: string;
 	/** Words a visitor might search for to find the page. */
 	keywords?: string;
@@ -19,9 +18,9 @@ export interface CabinetCard {
 
 export interface Drawer {
 	id: string;
-	/** The chapter's name in Liam's book: bookmarks, contents, page header. */
+	/** The section's name: menus, contents, page header. */
 	label: string;
-	/** Chapter number, 壹 to 伍 (the contents page itself has none). */
+	/** Set on the real sections; 首頁 and 目錄 have none. */
 	no?: string;
 	/** Its bookmark ribbon's colour. */
 	color?: string;
@@ -29,7 +28,7 @@ export interface Drawer {
 	keywords?: string;
 	/** One line for the contents page when the chapter has no sub-entries. */
 	blurb?: string;
-	/** What's in the chapter, in plain words (the board's cards say this under the name). */
+	/** What's in the chapter, in plain words in one line. */
 	plain?: string;
 	href: string;
 	/** Routes that count as "inside" this drawer (whole-segment match). */
@@ -38,7 +37,7 @@ export interface Drawer {
 }
 
 export const drawers: Drawer[] = [
-	{ id: 'cover', label: '封面', href: '/', match: ['/'], cards: [] },
+	{ id: 'cover', label: '首頁', href: '/', match: ['/'], cards: [] },
 	{
 		id: 'contents',
 		label: '目錄',
@@ -57,29 +56,25 @@ export const drawers: Drawer[] = [
 		match: ['/about', '/now', '/about-site', '/history'],
 		cards: [
 			{
-				label: '人物檔案',
-				plain: '關於我',
+				label: '關於我',
 				href: '/about',
 				note: '關於 Liam',
 				keywords: '自我介紹 經歷 履歷 李俊逸 前端工程師 MSI 微星 about'
 			},
 			{
-				label: '近況',
-				plain: '最近在忙',
+				label: '最近在忙',
 				href: '/now',
 				note: '這陣子在忙什麼',
 				keywords: 'now 現在 在做 在學 在看 近況'
 			},
 			{
-				label: '本站說明',
-				plain: '網站怎麼做的',
+				label: '網站怎麼做的',
 				href: '/about-site',
 				note: '這個網站怎麼做的',
 				keywords: '技術 架構 sveltekit 部署 本站 colophon'
 			},
 			{
-				label: '結案紀錄',
-				plain: '網站改版史',
+				label: '網站改版史',
 				href: '/history',
 				note: '網站走過的轉折',
 				keywords: '歷史 改版 更新 版本 changelog history'
@@ -96,29 +91,25 @@ export const drawers: Drawer[] = [
 		match: ['/portfolio', '/watch', '/bookshelf', '/setup'],
 		cards: [
 			{
-				label: '證物',
-				plain: '做過的專案',
+				label: '作品',
 				href: '/portfolio',
 				note: '寫過的程式和 side project',
 				keywords: '作品 作品集 專案 portfolio project github side project'
 			},
 			{
-				label: '監視紀錄',
-				plain: '在看的劇',
+				label: '追劇',
 				href: '/watch',
 				note: '最近在看的劇和電影',
 				keywords: '追劇 劇 影集 電影 動畫 動漫 日劇 韓劇 美劇 watch movie tv anime'
 			},
 			{
-				label: '參考卷宗',
-				plain: '書櫃',
+				label: '書櫃',
 				href: '/bookshelf',
 				note: '讀過、在讀、想讀的書',
 				keywords: '書 讀書 閱讀 書單 小說 book reading'
 			},
 			{
-				label: '裝備清單',
-				plain: '我的裝備',
+				label: '我的裝備',
 				href: '/setup',
 				note: '每天用的硬體和工具',
 				keywords: '裝備 電腦 鍵盤 滑鼠 螢幕 軟體 工具 app setup uses'
@@ -135,8 +126,7 @@ export const drawers: Drawer[] = [
 		match: ['/blog', '/articles', '/moods', '/tags', '/archive', '/board', '/stats'],
 		cards: [
 			{
-				label: '全部案件',
-				plain: '所有文章',
+				label: '所有文章',
 				href: '/blog',
 				note: '所有寫下的東西，依時間排',
 				keywords: '文章 部落格 blog posts 全部'
@@ -148,8 +138,7 @@ export const drawers: Drawer[] = [
 				keywords: '技術 前端 程式 coding 教學 筆記'
 			},
 			{
-				label: '文章',
-				plain: '長文',
+				label: '長文',
 				href: '/blog?cat=blog',
 				note: '比較長、比較完整的',
 				keywords: '長文 文章 散文'
@@ -158,32 +147,28 @@ export const drawers: Drawer[] = [
 				label: '心情',
 				href: '/blog?cat=mood',
 				note: '當下的狀態',
-				keywords: '心情 日記 碎碎念 mood'
+				keywords: '心情 日記 碎筆記 mood'
 			},
 			{
-				label: '證物牆',
-				plain: '文章關聯圖',
+				label: '文章關聯圖',
 				href: '/board',
-				note: '用紅線把相關的文章串起來',
+				note: '用共同的標籤把文章連起來',
 				keywords: '關聯 紅線 圖 graph 連結'
 			},
 			{
-				label: '標籤索引',
-				plain: '依標籤找',
+				label: '標籤',
 				href: '/tags',
 				note: '依主題分類',
 				keywords: '標籤 分類 主題 tags'
 			},
 			{
 				label: '時間軸',
-				plain: '依時間找',
 				href: '/archive',
 				note: '所有紀錄攤在一條線上',
 				keywords: '時間軸 歸檔 年份 archive timeline'
 			},
 			{
-				label: '案件統計',
-				plain: '寫作統計',
+				label: '寫作統計',
 				href: '/stats',
 				note: '寫了多少、什麼時候寫',
 				keywords: '統計 數據 字數 stats'
@@ -195,7 +180,7 @@ export const drawers: Drawer[] = [
 		label: '筆記',
 		no: '肆',
 		color: '#2b4c9b',
-		blurb: '現場筆記：短句、隨手記，想到什麼寫什麼。',
+		blurb: '短句、隨手記，想到什麼寫什麼。',
 		keywords: '筆記 短句 隨手記 想法 thinking',
 		href: '/thinking',
 		match: ['/thinking'],
@@ -211,22 +196,19 @@ export const drawers: Drawer[] = [
 		match: ['/messages', '/friends'],
 		cards: [
 			{
-				label: '證詞',
-				plain: '留言板',
+				label: '留言板',
 				href: '/messages',
 				note: '想說什麼都可以',
 				keywords: '留言 留言板 訪客 guestbook'
 			},
 			{
-				label: '線人名單',
-				plain: '友站連結',
+				label: '友站',
 				href: '/friends',
 				note: '朋友的網站，也可以申請交換',
 				keywords: '友站 友鏈 朋友 交換連結 friends links'
 			},
 			{
 				label: '朋友圈',
-				plain: '朋友的新文章',
 				href: '/friends/circle',
 				note: '朋友們最近寫了什麼',
 				keywords: '朋友 動態 rss 訂閱 新文章'
@@ -255,12 +237,12 @@ export function drawerFor(path: string): Drawer | undefined {
 	return best;
 }
 
-/** A page's name the way a visitor would say it, then its name in the case file. */
+/** A page's name the way a visitor would say it, then its label. */
 export function entryName(c: CabinetCard): { plain: string; label?: string } {
 	return c.plain && c.plain !== c.label ? { plain: c.plain, label: c.label } : { plain: c.label };
 }
 
-/** Category keys for the case-book filters (`/blog?cat=`). */
+/** Category keys for the article filters (`/blog?cat=`). */
 export const noteCategories = [
 	{ key: 'all', label: '全部' },
 	{ key: 'article', label: '技術文章' },
@@ -270,10 +252,10 @@ export const noteCategories = [
 
 export type NoteCategory = (typeof noteCategories)[number]['key'];
 
-/** First commit of this repo — the case was opened that day. */
+/** First commit of this repo — the site was born that day. */
 export const SITE_LAUNCHED_AT = new Date('2026-08-07T00:00:00+08:00');
 
-/** The bookmarks in Liam's book (home desk and every inner page): 目錄 first, then the chapters. */
+/** The sections for the menus: 目錄 first, then the rest. */
 export const bookmarks = drawers
 	.filter((d) => d.id !== 'cover')
 	.map((d) => ({ ...d, color: d.color ?? '#8e1d12' }));

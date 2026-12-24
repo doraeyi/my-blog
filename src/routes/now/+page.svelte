@@ -21,18 +21,18 @@
 	].filter((l) => l.items.length > 0);
 </script>
 
-<Seo title="現在" description="我最近在做什麼、學什麼、看什麼。" />
+<Seo title="最近在忙" description="我最近在做什麼、學什麼、看什麼。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="現在" stamp="監聽" description="我最近在做什麼、學什麼、看什麼。">
-		<p class="flex items-center gap-2 font-mono-hack text-xs text-ink-muted">
+	<PageHeader title="最近在忙" description="我最近在做什麼、學什麼、看什麼。">
+		<p class="flex items-center gap-2 font-mono text-xs text-ink-muted">
 			<span class="relative flex size-2">
 				<span
 					class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none"
 				></span>
 				<span class="relative inline-flex size-2 rounded-full bg-accent"></span>
 			</span>
-			REC · 最後更新 {now.updatedAt} · {now.location}
+			最後更新 {now.updatedAt} · {now.location}
 		</p>
 	</PageHeader>
 
@@ -58,7 +58,7 @@
 			class="rounded-md border border-border-case bg-surface/75 p-5 backdrop-blur-sm"
 		>
 			<h2
-				class="flex items-center gap-2 font-mono-hack text-xs tracking-[0.2em] text-ink-muted uppercase"
+				class="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase"
 			>
 				<Clapperboard class="size-3.5 text-accent" /> 正在看
 			</h2>
@@ -77,7 +77,7 @@
 					<div>
 						<p class="font-medium text-ink">{data.watching.title}</p>
 						{#if data.watching.mediaType === 'tv' && data.watching.episode}
-							<p class="mt-1 font-mono-hack text-xs text-ink-muted">
+							<p class="mt-1 font-mono text-xs text-ink-muted">
 								S{data.watching.season ?? 1} · E{data.watching.episode}
 								{#if data.watching.totalEpisodes}/ {data.watching.totalEpisodes} 集{/if}
 							</p>
@@ -117,7 +117,7 @@
 			class="rounded-md border border-border-case bg-surface/75 p-5 backdrop-blur-sm"
 		>
 			<h2
-				class="flex items-center gap-2 font-mono-hack text-xs tracking-[0.2em] text-ink-muted uppercase"
+				class="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase"
 			>
 				<PenLine class="size-3.5 text-accent" /> 最近寫的
 			</h2>
@@ -129,7 +129,7 @@
 							<span class="text-sm text-ink transition group-hover:text-accent"
 								><span class="ink-line">{post.title}</span></span
 							>
-							<span class="block font-mono-hack text-[0.7rem] text-ink-muted">
+							<span class="block font-mono text-[0.7rem] text-ink-muted">
 								{post.type} · {post.date.toLocaleDateString('zh-TW')}
 							</span>
 						</a>
@@ -147,7 +147,7 @@
 			class="mt-5 rounded-md border border-border-case bg-surface/75 p-5 backdrop-blur-sm"
 		>
 			<h2
-				class="flex items-center gap-2 font-mono-hack text-xs tracking-[0.2em] text-ink-muted uppercase"
+				class="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ink-muted uppercase"
 			>
 				<FolderGit2 class="size-3.5 text-accent" /> 手上的專案
 			</h2>

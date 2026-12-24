@@ -55,7 +55,7 @@
 	<MarkdownEditor initialValue={data.post.body} />
 	<button
 		type="submit"
-		class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+		class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		儲存
 	</button>

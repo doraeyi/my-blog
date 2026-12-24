@@ -1,8 +1,6 @@
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import seal from '$lib/assets/brand/seal.svg?raw';
-
-const SEAL_SRC = `data:image/svg+xml;base64,${Buffer.from(seal).toString('base64')}`;
+import { OG } from '$lib/skin/skin';
 
 /**
  * Share-card renderer. Fonts come from Google Fonts subset to exactly the
@@ -45,12 +43,11 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 
 	const subtitle =
 		card.subtitle && card.subtitle.length > 90 ? card.subtitle.slice(0, 88) + '…' : card.subtitle;
-	const allText = `${card.eyebrow}${card.title}${subtitle ?? ''}${card.footer}CASE FILE CLASSIFIED LIAM 偵探手記`;
+	const allText = `${card.eyebrow}${card.title}${subtitle ?? ''}${card.footer}Liam 的部落格`;
 
-	const [sans, sansBold, elite] = await Promise.all([
+	const [sans, sansBold] = await Promise.all([
 		loadGoogleFont('Noto Sans TC', 400, allText),
-		loadGoogleFont('Noto Sans TC', 700, allText),
-		loadGoogleFont('Special Elite', 400, 'CASE FILE CLASSIFIED LIAM' + card.eyebrow)
+		loadGoogleFont('Noto Sans TC', 900, allText)
 	]);
 
 	const tree = h(
@@ -62,39 +59,25 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 			flexDirection: 'column',
 			justifyContent: 'space-between',
 			padding: '64px 72px',
-			backgroundColor: '#120d0a',
-			backgroundImage: 'radial-gradient(circle at 85% 20%, rgba(179,54,43,0.35), transparent 55%)',
-			color: '#f4ead2',
+			backgroundColor: OG.bg,
+			color: OG.ink,
 			fontFamily: 'Noto Sans TC'
 		},
 		h(
 			'div',
-			{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+			{ display: 'flex' },
 			h(
 				'div',
 				{
 					display: 'flex',
-					fontFamily: 'Special Elite',
-					fontSize: 26,
-					letterSpacing: 6,
-					color: '#f0b429'
+					padding: '10px 26px',
+					borderRadius: OG.radius,
+					backgroundColor: OG.accent,
+					color: OG.onAccent,
+					fontSize: 30,
+					fontWeight: 900
 				},
 				card.eyebrow
-			),
-			h(
-				'div',
-				{
-					display: 'flex',
-					fontFamily: 'Special Elite',
-					fontSize: 24,
-					letterSpacing: 4,
-					color: '#e2574a',
-					border: '3px solid #e2574a',
-					borderRadius: 6,
-					padding: '6px 16px',
-					transform: 'rotate(-6deg)'
-				},
-				'CLASSIFIED'
 			)
 		),
 		h(
@@ -104,8 +87,8 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 				'div',
 				{
 					display: 'flex',
-					fontSize: card.title.length > 24 ? 60 : 76,
-					fontWeight: 700,
+					fontSize: card.title.length > 24 ? 62 : 84,
+					fontWeight: 900,
 					lineHeight: 1.2
 				},
 				card.title
@@ -113,32 +96,15 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 			subtitle
 				? h(
 						'div',
-						{ display: 'flex', marginTop: 24, fontSize: 30, color: '#c2a877', lineHeight: 1.5 },
+						{ display: 'flex', marginTop: 24, fontSize: 30, color: OG.muted, lineHeight: 1.5 },
 						subtitle
 					)
 				: null
 		),
 		h(
 			'div',
-			{
-				display: 'flex',
-				justifyContent: 'space-between',
-				alignItems: 'center',
-				borderTop: '2px dashed #4a3925',
-				paddingTop: 24,
-				fontSize: 26,
-				color: '#a3865a'
-			},
-			h(
-				'div',
-				{ display: 'flex', alignItems: 'center', gap: 16, color: '#f4ead2' },
-				{
-					type: 'img',
-					props: { src: SEAL_SRC, width: 56, height: 56, style: { transform: 'rotate(-4deg)' } }
-				},
-				h('div', { display: 'flex', fontFamily: 'Special Elite', letterSpacing: 4 }, 'LIAM'),
-				h('div', { display: 'flex', fontWeight: 700 }, '偵探手記')
-			),
+			{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: OG.muted },
+			h('div', { display: 'flex', fontWeight: 900, color: OG.ink }, 'Liam 的部落格'),
 			h('div', { display: 'flex' }, card.footer)
 		)
 	);
@@ -148,8 +114,7 @@ export async function renderOgImage(card: OgCard, cacheKey: string): Promise<Uin
 		height: 630,
 		fonts: [
 			{ name: 'Noto Sans TC', data: sans, weight: 400, style: 'normal' },
-			{ name: 'Noto Sans TC', data: sansBold, weight: 700, style: 'normal' },
-			{ name: 'Special Elite', data: elite, weight: 400, style: 'normal' }
+			{ name: 'Noto Sans TC', data: sansBold, weight: 900, style: 'normal' },
 		]
 	});
 	const png = new Resvg(svg).render().asPng();

@@ -1,105 +1,57 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+@import './skin.css';
 
-/* The site is a physical scene (wood, paper, ink), so nothing swaps its colours
-   for a dark theme — "dark" is the room's lights going off (see .room-dark).
-   The variant is kept so existing dark: classes stay valid; it never matches. */
+/* Both themes are drawn from the skin's tokens (skin.css), so nothing needs a
+   dark: class. The variant is kept so existing ones stay valid; it never matches. */
 @custom-variant dark (&:where(.never-dark, .never-dark *));
 
+/* Tailwind's names for the skin's tokens. The case-/stamp- ramps are what older
+   pages and the admin were written with: they follow the skin too. */
 @theme {
-	--font-display: 'Instrument Serif', 'LXGW WenKai TC', ui-serif, Georgia, serif;
-	--font-mono-hack: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-	/* Pencil handwriting, for what's written on the board and its sticky notes. */
-	--font-hand: 'Iansui', 'LXGW WenKai TC', ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--sk-font-display);
+	--font-sans: var(--sk-font-body);
+	--font-mono: var(--sk-font-mono);
 
-	--color-case-50: #fdfaf3;
-	--color-case-100: #f7efd9;
-	--color-case-200: #ecdfbd;
-	--color-case-300: #dcc89a;
-	--color-case-400: #c2a877;
-	--color-case-500: #a3865a;
-	--color-case-600: #8a6d45;
-	--color-case-700: #6b5336;
-	--color-case-800: #4a3925;
-	--color-case-900: #2c2118;
-	--color-case-950: #120d0a;
+	--color-surface: var(--card);
+	--color-surface-alt: var(--card-2);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--muted);
+	--color-border-case: var(--line);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-on-accent: var(--on-accent);
+	--color-brass: var(--star);
 
-	--color-stamp-50: #fdf1ef;
-	--color-stamp-100: #f9d9d5;
-	--color-stamp-200: #f0b3ac;
-	--color-stamp-300: #e28277;
-	--color-stamp-400: #cf5a4c;
-	--color-stamp-500: #b3362b;
-	--color-stamp-600: #922a21;
-	--color-stamp-700: #74211a;
+	--color-case-50: var(--card);
+	--color-case-100: var(--card-2);
+	--color-case-200: var(--card-2);
+	--color-case-300: var(--line);
+	--color-case-400: var(--line);
+	--color-case-500: var(--muted);
+	--color-case-600: var(--muted);
+	--color-case-700: var(--muted);
+	--color-case-800: var(--ink);
+	--color-case-900: var(--ink);
+	--color-case-950: var(--slab);
+	--color-cream-100: var(--on-slab);
+	--color-phosphor-300: var(--on-slab);
+	--color-phosphor-400: var(--on-slab);
 
-	--color-cream-100: #f4ead2;
-
-	/* Fixed amber "CRT phosphor" tones for the always-dark terminal panel — not swapped by dark mode. */
-	--color-phosphor-300: #ffd98a;
-	--color-phosphor-400: #f0b429;
-	--color-phosphor-600: #b9860a;
-
-	/* Brass fittings — a material, used for rating stars and frames. */
-	--color-brass: #b8904f;
-
-	--color-surface: var(--color-case-50);
-	--color-surface-alt: var(--color-case-100);
-	--color-ink: var(--color-case-900);
-	/* Between case-600 and 700: case-600 sat right at 4.5:1 on cream, so small
-	   muted text failed contrast while fading in. This is ~6:1. */
-	--color-ink-muted: #765a35;
-	--color-border-case: var(--color-case-300);
-	--color-accent: var(--color-stamp-500);
-	--color-accent-strong: var(--color-stamp-600);
-}
-
-:root {
-	color-scheme: light;
-	/* The case board every page is pinned to (BoardBackdrop, SiteBar, the homepage). */
-	--b-bg: #ebe4d6;
-	--b-bg-2: #e2d9c7;
-	--b-grid: rgb(70 45 20 / 0.07);
-	--b-ghost: rgb(70 45 20 / 0.08);
-	--b-card: #fbf8f1;
-	--b-card-2: #f4eee2;
-	--b-ink: #1b1510;
-	--b-muted: #66563f;
-	--b-hair: rgb(60 40 20 / 0.12);
-	--b-red: #b3141b;
-	--b-red-glow: rgb(179 20 27 / 0.35);
-	--b-shadow:
-		0 1px 1px rgb(40 25 10 / 0.08), 0 10px 24px -8px rgb(40 25 10 / 0.28),
-		0 30px 60px -30px rgb(40 25 10 / 0.35);
-	--b-spot: rgb(255 252 240 / 0.55);
-}
-/* Lights off: the board goes dark and the one lamp follows the pointer. */
-:root[data-theme='dark'] {
-	--b-bg: #15110e;
-	--b-bg-2: #080706;
-	--b-grid: rgb(255 235 205 / 0.035);
-	--b-ghost: rgb(255 235 205 / 0.04);
-	--b-card: #1c1713;
-	--b-card-2: #231d18;
-	--b-ink: #f2eadd;
-	--b-muted: #9d8c77;
-	--b-hair: rgb(255 235 210 / 0.09);
-	--b-red: #ec4a3f; /* lifted a touch so small red type on the dark cards passes 4.5:1 */
-	--b-red-glow: rgb(236 74 63 / 0.55);
-	--b-shadow:
-		0 1px 1px rgb(0 0 0 / 0.4), 0 14px 30px -10px rgb(0 0 0 / 0.7),
-		0 40px 80px -30px rgb(0 0 0 / 0.8);
-	--b-spot: rgb(255 214 150 / 0.11);
+	--color-stamp-400: var(--accent);
+	--color-stamp-500: var(--accent);
+	--color-stamp-600: var(--accent-strong);
 }
 
 html {
-	background-color: var(--b-bg-2);
-	color: var(--color-ink);
+	background-color: var(--bg);
+	color: var(--ink);
+	font-family: var(--sk-font-body);
 	scroll-behavior: smooth;
 }
 
-/* Clears the fixed navbar when jumping to an in-page anchor (TOC links, #comments). */
+/* Clears the fixed bar when jumping to an in-page anchor (TOC links, #comments). */
 [id] {
 	scroll-margin-top: 6rem;
 }
@@ -107,202 +59,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
-	}
-}
-
-/* Page-to-page cross-fade driven by the View Transitions API (see +layout.svelte). */
-@media (prefers-reduced-motion: no-preference) {
-	::view-transition-old(root) {
-		animation: case-fade-out 0.22s ease-out forwards;
-	}
-
-	::view-transition-new(root) {
-		animation: case-fade-in 0.28s ease-out forwards;
-	}
-
-	/* Pages slide out and back in. No blur: filtering a full-page snapshot stalls weak GPUs. */
-	@keyframes case-fade-out {
-		to {
-			opacity: 0;
-			transform: translateY(-8px);
-		}
-	}
-
-	@keyframes case-fade-in {
-		from {
-			opacity: 0;
-			transform: translateY(10px);
-		}
-	}
-
-	/* Into a chapter: the board has already zoomed into the card; the sheet hangs in. */
-	:root[data-nav='into']::view-transition-old(root) {
-		animation: case-fade-out 0.2s ease-out forwards;
-	}
-	:root[data-nav='into']::view-transition-new(root) {
-		animation: vt-hang 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-	}
-	/* Back to the board: the sheet lifts off, the board comes back into view. */
-	:root[data-nav='out']::view-transition-old(root) {
-		animation: vt-lift 0.35s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
-	}
-	:root[data-nav='out']::view-transition-new(root) {
-		animation: vt-board 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-	}
-	/* Between chapters: one sheet is taken down, the next is pinned up. */
-	:root[data-nav='turn']::view-transition-old(root) {
-		animation: vt-lift 0.3s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
-	}
-	:root[data-nav='turn']::view-transition-new(root) {
-		animation: vt-hang 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
-	}
-	/* Opening a card: the card itself grows into the sheet (+layout.svelte names
-	   both "case-file"). The rest of the page fades in around it once it lands. */
-	::view-transition-group(case-file) {
-		animation-duration: 0.62s;
-		animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1);
-	}
-	/* The card's snapshot keeps its own size (not stretched with the box, which
-	   blew its text up into a blur) and fades as the sheet takes over. The sheet
-	   is opaque early, so there's no dim moment with neither on screen. */
-	::view-transition-old(case-file) {
-		height: 100%;
-		object-fit: none;
-		object-position: 50% 0;
-		animation: case-fade-out 0.22s ease-out both;
-	}
-	::view-transition-new(case-file) {
-		animation: vt-paper-in 0.22s ease-out both;
-	}
-	::view-transition-image-pair(case-file) {
-		isolation: auto;
-	}
-	:root[data-morph]::view-transition-old(root) {
-		animation: case-fade-out 0.25s ease-out forwards;
-	}
-	:root[data-morph]::view-transition-new(root) {
-		animation: case-fade-in 0.4s ease-out 0.2s both;
-	}
-	/* Back to the board: the board comes up at once and the sheet shrinks back into its card. */
-	:root[data-morph='back']::view-transition-new(root) {
-		animation: vt-board 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-	}
-	:root[data-morph='back']::view-transition-old(case-file) {
-		animation: case-fade-out 0.3s ease-in both;
-	}
-	/* The card it lands in is shown at its own size too, not blown up to the sheet's width. */
-	:root[data-morph='back']::view-transition-new(case-file) {
-		height: 100%;
-		object-fit: none;
-		object-position: 50% 0;
-	}
-	@keyframes vt-paper-in {
-		from {
-			opacity: 0;
-		}
-	}
-	@keyframes vt-hang {
-		from {
-			opacity: 0;
-			transform: translateY(28px) scale(0.985);
-		}
-	}
-	@keyframes vt-lift {
-		to {
-			opacity: 0;
-			transform: translateY(-22px) scale(0.98);
-		}
-	}
-	@keyframes vt-board {
-		from {
-			opacity: 0;
-			transform: scale(1.06);
-		}
-	}
-}
-
-/* ───────── Cards pinned to the board (actions/pinned.ts, PinString) ───────── */
-.pin-card {
-	position: relative;
-	z-index: 1;
-	transform-origin: 50% 0;
-	transition:
-		translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-		box-shadow 0.35s;
-}
-.pin-card:hover {
-	z-index: 2;
-	translate: 0 -5px;
-}
-.card-pin {
-	position: absolute;
-	z-index: 3;
-	top: -7px;
-	left: 50%;
-	width: 14px;
-	height: 14px;
-	margin-left: -7px;
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, #ff8b80, var(--pin, var(--b-red)) 45%, #6d0b0b);
-	box-shadow:
-		0 3px 4px rgb(0 0 0 / 0.35),
-		inset 0 -1px 2px rgb(0 0 0 / 0.3);
-	pointer-events: none;
-}
-.card-pin::after {
-	content: '';
-	position: absolute;
-	top: 11px;
-	left: 8px;
-	width: 12px;
-	height: 4px;
-	border-radius: 50%;
-	background: rgb(40 20 5 / 0.28);
-	filter: blur(1.5px);
-	rotate: 30deg;
-}
-/* Waiting below the fold; hung up and swung to rest once it scrolls in. */
-.pin-card.pin-wait {
-	opacity: 0;
-	transform: translateY(-26px) rotate(-5deg);
-}
-.pin-card.pin-wait .card-pin {
-	opacity: 0;
-}
-.pin-card.is-pinned {
-	animation: pin-hang 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.pin-card.is-pinned .card-pin {
-	animation: pin-press 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.12s both;
-}
-@keyframes pin-hang {
-	0% {
-		opacity: 0;
-		transform: translateY(-26px) rotate(-5deg);
-	}
-	40% {
-		opacity: 1;
-		transform: translateY(2px) rotate(2.4deg);
-	}
-	65% {
-		transform: rotate(-1.1deg);
-	}
-	85% {
-		transform: rotate(0.4deg);
-	}
-	100% {
-		transform: none;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.pin-card,
-	.pin-card.is-pinned,
-	.pin-card.is-pinned .card-pin {
-		animation: none;
-		transition: none;
-	}
-	.pin-card:hover {
-		translate: none;
 	}
 }
 
@@ -316,42 +72,29 @@ a:focus-visible .ink-line {
 	background-size: 100% 1.5px;
 }
 
-/* Shared "envelope stamp" hover treatment for card links (articles, moods, portfolio, watch). */
-/* A sheet on the desk: picked up on hover, it lifts on a spring and its shadow
-   falls longer, with a thin red edge where the lamp catches it. */
+
+/* A card you can open: it lifts on hover. */
 .case-card {
-	box-shadow:
-		0 1px 2px rgb(40 25 10 / 0.06),
-		0 10px 22px -16px rgb(40 25 10 / 0.3);
+	box-shadow: var(--shadow);
 	transition:
-		transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-		box-shadow 0.4s ease,
-		border-color 0.3s ease;
+		transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+		box-shadow 0.3s,
+		border-color 0.2s;
 }
-
 .case-card:hover {
-	transform: translateY(-4px);
-	border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-case));
-	box-shadow:
-		0 1px 2px rgb(40 25 10 / 0.08),
-		0 26px 40px -22px rgb(40 25 10 / 0.5);
+	transform: translateY(-3px);
+	border-color: var(--accent);
+	box-shadow: var(--shadow-up);
 }
-
 @media (prefers-reduced-motion: reduce) {
-	.case-card {
-		transition: none;
-	}
-
+	.case-card,
 	.case-card:hover {
 		transform: none;
+		transition: none;
 	}
 }
 
 /* ───────── Browser surfaces, themed ───────── */
-::selection {
-	background: color-mix(in srgb, var(--color-accent) 28%, transparent);
-	color: var(--color-ink);
-}
 
 html {
 	caret-color: var(--color-accent);
@@ -383,90 +126,6 @@ html {
 	}
 }
 
-/* ───────── Icon buttons: lift on a spring, lamp-lit halo, press-in ───────── */
-.icon-btn {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 9999px;
-	border: 1px solid var(--color-border-case);
-	background: color-mix(in srgb, var(--color-surface) 70%, transparent);
-	color: var(--color-ink-muted);
-	transition:
-		transform 0.35s cubic-bezier(0.25, 1.35, 0.5, 1),
-		color 0.2s ease,
-		border-color 0.2s ease,
-		box-shadow 0.3s ease,
-		background-color 0.2s ease;
-}
-.icon-btn > svg {
-	transition: transform 0.45s cubic-bezier(0.25, 1.35, 0.5, 1);
-}
-.icon-btn:hover {
-	transform: translateY(-4px);
-	color: var(--color-accent);
-	border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
-	background: var(--color-surface);
-	box-shadow:
-		0 0 0 5px color-mix(in srgb, var(--color-accent) 12%, transparent),
-		0 10px 20px -10px color-mix(in srgb, var(--color-accent) 60%, transparent);
-}
-.icon-btn:hover > svg {
-	transform: scale(1.15) rotate(-8deg);
-}
-.icon-btn:active {
-	transform: translateY(-1px) scale(0.92);
-	transition-duration: 0.08s;
-}
-
-/* ───────── Tilt cards (see actions/tilt.ts): pointer-lit glare ───────── */
-.tilt {
-	position: relative;
-	transform-style: preserve-3d;
-	will-change: transform;
-}
-.tilt::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	pointer-events: none;
-	opacity: 0;
-	transition: opacity 0.3s ease;
-	background: radial-gradient(
-		circle at var(--gx, 50%) var(--gy, 50%),
-		color-mix(in srgb, var(--color-phosphor-300) 35%, transparent),
-		transparent 55%
-	);
-	mix-blend-mode: soft-light;
-}
-.tilt:hover::after {
-	opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.icon-btn,
-	.icon-btn > svg {
-		transition: none;
-	}
-	.icon-btn:hover {
-		transform: none;
-	}
-	.icon-btn:hover > svg {
-		transform: none;
-	}
-}
-
-/* Article headings speak in the same typewriter/文楷 voice as page titles. */
-.prose :where(h1, h2, h3) {
-	font-family: var(--font-display);
-	font-weight: 400;
-	letter-spacing: 0;
-}
-
 /* Code never drops below 13px — prose-sm's 0.857em of 14px reads at ~10px on phones. */
 .prose :where(code) {
 	font-size: max(0.8125rem, 0.875em);
@@ -483,7 +142,7 @@ html {
 .heading-anchor {
 	margin-left: 0.4em;
 	color: var(--color-accent);
-	font-family: var(--font-mono-hack);
+	font-family: var(--font-mono);
 	font-size: 0.75em;
 	text-decoration: none;
 	opacity: 0;
@@ -499,178 +158,87 @@ html {
 	}
 }
 
-/* ───────── Reading a case file ───────── */
+/* ───────── Reading ───────── */
 /* The page header already says the title. */
 .prose > h1:first-child {
 	display: none;
 }
-/* Ink on the paper: the typography plugin's greys are cool blue-greys, which
-   read as a foreign print on warm stock. */
-.case-paper .prose {
-	--tw-prose-body: #3b2d20;
-	--tw-prose-headings: var(--color-case-900);
-	--tw-prose-lead: var(--color-case-700);
-	--tw-prose-bold: var(--color-case-900);
-	--tw-prose-counters: var(--color-case-600);
-	--tw-prose-bullets: var(--color-case-500);
-	--tw-prose-hr: rgb(60 40 20 / 0.16);
-	--tw-prose-quotes: var(--color-case-800);
-	--tw-prose-quote-borders: var(--color-stamp-400);
-	--tw-prose-captions: var(--color-ink-muted);
-	--tw-prose-code: var(--color-case-900);
-	--tw-prose-th-borders: rgb(60 40 20 / 0.22);
-	--tw-prose-td-borders: rgb(60 40 20 / 0.12);
+.prose {
+	--tw-prose-body: color-mix(in srgb, var(--ink) 88%, var(--page));
+	--tw-prose-headings: var(--ink);
+	--tw-prose-lead: var(--muted);
+	--tw-prose-links: var(--link);
+	--tw-prose-bold: var(--ink);
+	--tw-prose-counters: var(--muted);
+	--tw-prose-bullets: var(--accent);
+	--tw-prose-hr: var(--line);
+	--tw-prose-quotes: var(--ink);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-captions: var(--muted);
+	--tw-prose-code: var(--ink);
+	--tw-prose-th-borders: var(--line);
+	--tw-prose-td-borders: var(--line);
 }
 @media (min-width: 640px) {
-	.case-paper .prose {
+	article .prose {
 		font-size: 1.0625rem;
 		line-height: 1.95;
 	}
 }
-.case-paper .prose :where(p) {
+.prose :where(p) {
 	margin-block: 1.15em;
 }
-/* Sections are marked like a report: § and a typed rule. */
-.case-paper .prose :where(h2) {
-	padding-bottom: 0.35em;
+.prose :where(h1, h2, h3, h4) {
+	font-family: var(--font-display);
+	font-weight: var(--display-weight);
+	text-wrap: balance;
 }
-.case-paper .prose :where(h2)::before {
-	content: '§';
-	margin-right: 0.45em;
-	color: var(--color-accent);
+.prose a:not(.heading-anchor) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	transition: background-color 0.2s;
 }
-/* Links are red ink; hovering runs a highlighter under them. */
-.case-paper .prose a:not(.heading-anchor) {
-	color: #8e1d12;
-	text-decoration: none;
-	background:
-		linear-gradient(transparent 62%, rgba(255, 214, 0, 0.45) 62%) no-repeat 0 0 / 0% 100%,
-		linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
-	transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+.prose a:not(.heading-anchor):hover {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
-.case-paper .prose a:not(.heading-anchor):hover {
-	background-size:
-		100% 100%,
-		100% 1px;
-}
-/* A quote is a note slip clipped to the page. */
-.case-paper .prose :where(blockquote) {
-	margin-inline: 0.3em;
-	padding: 0.9em 1.2em;
-	border: 0;
-	background: #fff6cf;
-	color: #4a3b2c;
-	font-family: 'LXGW WenKai TC', var(--font-display);
+.prose :where(blockquote) {
 	font-style: normal;
-	box-shadow: 0 10px 16px -12px rgba(60, 35, 10, 0.55);
-	rotate: -0.4deg;
-}
-.case-paper .prose :where(blockquote p)::before,
-.case-paper .prose :where(blockquote p)::after {
-	content: none;
-}
-/* Inline code: a small typed label. */
-.case-paper .prose :where(:not(pre) > code) {
-	padding: 0.1em 0.4em;
-	border: 1px solid #d9c9a3;
-	border-radius: 3px;
-	background: #f1e6cb;
-	color: #5a2a16;
 	font-weight: 400;
 }
-.case-paper .prose :where(:not(pre) > code)::before,
-.case-paper .prose :where(:not(pre) > code)::after {
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after,
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
 	content: none;
 }
-/* Pictures are prints taped in. */
-.case-paper .prose :where(img) {
-	padding: 8px 8px 10px;
-	background: #fff;
-	box-shadow: 0 12px 20px -12px rgba(40, 25, 10, 0.6);
-	rotate: -0.6deg;
-	transition: rotate 0.25s;
+.prose :where(:not(pre) > code) {
+	padding: 0.12em 0.4em;
+	border-radius: var(--radius-chip);
+	background: var(--card-2);
+	font-weight: 500;
+	overflow-wrap: anywhere;
 }
-.case-paper .prose :where(img):hover {
-	rotate: 0deg;
+.prose :where(table) {
+	display: block;
+	overflow-x: auto;
 }
-.case-paper .prose :where(ul > li)::marker,
-.case-paper .prose :where(ol > li)::marker {
-	color: var(--color-accent);
-}
-.case-paper .prose :where(hr) {
-	border: 0;
-	text-align: center;
-}
-.case-paper .prose :where(hr)::after {
-	content: '* * *';
-	color: #76603f;
-	font-family: var(--font-mono-hack);
-	letter-spacing: 0.6em;
-}
-/* Selecting text on a page is a highlighter. */
-.case-paper ::selection {
-	background: rgba(255, 214, 0, 0.5);
-	color: inherit;
+::selection {
+	background: var(--mark);
+	color: var(--on-mark);
 }
 
 /* ───────── An article coming up as you read (actions/ink.ts) ───────── */
 .ink-wait {
 	opacity: 0;
-	transform: translateY(18px);
+	transform: translateY(16px);
 }
 .ink-in {
-	animation: ink-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--ink-delay, 0ms) both;
+	animation: ink-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--ink-delay, 0ms) both;
 }
 @keyframes ink-rise {
 	from {
 		opacity: 0;
-		transform: translateY(18px);
-	}
-}
-/* A section heading: its rule draws across once it's up. */
-.case-paper .prose :where(h2) {
-	position: relative;
-	border-bottom: 0;
-}
-.case-paper .prose :where(h2)::after {
-	content: '';
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	height: 1px;
-	background: linear-gradient(90deg, var(--color-accent), #c9b48a 18%, transparent);
-	transform-origin: left;
-}
-.case-paper .prose h2.ink-wait::after {
-	transform: scaleX(0);
-}
-.case-paper .prose h2.ink-in::after {
-	animation: ink-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--ink-delay, 0ms) + 0.2s) both;
-}
-@keyframes ink-draw {
-	from {
-		transform: scaleX(0);
-	}
-}
-/* A photo develops: from a pale, warm blur to the print. */
-.case-paper .prose .ink-in img {
-	animation: develop 1.6s ease-out calc(var(--ink-delay, 0ms) + 0.15s) both;
-}
-@keyframes develop {
-	from {
-		filter: sepia(0.8) brightness(1.5) contrast(0.6) blur(3px);
-	}
-}
-/* An evidence bag slides onto the page. */
-.case-paper .prose .code-block.ink-in,
-.case-paper .prose .ink-in .code-block {
-	animation: bag-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--ink-delay, 0ms) both;
-}
-@keyframes bag-in {
-	from {
-		opacity: 0;
-		transform: translateX(-16px) rotate(-0.6deg);
+		transform: translateY(16px);
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -678,637 +246,183 @@ html {
 		opacity: 1;
 		transform: none;
 	}
-	.ink-in,
-	.case-paper .prose .ink-in img,
-	.case-paper .prose h2.ink-in::after {
+	.ink-in {
 		animation: none;
 	}
 }
 
-/* Code blocks get a typed label strip: language on the left, copy on the right. */
+/* ───────── Code blocks: language on the left, copy on the right ───────── */
 .code-block {
 	margin: 1.6em 0;
-	border-radius: 6px;
+	border-radius: var(--radius-card);
 	overflow: hidden;
-	background: #1e1813;
-	/* An evidence bag: sealed along the top with red tape */
-	box-shadow:
-		inset 0 3px 0 var(--color-accent),
-		0 0 0 1px rgba(212, 173, 110, 0.18),
-		0 18px 34px -18px rgba(20, 12, 6, 0.6);
+	background: var(--code-bg);
 }
 .code-block > pre {
 	margin: 0 !important;
 	border-radius: 0 !important;
 	background: transparent !important;
-	color: #f4ead2;
-}
-.code-bar::before {
-	content: 'EVIDENCE';
-	margin-right: -0.4rem;
-	padding: 0.05rem 0.4rem;
-	border: 1px solid rgba(236, 74, 63, 0.6);
-	border-radius: 2px;
-	color: #f08a7e;
-	font-size: 0.62rem;
-	letter-spacing: 0.2em;
+	color: var(--code-ink);
 }
 .code-bar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.35rem 0.6rem 0.35rem 0.9rem;
-	border-bottom: 1px dashed rgba(212, 173, 110, 0.25);
-	font-family: var(--font-mono-hack);
-	font-size: 0.7rem;
-	letter-spacing: 0.12em;
-	color: #c2a877;
+	padding: 0.4rem 0.6rem 0.4rem 1rem;
+	background: rgb(255 255 255 / 0.06);
+	color: color-mix(in srgb, var(--code-ink) 75%, var(--code-bg));
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
 }
 .code-lang {
 	margin-right: auto;
 }
 .code-copy {
-	padding: 0.15rem 0.6rem;
-	border: 1px solid rgba(212, 173, 110, 0.35);
-	border-radius: 999px;
-	color: #e7dbc0;
-	letter-spacing: 0.08em;
-	transition:
-		background-color 0.15s,
-		border-color 0.15s,
-		color 0.15s;
+	min-height: 2rem;
+	padding: 0.15rem 0.75rem;
+	border: 1px solid rgb(255 255 255 / 0.25);
+	border-radius: var(--radius-btn);
+	color: var(--code-ink);
+	transition: background-color 0.15s;
 }
 .code-copy:hover {
-	background: rgba(212, 173, 110, 0.15);
-}
-.code-copy:focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 2px;
+	background: rgb(255 255 255 / 0.12);
 }
 .code-copy[data-state='done'] {
-	border-color: #e2574a;
-	color: #f2795e;
+	background: var(--accent);
+	color: var(--on-accent);
 }
 .code-copy[data-state='fail'] {
-	border-color: #cf5a4c;
-	color: #cf5a4c;
+	border-style: dashed;
 }
 
-/* ───────── Index card stock: ruled lines, cream card, a punch hole ───────── */
+/* ───────── Shared pieces ───────── */
+/* A panel: comments, records, forms. */
 .index-card {
 	position: relative;
-	background:
-		repeating-linear-gradient(
-			to bottom,
-			transparent 0,
-			transparent 27px,
-			rgba(90, 130, 170, 0.18) 27px,
-			rgba(90, 130, 170, 0.18) 28px
-		),
-		#f8f1df;
-	color: #2c2118;
-	box-shadow:
-		0 1px 0 rgba(255, 255, 255, 0.6) inset,
-		0 18px 40px -18px rgba(20, 12, 6, 0.55);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--card);
+	color: var(--ink);
 }
-.punch {
-	position: absolute;
-	left: 50%;
-	bottom: 8px;
-	width: 12px;
-	height: 12px;
-	border-radius: 50%;
-	transform: translateX(-50%);
-	background: var(--color-surface-alt);
-	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-/* A telegram form (the subscribe box): yellowed paper with perforated edges. */
 .dispatch-slip {
 	position: relative;
-	background:
-		radial-gradient(circle at 6px 0, transparent 4px, #f3e6c2 4.5px) 0 0 / 12px 8px repeat-x,
-		radial-gradient(circle at 6px 8px, transparent 4px, #f3e6c2 4.5px) 0 100% / 12px 8px repeat-x,
-		linear-gradient(#f3e6c2, #f3e6c2) 0 8px / 100% calc(100% - 16px) no-repeat;
-	color: #2c2118;
-	filter: drop-shadow(0 10px 12px rgba(60, 35, 10, 0.22));
-	rotate: -0.4deg;
-	transition:
-		rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-		filter 0.4s;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	color: var(--ink);
+	box-shadow: var(--shadow);
 }
-.dispatch-slip:focus-within,
-.dispatch-slip:hover {
-	rotate: 0deg;
-	filter: drop-shadow(0 16px 18px rgba(60, 35, 10, 0.28));
-}
-
-/* Red ink date stamp. */
+/* A small label: 現職, NEW, 使用中. */
 .date-stamp {
 	display: inline-block;
-	padding: 0.1rem 0.45rem;
-	border: 1.5px solid #b3362b;
-	border-radius: 3px;
-	color: #b3362b;
-	font-family: var(--font-mono-hack);
-	font-size: 0.72rem;
-	letter-spacing: 0.08em;
-	transform: rotate(-4deg);
-	opacity: 0.85;
+	padding: 0.12rem 0.5rem;
+	border-radius: var(--radius-chip);
+	background: var(--accent);
+	color: var(--on-accent);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
 }
-
-/* Section headings inside a page: the typewriter face, never synthetic bold. */
 @utility section-title {
 	font-family: var(--font-display);
-	font-size: 1.25rem;
-	line-height: 1.4;
-	font-weight: 400;
-	color: var(--color-ink);
-
-	/* A short red rule under it, from a pin; it draws across as the section comes in. */
-	&::after {
-		content: '';
-		display: block;
-		width: 2.75rem;
-		height: 2px;
-		margin-top: 0.4rem;
-		border-radius: 2px;
-		background: linear-gradient(90deg, var(--b-red) 0 5px, transparent 5px 8px, var(--b-red) 8px);
-		transform-origin: left;
-		transition: scale 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
-	}
+	font-size: 1.5rem;
+	line-height: 1.35;
+	font-weight: var(--display-weight);
+	color: var(--ink);
 }
-
+/* Controls take the skin's corner. */
+:where(a, button, label).rounded-full {
+	border-radius: var(--radius-btn);
+}
+:where(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-sm) {
+	border-radius: var(--radius-card);
+}
+.icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-btn);
+	background: var(--card);
+	color: var(--ink);
+	transition: background-color 0.15s;
+}
+.icon-btn:hover {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.tilt {
+	transform-style: preserve-3d;
+	will-change: transform;
+}
 /* Sections waiting to come in (the `reveal` action). */
 .rv-wait {
 	opacity: 0;
 }
-.rv-wait .section-title::after,
-.section-title.rv-wait::after {
-	scale: 0 1;
+/* Headings at the top of a page start under the bar, not a screen below it. */
+.page .pt-28 {
+	padding-top: 2.5rem;
 }
 
 /* ───────── Image zoom (proseEnhance) ───────── */
-/* In the text, a photo lifts a little off the page under the cursor. */
 .prose img[data-zoom] {
 	cursor: zoom-in;
-	border-radius: 6px;
-	transition:
-		box-shadow 0.3s,
-		translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+	border-radius: var(--radius-card);
 }
 .prose img[data-zoom]:hover,
 .prose img[data-zoom]:focus-visible {
-	translate: 0 -3px;
-	box-shadow:
-		0 0 0 2px var(--color-accent),
-		0 18px 30px -16px rgb(40 25 10 / 0.5);
-	outline: none;
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
 }
-/* Opened up: a print of the evidence pinned over the dimmed board. */
 .lightbox {
 	position: fixed;
 	inset: 0;
 	z-index: 200;
 	cursor: zoom-out;
-	background:
-		radial-gradient(ellipse at 50% 40%, rgb(40 28 18 / 0.7), rgb(12 8 6 / 0.94) 75%),
-		rgb(12 8 6 / 0.6);
-	backdrop-filter: blur(6px);
+	background: rgb(0 0 0 / 0.86);
 }
 .lightbox-img {
 	position: absolute;
 	max-width: none;
-	border-radius: 2px;
-	/* The print's border: an outline doesn't change the box, so the FLIP still lines up. */
-	outline: 10px solid #fbf8f0;
-	box-shadow:
-		0 0 0 11px rgb(60 40 20 / 0.12),
-		0 40px 80px -20px rgb(0 0 0 / 0.75);
 	transform-origin: 0 0;
-	background: var(--color-surface);
+	background: var(--card);
 }
 .lightbox-pin {
-	position: absolute;
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	transform: translate(-50%, 0);
-	background: radial-gradient(circle at 35% 30%, #ff8b80, var(--b-red, #b3261e) 45%, #6d0b0b);
-	box-shadow: 0 4px 6px rgb(0 0 0 / 0.5);
+	display: none;
 }
 .lightbox-caption {
 	position: absolute;
 	left: 50%;
 	max-width: min(36rem, calc(100vw - 3rem));
-	padding: 0.35rem 0.9rem 0.3rem;
+	padding: 0.35rem 0.9rem;
 	translate: -50% 0;
-	background: #f3e6c2;
-	box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.6);
-	color: #4a3a26;
-	font-family: var(--font-mono-hack);
-	font-size: 0.78rem;
-	letter-spacing: 0.06em;
+	background: #000;
+	color: #fff;
+	font-size: 0.85rem;
 	text-align: center;
 }
-.lightbox-caption::before {
-	content: 'EXHIBIT · ';
-	color: #8e1d12;
-}
 
-/* ───────── Every page but the homepage: one case sheet pinned to the board ───────── */
-.sheet-desk {
-	padding: 1.25rem 12px 48px;
-}
-.sheet-wrap {
-	position: relative;
-	max-width: 1080px;
-	margin: 0 auto;
-}
-/* The sheet: paper, pinned through the top, hung there when the page opens.
-   Two more sheets peek out underneath it: the rest of the file. */
-.sheet-wrap::before,
-.sheet-wrap::after {
-	content: '';
-	position: absolute;
-	z-index: 0;
-	border-radius: 6px;
-	box-shadow: 0 10px 30px -12px rgb(40 25 10 / 0.35);
-	pointer-events: none;
-}
-.sheet-wrap::before {
-	inset: 12px -7px -9px 9px;
-	background: #efe6d3;
-	rotate: 0.25deg;
-}
-.sheet-wrap::after {
-	inset: 22px 7px -17px -6px;
-	background: #e6dbc4;
-	rotate: -0.3deg;
-}
-.case-paper {
-	position: relative;
-	z-index: 1;
-	padding: 8px 0 8px;
-	border-radius: 6px;
-	color: var(--color-ink);
-	background:
-		/* the pin's dimple and the light falling across the page */
-		radial-gradient(70px 26px at 50% 0, rgb(60 40 20 / 0.09), transparent),
-		radial-gradient(120% 60% at 30% 0%, rgb(255 255 255 / 0.55), transparent 60%),
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
-		#fbf6e9;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.85),
-		inset 0 0 0 1px rgb(60 40 20 / 0.06),
-		0 1px 2px rgb(40 25 10 / 0.1),
-		0 18px 40px -16px rgb(40 25 10 / 0.38),
-		0 50px 90px -40px rgb(40 25 10 / 0.4);
-	transform-origin: 50% 0;
-	animation: sheet-hang 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-/* Motion only: the sheet is readable from the first paint and swings into place. */
-@keyframes sheet-hang {
-	0% {
-		transform: translateY(-28px) rotate(-1.4deg);
-	}
-	45% {
-		transform: translateY(2px) rotate(0.6deg);
-	}
-	72% {
-		transform: rotate(-0.25deg);
-	}
-	100% {
-		transform: none;
-	}
-}
-/* What the sheet is: chapter number and name, typed across the top */
-.sheet-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.6rem 1.6rem;
-	margin: 0 clamp(16px, 4vw, 48px);
-	padding: 20px 0 12px;
-	border-bottom: 1px dashed #d4c39f;
-}
-/* Back to the list this page belongs to: the first thing a reader can reach for. */
-.sheet-back {
-	padding: 0.3rem 0.8rem;
-	border: 1px solid #d4c39f;
-	border-radius: 999px;
-	background: #fffcf5;
-	color: #2c2118;
-	font-size: 0.82rem;
-	transition:
-		border-color 0.2s,
-		translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.sheet-back:hover {
-	border-color: #b3261e;
-	translate: -2px 0;
-}
-.sheet-label {
-	display: flex;
-	align-items: center;
-	gap: 0.55rem;
-	color: #76603f;
-	font-family: var(--font-mono-hack);
-	font-size: 0.74rem;
-	letter-spacing: 0.14em;
-}
-.sheet-label .ch-tab {
-	width: 14px;
-	height: 4px;
-	border-radius: 2px;
-	background: var(--c);
-}
-@media (max-width: 1139px) {
-	.sheet-desk {
-		padding-left: 26px;
-	}
-}
-@media (max-width: 639px) {
-	.sheet-desk {
-		padding: 0.75rem 8px 40px 20px;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.case-paper {
-		animation: none;
-	}
-}
-
-/* ───────── The red pushpin that travels with you between pages ───────── */
-.pin-target,
-.travel-pin {
-	width: 18px;
-	height: 18px;
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, #ff9a8b, #c0392b 55%, #6a1d16);
-	box-shadow:
-		0 4px 4px -1px rgba(0, 0, 0, 0.45),
-		inset 0 -2px 3px rgba(0, 0, 0, 0.25);
-}
-.travel-pin {
-	position: fixed;
-	z-index: 9999;
-	translate: -50% -50%;
-	pointer-events: none;
-	view-transition-name: travel-pin;
-}
-:root:not([data-traveling]) .pin-target {
-	view-transition-name: travel-pin;
-}
-/* On every page: pinned through the top of the sheet, like the cards on the board.
-   The lamp is up and to the left, so the pin throws its shadow down and right. */
-.page-pin::after {
-	content: '';
-	position: absolute;
-	top: 13px;
-	left: 10px;
-	width: 14px;
-	height: 5px;
-	border-radius: 50%;
-	background: rgb(40 20 5 / 0.3);
-	filter: blur(1.5px);
-	rotate: 30deg;
-}
-/* On every page: pinned through the top of the sheet, like the cards on the board */
-.page-pin {
-	position: absolute;
-	z-index: 6;
-	top: -6px;
-	left: 50%;
-	margin-left: -9px;
-	animation: pin-press 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s both;
-}
-@keyframes pin-press {
-	from {
-		transform: translateY(-10px) scale(1.5);
-		opacity: 0;
-	}
-}
-@media (prefers-reduced-motion: no-preference) {
-	::view-transition-group(travel-pin) {
-		z-index: 100;
-		animation-duration: 0.7s;
-		animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1);
-	}
-	::view-transition-old(travel-pin) {
-		animation: none;
-		opacity: 0;
-	}
-	::view-transition-new(travel-pin) {
-		animation: pin-land 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s both;
-	}
-	@keyframes pin-land {
-		from {
-			transform: scale(1.6);
-		}
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.page-pin {
-		animation: none;
-	}
-}
-
-/* The chapter's other pages, typed along the top of the sheet */
-/* The rest of the chapter, on a sticky note stuck to the sheet. On a phone and
-   narrow windows it sits across the top of the sheet; with room beside the text
-   it's stuck crooked on the top-right corner, a little over the edge. */
-.chapter-note {
-	position: relative;
-	flex-basis: 100%;
-	padding: 0.65rem 0.9rem 0.7rem;
-	background: linear-gradient(175deg, #fbf0b6, #f5e49a);
-	box-shadow:
-		0 1px 1px rgb(60 40 10 / 0.12),
-		0 10px 18px -12px rgb(60 40 10 / 0.5);
-	color: #4a3a1c;
-	font-family: var(--font-hand);
-	rotate: -0.6deg;
-}
-/* A strip of tape holding it on. */
-.chapter-note::before {
-	content: '';
-	position: absolute;
-	top: -9px;
-	left: 50%;
-	width: 58px;
-	height: 18px;
-	translate: -50% 0;
-	background: rgb(255 255 255 / 0.55);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
-	rotate: -3deg;
-}
-.cn-head {
-	color: #7a6430;
-	font-size: 0.75rem;
-	letter-spacing: 0.1em;
-}
-.chapter-note ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.15rem 1.1rem;
-	margin-top: 0.3rem;
-}
-.chapter-note a {
-	display: inline-flex;
-	gap: 0.35rem;
-	color: #3d2f16;
-	font-size: 0.92rem;
-	transition: color 0.15s;
-}
-.chapter-note a:hover {
-	color: #8e1d12;
-	text-decoration: underline;
-	text-underline-offset: 4px;
-}
-.chapter-note a.is-here {
-	color: #8e1d12;
-	font-weight: 700;
-}
-.cn-mark {
-	width: 0.8em;
-	color: #b3261e;
-}
-/* Narrower screens: one line you swipe along, so the chapter's pages don't
-   push the page itself below the fold. */
-@media (max-width: 1179px) {
-	.chapter-note {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		min-width: 0;
-		max-width: 100%;
-		padding: 0.5rem 0 0.5rem 0.85rem;
-	}
-	.cn-head {
-		flex: none;
-	}
-	.chapter-note ul {
-		flex-wrap: nowrap;
-		min-width: 0;
-		margin-top: 0;
-		padding-right: 1.2rem;
-		overflow-x: auto;
-		scrollbar-width: none;
-		mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent);
-	}
-	.chapter-note ul::-webkit-scrollbar {
-		display: none;
-	}
-	.chapter-note a {
-		white-space: nowrap;
-	}
-}
-@media (min-width: 1180px) {
-	.chapter-note {
-		position: absolute;
-		top: 64px;
-		right: -18px;
-		z-index: 3;
-		width: 9.5rem;
-		padding: 0.9rem 0.9rem 0.85rem 1rem;
-		rotate: 2.2deg;
-		transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-	}
-	.chapter-note:hover {
-		rotate: 0.6deg;
-	}
-	.chapter-note ul {
-		flex-direction: column;
-		gap: 0.2rem;
-	}
-}
-
-/* ───────── Lights off: the room goes dark except the detective's torch, which follows the cursor ───────── */
-.room-dark {
-	position: fixed;
-	left: 0;
-	top: 0;
-	z-index: 45;
-	width: 400vmax;
-	height: 400vmax;
-	margin: -200vmax 0 0 -200vmax;
-	pointer-events: none;
-	opacity: 0;
-	/* Lamp centre follows the cursor (GlobalFx); on touch it rests upper-centre. */
-	transform: translate3d(var(--fx, 50vw), var(--fy, 34vh), 0);
-	will-change: transform;
-	transition: opacity 0.35s ease;
-	/* Dim enough to feel like a torch, never so dark the page can't be read. */
-	background: radial-gradient(
-		circle at center,
-		rgba(255, 196, 120, 0.05) 0,
-		transparent 240px,
-		rgba(10, 6, 3, 0.3) 600px,
-		rgba(10, 6, 3, 0.4) 1000px
-	);
-}
-:root[data-theme='dark'][data-torch] .room-dark {
-	opacity: 1;
-}
-/* The cursor still (or scrolling): the dark lifts off the page, a little slower than it fell. */
-:root[data-theme='dark'][data-torch] .room-dark.resting {
-	opacity: 0;
-	transition-duration: 0.9s;
-}
-/* The homepage board has its own light. */
-:root:has(.board) .room-dark {
-	display: none;
-}
-/* With no cursor to carry the lamp, it can't follow what you read: on touch
-   screens the pool is wide and the dark around it soft, so text further down
-   the screen isn't left in the shadow. */
-@media (hover: none) {
-	.room-dark {
-		transform: translate3d(50vw, 40vh, 0);
-		background: radial-gradient(
-			circle at center,
-			rgba(255, 196, 120, 0.04) 0,
-			transparent 420px,
-			rgba(10, 6, 3, 0.2) 820px,
-			rgba(10, 6, 3, 0.3) 1200px
-		);
-	}
-}
-
-/* Pages were laid out under a fixed top bar; on paper they start closer to the edge. */
-.case-paper .cover,
-.case-paper .pt-28,
-.case-paper .sm\:pt-32 {
-	padding-top: 3rem;
-}
-
-/* ───────── Light-effects mode (GlobalFx's frame-rate guard sets data-lite) ─────────
-   On a device that can't keep up, the costliest paint goes first: frosted glass
-   and the blur when a card is opened. */
+/* Light-effects mode (GlobalFx's frame-rate guard sets data-lite). */
 :root[data-lite] * {
 	backdrop-filter: none !important;
 }
-:root[data-lite] .diving :is(.card, .friend-card, .file-card, .strings) {
-	filter: none !important;
-}
 
-/* ───────── Skip link: hidden until a keyboard reaches it, then a slip at the top ───────── */
 .skip-link {
 	position: fixed;
 	top: 0.75rem;
 	left: 50%;
 	z-index: 300;
-	padding: 0.5rem 1rem;
+	padding: 0.6rem 1.1rem;
 	translate: -50% calc(-100% - 1rem);
-	background: #f3e6c2;
-	box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.5);
-	color: #4a3a26;
-	font-family: var(--font-mono-hack);
-	font-size: 0.8rem;
-	letter-spacing: 0.1em;
-	transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	border-radius: var(--radius-btn);
+	background: var(--ink);
+	color: var(--page);
+	font-size: 0.9rem;
+	transition: translate 0.2s;
 }
 .skip-link:focus {
 	translate: -50% 0;
@@ -1317,24 +431,12 @@ main:focus {
 	outline: none;
 }
 
-/* ───────── Print: just the file on plain paper ─────────
-   The board, the bar, the strings and everything you'd click are left behind;
-   the sheet prints flat in black ink, and links in the text show where they go. */
+/* ───────── Print: just the text on plain paper ───────── */
 @media print {
-	.site-bar,
+	.no-print,
 	.skip-link,
-	.backdrop,
-	.depth-layer,
-	.room-dark,
-	.travel-pin,
-	.reading-thread,
-	.page-pin,
-	.chapter-note,
 	aside,
 	#comments,
-	.dispatch-slip,
-	.stamp-btn,
-	.case-end,
 	.code-copy,
 	.heading-anchor,
 	nav[aria-label='上一篇與下一篇'] {
@@ -1342,22 +444,10 @@ main:focus {
 	}
 	html,
 	body,
-	.sheet-desk,
-	.case-paper {
+	main,
+	.page {
 		background: #fff !important;
 		color: #000 !important;
-	}
-	.sheet-desk {
-		padding: 0 !important;
-	}
-	.sheet-wrap::before,
-	.sheet-wrap::after {
-		display: none !important;
-	}
-	.case-paper {
-		box-shadow: none !important;
-		animation: none !important;
-		rotate: none !important;
 	}
 	*,
 	*::before,
@@ -1381,8 +471,618 @@ main:focus {
 	.prose table {
 		break-inside: avoid;
 	}
-	.prose h2,
-	.prose h3 {
-		break-after: avoid;
+}
+
+/* ───────── Buttons, chips, links ───────── */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.4rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-btn);
+	background: var(--card);
+	color: var(--ink);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.3;
+	transition:
+		background-color 0.15s,
+		transform 0.1s;
+}
+.btn:hover {
+	background: var(--card-2);
+}
+.btn:active {
+	transform: translateY(2px);
+}
+.btn.primary {
+	border-color: transparent;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.btn.primary:hover {
+	background: var(--accent-strong);
+}
+.btn:disabled {
+	cursor: progress;
+	opacity: 0.6;
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2rem;
+	padding: 0.15rem 0.7rem;
+	border-radius: var(--radius-chip);
+	background: var(--card-2);
+	color: var(--ink);
+	font-size: 0.875rem;
+}
+.chip:hover {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.back-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	margin-inline: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
+	color: var(--muted);
+	font-weight: 600;
+}
+.back-link:hover {
+	color: var(--ink);
+}
+
+/* ───────── Page tops ───────── */
+.page {
+	min-height: 70vh;
+}
+.page-head {
+	padding-block: 2.5rem 2rem;
+}
+.page-desc {
+	max-width: 38rem;
+	margin-top: 1rem;
+	color: var(--muted);
+	font-size: 1.1rem;
+	line-height: 1.7;
+	text-wrap: pretty;
+}
+.page-extra {
+	margin-top: 1.5rem;
+}
+.post-kind {
+	font-weight: 700;
+}
+.post-title {
+	margin-top: 0.6rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.9rem, 5vw, 3.1rem);
+	font-weight: var(--display-weight);
+	line-height: 1.25;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+.post-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	margin-top: 1rem;
+	color: var(--muted);
+}
+.post-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 1rem;
+}
+.post-end {
+	margin-block: 3.5rem 2rem;
+	text-align: center;
+	font-weight: 700;
+}
+
+/* Previous / next / related */
+.sides {
+	display: grid;
+	gap: 0.75rem;
+}
+@media (min-width: 640px) {
+	.sides {
+		grid-template-columns: 1fr 1fr;
 	}
+	.side.next {
+		text-align: right;
+	}
+}
+.side,
+.rel {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1rem 1.2rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--card);
+}
+.side:hover,
+.rel:hover {
+	border-color: var(--accent);
+}
+.side-kicker,
+.rel-kind,
+.rel-date {
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+}
+.side-title,
+.rel-title {
+	font-family: var(--font-sans);
+	font-weight: 700;
+	line-height: 1.5;
+}
+.related-head {
+	margin-bottom: 0.9rem;
+	font-family: var(--font-sans);
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+.related {
+	display: grid;
+	gap: 0.75rem;
+}
+@media (min-width: 768px) {
+	.related {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* ───────── Empty ───────── */
+.empty {
+	margin-block: 2rem;
+	padding: 3rem 1.5rem;
+	border-radius: var(--radius-card);
+	background: var(--card);
+	text-align: center;
+}
+.empty-title {
+	font-family: var(--font-display);
+	font-size: 1.4rem;
+	font-weight: var(--display-weight);
+}
+.empty-note {
+	margin-top: 0.5rem;
+	color: var(--muted);
+}
+
+/* ───────── /blog ───────── */
+.more > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.8rem;
+	min-height: 2.75rem;
+	cursor: pointer;
+}
+.more-hint {
+	font-size: 0.85rem;
+}
+.tag-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2rem;
+}
+.tag-link:hover {
+	color: var(--ink);
+}
+.tag-link.is-on {
+	color: var(--accent);
+	font-weight: 700;
+}
+.cats {
+	display: flex;
+	gap: 0.4rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.cat {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border-radius: var(--radius-btn);
+	font-weight: 600;
+}
+.cat:hover {
+	background: var(--card-2);
+}
+.cat.is-on {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.cat-count {
+	margin-left: 0.4rem;
+	font-size: 0.8em;
+	opacity: 0.75;
+}
+.month {
+	margin-top: 2.75rem;
+}
+.month-head {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7rem;
+	margin-bottom: 1rem;
+}
+.month-no {
+	font-family: var(--font-display);
+	font-size: 2.2rem;
+	font-weight: var(--display-weight);
+	line-height: 1;
+}
+.month-rule {
+	flex: 1;
+}
+.month-year,
+.month-count {
+	color: var(--muted);
+	font-family: var(--font-sans);
+}
+.files {
+	display: grid;
+	gap: 0.75rem;
+}
+.file {
+	position: relative;
+	padding: 1.2rem 1.4rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--card);
+}
+.file:hover {
+	border-color: var(--accent);
+}
+.file-meta {
+	display: flex;
+	gap: 0.8rem;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+}
+.file-kind {
+	color: var(--ink);
+	font-weight: 700;
+}
+.file-title {
+	margin-top: 0.35rem;
+	font-family: var(--font-sans);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.file-excerpt {
+	display: -webkit-box;
+	margin-top: 0.4rem;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	color: var(--muted);
+}
+.file-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem 0.8rem;
+	margin-top: 0.5rem;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+}
+.file-foot {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem 1.1rem;
+	margin-top: 0.6rem;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+}
+.foot-btn {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	min-height: 2.75rem;
+}
+.foot-btn:hover {
+	color: var(--ink);
+}
+.file-go {
+	display: none;
+}
+
+/* ───────── /portfolio, /watch, /thinking, /messages, /contents ───────── */
+.projects {
+	display: grid;
+	gap: 1rem;
+}
+@media (min-width: 640px) {
+	.projects {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.project {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	min-height: 12rem;
+	padding: 1.4rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--card);
+}
+.project:hover {
+	border-color: var(--accent);
+}
+.project-no,
+.owner {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+}
+.project-title {
+	font-family: var(--font-display);
+	font-size: 1.6rem;
+	font-weight: var(--display-weight);
+	overflow-wrap: anywhere;
+}
+.project-desc {
+	color: var(--muted);
+}
+.project-foot {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-top: auto;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.9rem;
+}
+.project-go {
+	margin-left: auto;
+	color: var(--ink);
+	font-weight: 700;
+}
+.show img,
+.show > div:first-child {
+	border-radius: var(--radius-card);
+}
+.slips {
+	display: grid;
+	gap: 0.9rem;
+}
+.slip {
+	padding: 1.1rem 1.3rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--card);
+}
+.slip-time {
+	display: flex;
+	justify-content: space-between;
+	color: var(--muted);
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+}
+.slip-body {
+	margin-top: 0.4rem;
+	font-size: 1.1rem;
+	line-height: 1.75;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+.slip-link {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	margin-top: 0.6rem;
+	color: var(--link);
+}
+.rules-note {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 1.5rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--radius-card);
+	background: var(--card-2);
+	font-size: 0.95rem;
+}
+.chapters {
+	display: grid;
+	gap: 2.5rem;
+}
+.chapter-line {
+	display: flex;
+	align-items: baseline;
+	gap: 0.8rem;
+	font-family: var(--font-display);
+	font-size: 1.7rem;
+	font-weight: var(--display-weight);
+}
+.chapter-no,
+.leader {
+	display: none;
+}
+.entries {
+	display: grid;
+	margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+	.entries {
+		grid-template-columns: 1fr 1fr;
+		column-gap: 2rem;
+	}
+}
+.entry {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 3.75rem;
+	padding-block: 0.5rem;
+	border-bottom: 1px solid var(--line);
+}
+.entry-name {
+	font-weight: 700;
+}
+.entry-note {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.entry:hover .entry-name {
+	color: var(--link);
+}
+
+/* ───────── /about ───────── */
+.about {
+	max-width: 68rem;
+	margin-inline: auto;
+	padding: 1.5rem 1.5rem 4rem;
+}
+.about-hero {
+	display: grid;
+	gap: 2rem;
+	align-items: center;
+}
+@media (min-width: 860px) {
+	.about-hero {
+		grid-template-columns: 20rem 1fr;
+		gap: 3.5rem;
+	}
+}
+.portrait {
+	position: relative;
+	width: 100%;
+	max-width: 20rem;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-radius: var(--radius-card);
+	background: #0c0b10;
+}
+.about-notes {
+	display: grid;
+	gap: 0.9rem;
+	max-width: 38rem;
+	font-size: 1.05rem;
+	line-height: 1.85;
+}
+.about-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: 1.75rem;
+}
+.about-block {
+	margin-top: 4.5rem;
+}
+.jobs {
+	margin-top: 1rem;
+}
+.job {
+	display: grid;
+	gap: 0.5rem 2.5rem;
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+@media (min-width: 720px) {
+	.job {
+		grid-template-columns: 14rem 1fr;
+	}
+}
+.job-when {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-self: start;
+	gap: 0.6rem;
+	color: var(--muted);
+}
+.job h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+}
+.job-org {
+	color: var(--muted);
+}
+.job ul {
+	display: grid;
+	gap: 0.3rem;
+	margin-top: 0.6rem;
+	padding-left: 1.1rem;
+	list-style: disc;
+}
+.cares {
+	display: grid;
+	gap: 1.5rem 2.5rem;
+	margin-top: 1.25rem;
+}
+@media (min-width: 720px) {
+	.cares {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+.cares h3 {
+	margin-top: 0.6rem;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+.cares p {
+	margin-top: 0.3rem;
+	color: var(--muted);
+}
+.tools {
+	display: grid;
+	gap: 1.25rem;
+	margin-top: 1.25rem;
+}
+.tools > div {
+	display: grid;
+	gap: 0.5rem;
+}
+@media (min-width: 720px) {
+	.tools > div {
+		grid-template-columns: 6rem 1fr;
+		align-items: center;
+	}
+}
+.tools dt {
+	font-weight: 700;
+}
+.tools dd {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.tool-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.5rem;
+	padding: 0.3rem 0.9rem;
+	border-radius: var(--radius-chip);
+	background: var(--card);
+}
+.tool-chip svg {
+	width: 1.1rem;
+	height: 1.1rem;
 }

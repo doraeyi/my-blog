@@ -6,7 +6,7 @@ import {
 	project,
 	projectCollaborator,
 	projectCommitDaily,
-	type CaseReport
+	type ProjectReport
 } from '$lib/server/db/schema';
 import * as github from './github-service';
 
@@ -40,7 +40,7 @@ export async function addProject(githubOwner: string, githubRepo: string): Promi
 }
 
 /** Saves (or clears, with null) a project's hand-written case report. */
-export async function saveCaseReport(id: string, report: CaseReport | null) {
+export async function saveProjectReport(id: string, report: ProjectReport | null) {
 	await db.update(project).set({ caseReport: report }).where(eq(project.id, id));
 }
 

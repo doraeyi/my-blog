@@ -12,7 +12,7 @@
 <Seo title="技術文章" description="前端、SvelteKit 與各種工程筆記。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="技術文章" stamp="技術" description="前端、SvelteKit 與各種工程筆記。" />
+	<PageHeader title="技術文章" description="前端、SvelteKit 與各種工程筆記。" />
 
 	{#if data.posts.length === 0}
 		<p class="mt-8 text-sm text-ink-muted">還沒有文章。</p>
