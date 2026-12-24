@@ -32,7 +32,7 @@
 	</div>
 </div>
 
-<div class="mt-6 grid gap-4 sm:grid-cols-2">
+<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 	<form
 		method="post"
 		action="?/addByTitle"
@@ -48,12 +48,12 @@
 			<input
 				name="title"
 				placeholder="片名"
-				class="flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+				class="min-w-0 flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 				required
 			/>
 			<select
 				name="type"
-				class="rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+				class="rounded-lg border border-border-case bg-surface py-2 pr-9 pl-3 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 			>
 				<option value="movie">電影</option>
 				<option value="tv">影集</option>
@@ -86,7 +86,7 @@
 				name="file"
 				accept=".csv"
 				required
-				class="flex-1 rounded-lg border border-border-case bg-surface px-3 py-1.5 text-sm text-ink file:mr-2 file:rounded-md file:border-0 file:bg-surface-alt file:px-2 file:py-1 file:text-xs file:font-medium file:text-ink"
+				class="min-w-0 flex-1 rounded-lg border border-border-case bg-surface px-3 py-1.5 text-sm text-ink file:mr-2 file:rounded-md file:border-0 file:bg-surface-alt file:px-2 file:py-1 file:text-xs file:font-medium file:text-ink"
 			/>
 			<button
 				type="submit"
@@ -259,7 +259,7 @@
 		<p class="mt-3 text-sm text-ink-muted">還沒有任何紀錄。</p>
 	{/if}
 
-	<ul class="mt-3 grid gap-4 sm:grid-cols-2">
+	<ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
 		{#each watched as item (item.id)}
 			<li
 				class="flex gap-3 rounded-2xl border border-border-case bg-surface-alt p-3 shadow-sm transition hover:shadow-md"
