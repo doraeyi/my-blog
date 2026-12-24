@@ -1,0 +1,230 @@
+/*
+ * The keyboard. A lilac desk (--bg), a keyboard case on it (--case), keycaps
+ * (--cap-*), and pages printed on a pale plate (--page). Lights off, the caps
+ * go black and the legends light up. Solid colours; depth is always a key's
+ * own side showing below its top.
+ */
+:root {
+	--bg: #c9baff;
+	--on-bg-muted: #4a3f66;
+	--page: #fbf9f4;
+	--card: #ffffff;
+	--card-2: #efe9ff;
+	--ink: #211d2b;
+	--muted: #625a73;
+	--line: #d9d0ee;
+	--accent: #5f35e0;
+	--accent-strong: #4a22c4;
+	--on-accent: #ffffff;
+	--link: #4f27cf;
+	--star: #b27a00;
+	--slab: #211d2b;
+	--on-slab: #f4f0ff;
+	--mark: #ffc22e;
+	--on-mark: #211d2b;
+	--code-bg: #211d2b;
+	--code-ink: #f0ebff;
+
+	--case: #2b2735;
+	--case-edge: #15121c;
+	--case-shadow: rgb(60 35 140 / 0.45);
+	--cap-top: #f1ece2;
+	--cap-dish: #fffdf8;
+	--cap-side: #bdb3d6;
+	--cap-ink: #2a2633;
+	--liam: #4a22c4;
+	--caret: #ff6b2c;
+	--focus: #ff6b2c;
+
+	--shadow: 0 3px 0 var(--line);
+	--shadow-up: 0 5px 0 var(--line), 0 18px 40px rgb(45 25 110 / 0.22);
+	--radius-card: 0.9rem;
+	--radius-btn: 0.65rem;
+	--radius-chip: 0.45rem;
+
+	--sk-font-display: 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-body: 'Chiron GoRound TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 900;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #15121c;
+	--on-bg-muted: #a79fbd;
+	--page: #1d1926;
+	--card: #272232;
+	--card-2: #332c44;
+	--ink: #f2eeff;
+	--muted: #b0a7c6;
+	--line: #3d3550;
+	--accent: #a68bff;
+	--accent-strong: #bba6ff;
+	--on-accent: #190e3a;
+	--link: #bba6ff;
+	--star: #ffc22e;
+	--slab: #0c0a11;
+	--code-bg: #0f0c16;
+
+	--case: #0a080e;
+	--case-edge: #000;
+	--case-shadow: rgb(120 70 255 / 0.35);
+	--cap-top: #25212e;
+	--cap-dish: #2f2a3b;
+	--cap-side: #09070d;
+	--cap-ink: #d9ccff;
+	--liam: #b79fff;
+	--shadow: 0 3px 0 #100d17;
+	--shadow-up: 0 5px 0 #100d17, 0 18px 40px rgb(0 0 0 / 0.5);
+}
+
+/* Pages sit on a plate, the desk showing around it. */
+.page {
+	width: min(100% - 1.5rem, 82rem);
+	margin: 5.25rem auto 0;
+	border-radius: 1.6rem;
+	background: var(--page);
+	box-shadow: 0 0.6rem 0 color-mix(in srgb, var(--bg) 72%, #000);
+}
+@media (max-width: 639px) {
+	.page {
+		width: calc(100% - 1rem);
+		border-radius: 1.2rem;
+	}
+}
+.back-link {
+	margin-top: 1rem;
+}
+
+/* Everything you press has a side, and sinks. */
+.btn,
+.icon-btn {
+	border-color: transparent;
+	background: var(--cap-dish);
+	box-shadow:
+		0 0 0 1px var(--line),
+		0 4px 0 var(--cap-side);
+	color: var(--ink);
+}
+.btn:hover {
+	background: var(--cap-dish);
+	transform: translateY(-1px);
+}
+.icon-btn:hover {
+	background: var(--cap-dish);
+	color: var(--ink);
+	transform: translateY(-1px);
+}
+.btn:active,
+.icon-btn:active {
+	transform: translateY(3px);
+	box-shadow:
+		0 0 0 1px var(--line),
+		0 1px 0 var(--cap-side);
+}
+.btn.primary {
+	background: #5f35e0;
+	box-shadow: 0 4px 0 #3a1aa3;
+	color: #fff;
+}
+.btn.primary:hover {
+	background: #6d44ec;
+}
+.btn.primary:active {
+	box-shadow: 0 1px 0 #3a1aa3;
+}
+
+/* Rows in a list are long keys. */
+.file,
+.project,
+.side,
+.rel,
+.slip {
+	border-color: transparent;
+	box-shadow:
+		0 0 0 1px var(--line),
+		0 5px 0 var(--cap-side);
+	transition:
+		transform 0.1s,
+		box-shadow 0.1s;
+}
+.file:hover,
+.project:hover,
+.side:hover,
+.rel:hover {
+	border-color: transparent;
+	transform: translateY(-2px);
+	box-shadow:
+		0 0 0 1px var(--accent),
+		0 7px 0 var(--accent);
+}
+.file:active,
+.project:active,
+.side:active,
+.rel:active {
+	transform: translateY(4px);
+	box-shadow:
+		0 0 0 1px var(--accent),
+		0 1px 0 var(--accent);
+}
+.files {
+	gap: 1.1rem;
+}
+.projects {
+	gap: 1.4rem 1.1rem;
+}
+
+/* A month, on a key of its own */
+.month-no {
+	display: inline-grid;
+	place-items: center;
+	min-width: 3.4rem;
+	height: 3.2rem;
+	padding-inline: 0.7rem;
+	border-radius: 0.6rem;
+	background: #ffc22e;
+	box-shadow: 0 5px 0 #b27a00;
+	color: #2d1f00;
+	font-size: 1.7rem;
+}
+.month-head {
+	align-items: center;
+	margin-bottom: 1.4rem;
+}
+
+/* Kinds of writing */
+.post-kind,
+.file-kind {
+	display: inline-block;
+	width: fit-content;
+	padding: 0.1rem 0.6rem;
+	border-radius: var(--radius-chip);
+	background: #5f35e0;
+	color: #fff;
+}
+.kind-mood .post-kind {
+	background: #ff6b2c;
+	color: #2a0d00;
+}
+.kind-blog .post-kind {
+	background: #ffc22e;
+	color: #2d1f00;
+}
+.post-head {
+	padding-top: 1.5rem;
+}
+
+/* Into a page, the key you pressed becomes its name. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.18s;
+}
+::view-transition-group(page-key) {
+	animation-duration: 0.38s;
+	animation-timing-function: cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+::view-transition-old(page-key),
+::view-transition-new(page-key) {
+	height: 100%;
+	object-fit: contain;
+	object-position: left;
+}

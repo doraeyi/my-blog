@@ -83,6 +83,13 @@
 		if (from === to) return;
 		const root = document.documentElement;
 		root.dataset.nav = to === '/' ? 'out' : from === '/' ? 'into' : 'turn';
+		// The key that opened the page turns into the page's title.
+		const key =
+			from === '/' &&
+			[...document.querySelectorAll<HTMLElement>('.home [data-code]')].find(
+				(k) => k.getAttribute('href') === to && k.offsetParent
+			);
+		if (key) key.style.viewTransitionName = 'page-key';
 		return new Promise((resolve) => {
 			const t = document.startViewTransition(async () => {
 				resolve();
