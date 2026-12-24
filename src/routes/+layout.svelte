@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import './skin.css';
 	import { resolve } from '$app/paths';
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
