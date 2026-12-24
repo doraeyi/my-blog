@@ -51,11 +51,12 @@
 		</p>
 	</div>
 	<div class="pocket">
-		<svg class="outline" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+		<svg class="shape" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
 			<path class="cut" d="M0 0H1000V930L500 1000L0 930Z" />
 			<path class="thread" d="M8 0V922L500 990L992 922V0" />
 			<path class="thread" d="M20 0V912L500 978L980 912V0" />
 		</svg>
+		{#if live}<button type="button" class="shake" onclick={() => heap?.shake()}>搖一搖</button>{/if}
 		<i class="rivet"></i><i class="rivet r"></i>
 		<div class="heap" class:live class:flat bind:this={box}>
 			{#each things as t (t.id)}
@@ -78,7 +79,6 @@
 			{/each}
 		</div>
 	</div>
-	{#if live}<button type="button" class="shake" onclick={() => heap?.shake()}>搖一搖</button>{/if}
 </div>
 
 <style>
@@ -147,7 +147,7 @@
 		min-height: 0;
 		margin: 0 clamp(0.6rem, 4vw, 4.5rem) clamp(0.6rem, 2vh, 1.4rem);
 	}
-	.outline {
+	.shape {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -237,9 +237,9 @@
 	}
 	.shake {
 		position: absolute;
-		z-index: 60;
-		right: clamp(1rem, 4vw, 4.5rem);
-		bottom: clamp(1rem, 3vh, 2rem);
+		z-index: 30;
+		top: 1rem;
+		right: 2.6rem;
 		min-height: 2.9rem;
 		padding: 0 1.3rem;
 		border-radius: 0.6rem;

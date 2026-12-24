@@ -47,8 +47,8 @@ export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<H
 	items.forEach((it, i) => {
 		const lane = [0.2, 0.52, 0.8, 0.36, 0.66, 0.12, 0.88, 0.5, 0.3][i % 9];
 		const x = Math.min(W - it.w / 2, Math.max(it.w / 2, W * lane));
-		// Colliding a little inside the drawing lets paper things overlap, as they would.
-		it.body = M.Bodies.rectangle(x, -it.h - i * H * 0.24, it.w * 0.9, it.h * 0.9, {
+		// A hair inside the drawing, so things touch instead of hovering.
+		it.body = M.Bodies.rectangle(x, -it.h - i * H * 0.24, it.w * 0.97, it.h * 0.97, {
 			chamfer: { radius: Math.min(it.w, it.h) * 0.1 },
 			restitution: 0.18,
 			friction: 0.45,

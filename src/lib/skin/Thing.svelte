@@ -148,7 +148,7 @@
 	}
 
 	.receipt {
-		padding: 1.4em 1em 0;
+		padding: 1.9em 1em 0;
 		background: #fdfdfb;
 		font-size: 1em;
 		clip-path: polygon(
@@ -214,8 +214,8 @@
 		font-weight: 800;
 	}
 	.barcode {
-		height: 2.6em;
-		margin-top: 0.8em;
+		height: 2.3em;
+		margin-top: 0.7em;
 		background: repeating-linear-gradient(
 			90deg,
 			#1b1f2a 0 2px,

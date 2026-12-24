@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+Liam 的口袋: a person introduced by what's in their pocket. Every object is a page; visitors grab, throw, and open them.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,8 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One idea, carried through: the site is a pair of jeans. Replaces the detective's-notebook identity (user request, 2026-12-25).
+- Objects are ordinary things Liam carries, drawn or photographed; no borrowed characters. What's printed on them is real site content.
 
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 

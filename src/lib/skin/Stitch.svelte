@@ -20,7 +20,13 @@
 		content: attr(data-text) / '';
 		position: absolute;
 		inset: 0;
-		background: repeating-linear-gradient(118deg, #ffc877 0 2px, #f39a2e 2px 4px, #d97a14 4px 5px);
+		--t: max(0.7px, 0.014em);
+		background: repeating-linear-gradient(
+			118deg,
+			#ffc877 0 calc(var(--t) * 1),
+			#f39a2e calc(var(--t) * 1) calc(var(--t) * 2.2),
+			#d97a14 calc(var(--t) * 2.2) calc(var(--t) * 2.8)
+		);
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;
