@@ -70,7 +70,10 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	);
 
 	// Things settle roughly the right way up, so they can still be read.
+	// After a few seconds that stops, or a wedged one would fidget forever.
+	let age = 0;
 	M.Events.on(engine, 'beforeUpdate', () => {
+		if (age > 4000) return;
 		for (const { body } of items) {
 			if (body.isSleeping) continue;
 			const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
@@ -88,6 +91,8 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	function step(now: number) {
 		let dt = Math.min(48, last ? now - last : 16);
 		last = now;
+		age = held ? 0 : age + dt;
+		if (age > 9000) for (const { body } of items) M.Sleeping.set(body, true);
 		for (; dt > 0; dt -= 8) M.Engine.update(engine, Math.min(8, dt));
 		for (const { body, w, h } of items) {
 			// Thrown clean out of the pocket: it comes back in from the top.
@@ -101,6 +106,7 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 		else frame = 0;
 	}
 	function wake() {
+		age = 0;
 		for (const { body } of items) M.Sleeping.set(body, false);
 		if (!frame) {
 			last = 0;
