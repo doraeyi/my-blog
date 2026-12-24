@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+Liam 台: a Taiwanese cable station of one. Every page is a channel; visitors surf with a remote.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,9 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One idea, carried through: the site is television. Replaces the detective's-notebook identity (user request, 2026-12-25).
+- The jokes are in the staging, never in the facts: no invented ratings, prices, viewers or quotes.
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
