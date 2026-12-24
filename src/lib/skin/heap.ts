@@ -30,7 +30,7 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	const items = els.map((el) => {
 		const w = el.offsetWidth;
 		const h = el.offsetHeight;
-		return { el, w, h, body: null as unknown as Body };
+		return { el, w, h, body: null as unknown as Body, turn: 0 };
 	});
 
 	// Walls follow the seam: straight sides, and a shallow V at the bottom.
@@ -64,6 +64,7 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 			density: 0.0012,
 			angle: ((i * 37) % 11) / 11 - 0.5
 		});
+		it.turn = it.body.inverseInertia;
 		it.el.style.zIndex = String(i + 1);
 	});
 	M.Composite.add(
@@ -77,14 +78,16 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	let held: Constraint | null = null;
 	M.Events.on(engine, 'beforeUpdate', () => {
 		if (age > 8000) return;
-		for (const { body } of items) {
-			if (body.isSleeping) continue;
-			const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
+		for (const { body, turn } of items) {
 			if (held?.bodyB === body) continue;
+			const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
 			const over = Math.abs(a) - TILT;
+			// While it's being righted its neighbours can push it, but not turn it.
+			body.inverseInertia = over > 0 ? 0 : turn;
 			if (over <= 0) continue;
-			M.Body.setAngularVelocity(body, body.angularVelocity * 0.9);
-			M.Body.rotate(body, -Math.sign(a) * Math.min(0.02, over));
+			if (body.isSleeping) M.Sleeping.set(body, false);
+			M.Body.setAngularVelocity(body, 0);
+			M.Body.rotate(body, -Math.sign(a) * Math.min(0.025, over + 0.01));
 		}
 	});
 
@@ -194,7 +197,10 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 		fit(box, share(box));
 		for (const it of items) {
 			const k = it.el.offsetWidth / it.w;
-			if (k !== 1) M.Body.scale(it.body, k, k);
+			if (k !== 1) {
+				M.Body.scale(it.body, k, k);
+				it.turn = 1 / it.body.inertia;
+			}
 			it.w = it.el.offsetWidth;
 			it.h = it.el.offsetHeight;
 			M.Body.setPosition(it.body, {
