@@ -15,7 +15,7 @@
 			<select
 				name="kind"
 				required
-				class="ml-2 rounded-lg border border-border-case bg-surface px-2 py-1.5 text-ink"
+				class="ml-2 rounded-lg border border-border-case bg-surface py-1.5 pr-9 pl-2 text-ink"
 			>
 				<option value="article">技術文章</option>
 				<option value="mood">心情</option>
