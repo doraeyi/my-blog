@@ -30,12 +30,12 @@
 	<input
 		name="repo"
 		placeholder="owner/repo 或 https://github.com/owner/repo"
-		class="flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+		class="min-w-0 flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 		required
 	/>
 	<button
 		type="submit"
-		class="flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
+		class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 	>
 		<Plus class="size-4" />
 		新增
