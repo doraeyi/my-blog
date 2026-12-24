@@ -95,7 +95,10 @@
 	function onTouchEnd(e: TouchEvent) {
 		const dy = e.changedTouches[0].clientY - touchY;
 		swiped = Math.abs(dy) > 40;
-		if (swiped) tune(at + (dy < 0 ? 1 : -1));
+		if (!swiped) return;
+		tune(at + (dy < 0 ? 1 : -1));
+		// Only the click this touch may still produce is ignored.
+		setTimeout(() => (swiped = false), 400);
 	}
 
 	// The first press of a number tunes in; pressing the one that's on goes inside.
