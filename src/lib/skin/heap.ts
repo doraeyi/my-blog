@@ -14,6 +14,8 @@ export interface Heap {
 
 /** How much of the pocket the things fill; a phone's is packed tighter. */
 const share = (box: HTMLElement) => (box.clientWidth < 700 ? 0.6 : 0.5);
+/** The most a thing may lean once it has settled, in radians. */
+const TILT = 0.22;
 const EVERYTHING = 0xffffffff;
 const WALLS = 0x0002;
 
@@ -72,13 +74,17 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	// Things settle roughly the right way up, so they can still be read.
 	// After a few seconds that stops, or a wedged one would fidget forever.
 	let age = 0;
+	let held: Constraint | null = null;
 	M.Events.on(engine, 'beforeUpdate', () => {
 		if (age > 8000) return;
 		for (const { body } of items) {
 			if (body.isSleeping) continue;
 			const a = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
-			if (Math.abs(a) > 0.14)
-				M.Body.setAngularVelocity(body, body.angularVelocity * 0.96 - Math.sign(a) * 0.006);
+			if (held?.bodyB === body) continue;
+			const over = Math.abs(a) - TILT;
+			if (over <= 0) continue;
+			M.Body.setAngularVelocity(body, body.angularVelocity * 0.9);
+			M.Body.rotate(body, -Math.sign(a) * Math.min(0.02, over));
 		}
 	});
 
@@ -115,7 +121,6 @@ export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
 	}
 
 	// Grab with mouse or finger. A press that hardly moves is still a click.
-	let held: Constraint | null = null;
 	let from = { x: 0, y: 0 };
 	let dragged = false;
 	let top = items.length + 1;
