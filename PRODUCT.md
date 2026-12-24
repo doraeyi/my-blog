@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+Liam's own keyboard: the homepage is the board he types on every day, and visitors browse with their own keys.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One idea, carried through: whatever can be pressed is a keycap. Replaces the detective's-notebook identity (user request, 2026-12-25).
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand

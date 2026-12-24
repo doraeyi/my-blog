@@ -12,5 +12,6 @@ export const milestones: { date: string; title: string; detail?: string }[] = [
 		date: '2026-10-19',
 		title: '導覽與首頁改版',
 		detail: '大型下拉選單、手記重做，新增筆記、留言板、友鏈、書櫃與配備'
-	}
+	},
+	{ date: '2026-12-25', title: '整站變成一把鍵盤', detail: '首頁就是鍵盤，按鍵就能逛' }
 ];
