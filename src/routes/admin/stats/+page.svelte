@@ -161,7 +161,7 @@
 	</svg>
 </section>
 
-<div class="mt-6 grid gap-6 md:grid-cols-2">
+<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
 	<section class="rounded-xl border border-border-case bg-surface-alt p-4">
 		<h2 class="font-semibold text-ink">熱門頁面</h2>
 		{#if data.pages.length === 0}<p class="mt-3 text-sm text-ink-muted">
