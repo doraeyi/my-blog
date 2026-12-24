@@ -925,7 +925,8 @@
 	}
 	/* Barely any height: the headline alone, no supers over it */
 	@container (max-width: 640px) and (max-height: 260px) {
-		.super {
+		.super,
+		.clock {
 			display: none;
 		}
 		.block {

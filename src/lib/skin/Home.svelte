@@ -112,6 +112,7 @@
 	<!-- Extra ways to turn the channel; the remote is the accessible one. -->
 	<div
 		class="screen"
+		role="presentation"
 		onwheel={onWheel}
 		ontouchstart={(e) => {
 			touchY = e.touches[0].clientY;

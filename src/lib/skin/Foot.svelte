@@ -41,8 +41,9 @@
 				{#each [0, 1] as copy (copy)}
 					<ul aria-hidden={copy === 1}>
 						{#each posts as p (p.path)}
-							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- path from the search index -->
+							<!-- eslint-disable svelte/no-navigation-without-resolve -- path from the search index -->
 							<li><a href={p.path} tabindex={copy ? -1 : undefined}>{p.title}</a></li>
+							<!-- eslint-enable svelte/no-navigation-without-resolve -->
 						{/each}
 					</ul>
 				{/each}
@@ -54,6 +55,7 @@
 		<ul class="links">
 			<li><a href={resolve('/')}>回去轉台</a></li>
 			<li><a href={resolve('/subscribe')}>訂閱新文章</a></li>
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a feed, not a page -->
 			<li><a href="/rss.xml">RSS</a></li>
 			<li><a href="mailto:{contactEmail}">寫信給我</a></li>
 		</ul>
