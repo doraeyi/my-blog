@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-@import './skin.css';
 
 /* Both themes are drawn from the skin's tokens (skin.css), so nothing needs a
    dark: class. The variant is kept so existing ones stay valid; it never matches. */
@@ -976,12 +975,16 @@ main:focus {
 		grid-template-columns: 20rem 1fr;
 		gap: 3.5rem;
 	}
+	.about-hero .portrait {
+		max-width: 20rem;
+		aspect-ratio: 3 / 4;
+	}
 }
 .portrait {
 	position: relative;
 	width: 100%;
-	max-width: 20rem;
-	aspect-ratio: 3 / 4;
+	max-width: 11rem;
+	aspect-ratio: 1;
 	overflow: hidden;
 	border-radius: var(--radius-card);
 	background: #0c0b10;
