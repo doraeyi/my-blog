@@ -67,7 +67,7 @@
 		<span class="plate"><b class="name">{thing.label}</b><i></i><i></i></span>
 	</span>
 {:else if thing.id === 'note'}
-	<span class="note"><b class="name">{thing.label}</b><span>寫點什麼給我吧</span></span>
+	<span class="note"><b class="name">{thing.label}</b><span>寫給我吧</span></span>
 {:else if thing.id === 'phone'}
 	<span class="phone">
 		{#if phone}<img src={phone.photo} alt="" draggable="false" />{/if}
@@ -421,6 +421,9 @@
 	}
 	:global(.small) .badge img {
 		height: 8em;
+	}
+	:global(.small) .note span {
+		white-space: nowrap;
 	}
 	:global(.small) .receipt :is(.cols, .row) {
 		font-size: 9.5px;
