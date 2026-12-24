@@ -1,6 +1,6 @@
 <div align="center">
 
-# 偵探手記 · my-blog
+# my-blog
 
 **Liam 的個人網站：技術文章、心情、碎念、作品集與觀影紀錄**
 
@@ -20,7 +20,7 @@
 
 ## 📖 簡介
 
-這是一個以「偵探手記」為主題的個人網站：文章像案件檔案、作品像證物，搭配打字機字體、檔案紙質感與 Three.js 3D 案桌場景。網站本身就是作品集的一部分，所以互動與動畫都刻意做足，手機上則改用較輕的版本。
+整個網站是一台電視，叫「Liam 台」：每一頁是一個頻道，文章是新聞台、作品是購物台、追劇是戲劇台、心情是氣象台。首頁用遙控器、滾輪、方向鍵或數字鍵轉台，手機的下半部就是遙控器。網站本身就是作品集的一部分。
 
 內容來源有兩種：mdsvex 寫的 Markdown 文章，以及存在 SQLite 的文章、心情、碎念；作品集從 GitHub 同步，觀影紀錄從 TMDB 取得。
 
@@ -33,7 +33,7 @@
 | 🎬 觀影紀錄 | `watch`：串接 TMDB                                                |
 | 📚 其他     | 書架、友站連結、留言板、Now 頁、網站歷史、時間軸封存、標籤索引    |
 | 🔍 探索     | ⌘K 搜尋面板、RSS、Sitemap、自動產生 OG 圖（satori + resvg）       |
-| 🌗 體驗     | 淺色 / 深色主題、繁中 / 英文（Paraglide）、3D 案桌首頁            |
+| 🌗 體驗     | 淺色 / 深色主題、繁中 / 英文（Paraglide）、可互動的首頁           |
 | 🔐 後台     | GitHub 登入（Better Auth）、內容管理、頁面留言                    |
 
 ## 🏗️ 系統架構
@@ -76,6 +76,7 @@ my-blog/
 │   ├── routes/              # articles、blog、moods、thinking、portfolio、watch、admin…
 │   └── lib/
 │       ├── components/
+│       ├── skin/              # 目前的主題：首頁、導覽、頁尾、標題、錯誤頁、顏色
 │       ├── content/           # Markdown 文章
 │       └── server/            # auth、db、og 圖、內容索引、留言
 ├── packages/content-toolkit/  # 共用的內容處理工具

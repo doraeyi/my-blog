@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-A "detective's notebook" (偵探手記): writing presented as case files and evidence, built by the person whose frontend skill it demonstrates.
+Liam 台: a Taiwanese cable station of one. Every page is a channel; visitors surf with a remote.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,9 @@ A "detective's notebook" (偵探手記): writing presented as case files and evi
 
 ## Brand Commitments
 
-- Keep the detective's-notebook identity (case-file paper tones, typewriter display face, evidence papers) — confirmed by the user 2026-10-19 — but raise it to its most premium, cinematic rendition.
+- One idea, carried through: the site is television. Replaces the detective's-notebook identity (user request, 2026-12-25).
+- The jokes are in the staging, never in the facts: no invented ratings, prices, viewers or quotes.
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand

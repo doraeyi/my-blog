@@ -1,0 +1,353 @@
+/*
+ * Liam 台: a Taiwanese cable station. Red slabs, yellow tags, blue bands, black
+ * bar; edges are cut on a slant, corners are square, nothing is blurred. The
+ * reading itself sits on plain white.
+ */
+:root {
+	--bg: #ffffff;
+	--page: #ffffff;
+	--card: #ffffff;
+	--card-2: #e9eefc;
+	--ink: #111217;
+	--muted: #525866;
+	--line: #c8d0e4;
+	--accent: #0a2fa8;
+	--accent-strong: #071f73;
+	--on-accent: #ffffff;
+	--link: #0a2fa8;
+	--star: #a86b00;
+	--slab: #111217;
+	--on-slab: #ffffff;
+	--mark: #ffe400;
+	--on-mark: #111217;
+	--code-bg: #111217;
+	--code-ink: #eef1ff;
+	--band: #0a2fa8;
+
+	--shadow: none;
+	--shadow-up: 0 16px 40px rgb(6 18 70 / 0.28);
+	--radius-card: 0px;
+	--radius-btn: 0px;
+	--radius-chip: 0px;
+
+	--sk-font-display: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 900;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #070b1f;
+	--page: #070b1f;
+	--card: #111838;
+	--card-2: #1b2550;
+	--ink: #f1f4ff;
+	--muted: #aab4d8;
+	--line: #2c3970;
+	--accent: #ffe400;
+	--accent-strong: #fff06b;
+	--on-accent: #111217;
+	--link: #ffe400;
+	--star: #ffe400;
+	--slab: #000000;
+	--code-bg: #000000;
+	--band: #0c1f6b;
+}
+
+.page {
+	padding-top: 3.5rem;
+}
+.back-link {
+	margin-top: 0.75rem;
+}
+
+/* The headline band runs edge to edge behind the page's own column. */
+.page-head {
+	position: relative;
+	margin-bottom: 2.5rem;
+	padding-block: 3.5rem 2rem;
+	background: var(--band);
+	box-shadow: 0 0 0 100vmax var(--band);
+	clip-path: inset(0 -100vmax);
+	color: #fff;
+}
+.page .pt-28:has(> .page-head) {
+	padding-top: 0;
+}
+.page-head .page-desc {
+	position: relative;
+	z-index: 1;
+	width: fit-content;
+	max-width: min(40rem, 100%);
+	margin-top: 0;
+	margin-left: -0.6rem;
+	padding: 0.5rem 1.4rem 0.55rem 0.9rem;
+	background: #fff;
+	color: #111217;
+	font-weight: 500;
+}
+.page-head .page-extra,
+.page-head .page-extra :is(.text-ink-muted, .more-hint, .finder, p, summary) {
+	color: #fff;
+}
+.page-head .tag-link:hover,
+.page-head .tag-link.is-on {
+	color: #ffe400;
+}
+.page-head .btn {
+	color: var(--ink);
+}
+.page-head .btn.primary {
+	color: #fff;
+}
+.about-hero .page-head {
+	margin-bottom: 1.5rem;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	clip-path: none;
+}
+.about-hero .page-desc {
+	background: #ffe400;
+}
+.portrait {
+	background: #000;
+	border-bottom: 0.7rem solid #ffe400;
+}
+
+/* Buttons are cut on the slant. */
+.btn {
+	padding-inline: 1.4rem;
+	border: 0;
+	background: var(--ink);
+	color: var(--page);
+	clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+}
+.btn:hover {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.btn.primary {
+	background: #e60023;
+	color: #fff;
+}
+.btn.primary:hover {
+	background: #b8001c;
+}
+.btn:focus-visible {
+	clip-path: none;
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
+}
+.btn.to-top {
+	background: #ffe400;
+	color: #111217;
+}
+.icon-btn {
+	background: var(--card-2);
+	border-color: transparent;
+}
+.date-stamp {
+	background: #ffe400;
+	color: #111217;
+}
+
+/* A list of posts is a run of news items: time and kind on a slab, headline big. */
+.cats {
+	gap: 0;
+	border-bottom: 4px solid #e60023;
+}
+.cat {
+	font-size: 1.05rem;
+}
+.cat.is-on {
+	background: #e60023;
+	color: #fff;
+}
+.month-no {
+	color: #e60023;
+	font-size: clamp(3.5rem, 9vw, 5.5rem);
+}
+:root[data-theme='dark'] .month-no {
+	color: #ff4d64;
+}
+.month-year {
+	font-size: 1.2rem;
+	font-weight: 700;
+}
+.files {
+	gap: 0;
+	border-top: 4px solid var(--ink);
+}
+.file {
+	padding: 1.4rem 0 0.8rem;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	background: none;
+	transition: padding-left 0.18s;
+}
+.file:hover {
+	padding-left: 1.4rem;
+	box-shadow: inset 0.6rem 0 0 #e60023;
+}
+.file-kind,
+.post-head .post-kind {
+	display: inline-block;
+	width: fit-content;
+	padding: 0.05rem 0.9rem;
+	background: #0a2fa8;
+	color: #fff;
+	font-weight: 700;
+	clip-path: polygon(0.4rem 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
+}
+.file.kind-mood .file-kind,
+.kind-mood .post-kind {
+	background: #0869bd;
+}
+.file.kind-blog .file-kind,
+.kind-blog .post-kind {
+	background: #ffe400;
+	color: #111217;
+}
+.file-title {
+	font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+	font-weight: 900;
+}
+
+/* A post: tag, headline, and a red rule under it. */
+.post-head {
+	padding-bottom: 1.5rem;
+	border-bottom: 8px solid #e60023;
+}
+.post-head .post-kind {
+	font-size: 1.05rem;
+}
+.post-head .post-title {
+	font-size: clamp(2.1rem, 6vw, 4rem);
+	line-height: 1.2;
+}
+.prose :where(h2) {
+	padding-left: 0.7em;
+	box-shadow: inset 0.3em 0 0 #e60023;
+}
+.post-end {
+	width: fit-content;
+	margin-inline: auto;
+	padding: 0.4rem 1.6rem;
+	background: #ffe400;
+	color: #111217;
+}
+.toc-mark {
+	background: #e60023 !important;
+}
+
+/* 節目表: a section a row, its pages in slots across. */
+.chapters {
+	gap: 0.6rem;
+}
+.chapter {
+	display: grid;
+	background: var(--card-2);
+}
+.chapter-line {
+	align-items: center;
+	min-height: 4rem;
+	padding: 0.8rem 1.2rem;
+	background: #0a2fa8;
+	color: #fff;
+	font-size: 1.6rem;
+}
+.chapter-line:hover {
+	background: #e60023;
+}
+.chapter > .blurb {
+	align-self: center;
+	padding: 1rem 1.2rem;
+	color: var(--ink);
+	font-size: 1rem;
+}
+.entries {
+	gap: 2px;
+	margin: 0;
+	padding: 2px;
+}
+.entry {
+	height: 100%;
+	min-height: 4.6rem;
+	padding: 0.7rem 1.1rem;
+	border: 0;
+	background: var(--card);
+}
+.entry-name {
+	font-size: 1.1rem;
+	font-weight: 900;
+}
+.entry:hover {
+	background: #ffe400;
+	color: #111217;
+}
+.entry:hover :is(.entry-name, .entry-note) {
+	color: #111217;
+}
+@media (min-width: 768px) {
+	.chapter {
+		grid-template-columns: 11rem 1fr;
+	}
+}
+
+/* 購物台's shelves */
+.project {
+	border-width: 3px;
+	border-color: var(--ink);
+}
+.project:hover {
+	border-color: #e60023;
+	background: #ffe400;
+	color: #111217;
+}
+.project:hover :is(.project-desc, .project-no, .owner, .project-foot, .project-go) {
+	color: #111217;
+}
+.project-title {
+	font-size: 2rem;
+}
+.section-title {
+	font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+}
+.job {
+	border-top: 3px solid var(--ink);
+}
+.toolset .tool-chip {
+	background: var(--card-2);
+}
+
+/* Changing page is changing channel: the picture folds to a line and opens on the next. */
+::view-transition {
+	background: #000;
+}
+::view-transition-old(root) {
+	animation: tv-off 0.16s ease-in both;
+}
+::view-transition-new(root) {
+	animation: tv-on 0.24s 0.16s cubic-bezier(0.1, 0.9, 0.3, 1) both;
+}
+@keyframes tv-off {
+	to {
+		transform: scaleY(0.005);
+		filter: brightness(3);
+	}
+}
+@keyframes tv-on {
+	from {
+		transform: scaleY(0.005);
+		filter: brightness(3);
+	}
+}
+/* Between inner pages it's only a cut. */
+:root[data-nav='turn']::view-transition-old(root) {
+	animation: none;
+	display: none;
+}
+:root[data-nav='turn']::view-transition-new(root) {
+	animation: none;
+}

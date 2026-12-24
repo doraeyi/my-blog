@@ -9,10 +9,10 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
-<Seo title="心情" description="工作與生活之間的碎碎念。" />
+<Seo title="心情" description="工作與生活之間的碎筆記。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="心情" stamp="私檔" description="工作與生活之間的碎碎念。" />
+	<PageHeader title="心情" description="工作與生活之間的碎筆記。" />
 
 	{#if data.posts.length === 0}
 		<p class="mt-8 text-sm text-ink-muted">還沒有心情文章。</p>

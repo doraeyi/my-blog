@@ -12,8 +12,7 @@
 
 <div class="mx-auto max-w-2xl px-6 pb-20">
 	<PageHeader
-		title="訂閱新檔案"
-		stamp="寄送"
+		title="訂閱"
 		description="有新文章時寄一封信給你：標題、摘要和連結，沒有廣告也不會轉給別人。"
 	/>
 	{#if data.enabled}

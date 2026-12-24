@@ -32,7 +32,7 @@
 			</span>
 			<h1 class="font-display text-2xl text-ink">{mode === 'in' ? '登入' : '建立帳號'}</h1>
 			<p class="text-sm text-ink-muted">
-				{fromComment ? '登入後會帶你回到剛剛那篇的留言區。' : '登入後就能留言、回覆和蓋章推薦。'}
+				{fromComment ? '登入後會帶你回到剛剛那篇的留言區。' : '登入後就能留言、回覆和推薦。'}
 			</p>
 		</div>
 
@@ -131,7 +131,7 @@
 
 			<button
 				disabled={sending}
-				class="mt-1 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong disabled:opacity-60"
+				class="mt-1 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong disabled:opacity-60"
 			>
 				{sending ? '處理中…' : mode === 'in' ? '登入' : '建立帳號'}
 			</button>

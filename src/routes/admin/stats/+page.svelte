@@ -66,7 +66,7 @@
 			<a
 				href={`${resolve('/admin/stats')}?days=${r}`}
 				class="rounded-md px-3 py-1 {data.days === r
-					? 'bg-accent text-white'
+					? 'bg-accent text-on-accent'
 					: 'text-ink-muted hover:text-ink'}">{r} 天</a
 			>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
@@ -82,7 +82,7 @@
 				<span class="font-display text-3xl text-ink">{k.value}</span>
 				{#if k.change}
 					<span
-						class="font-mono-hack text-xs {k.change.startsWith('-')
+						class="font-mono text-xs {k.change.startsWith('-')
 							? 'text-stamp-500'
 							: 'text-emerald-600'}">{k.change}</span
 					>
@@ -101,7 +101,7 @@
 			<span class="flex items-center gap-1"><span class="h-0.5 w-3 bg-brass"></span>訪客</span>
 		</span>
 		{#if focus}
-			<span class="font-mono-hack">
+			<span class="font-mono">
 				{focus.day} · 瀏覽 <b class="text-ink">{focus.views}</b> · 訪客
 				<b class="text-ink">{focus.visitors}</b>
 			</span>
@@ -147,7 +147,7 @@
 					x={(i + 0.5) * step}
 					y={H + 14}
 					text-anchor="middle"
-					class="fill-ink-muted font-mono-hack text-[9px]">{short(d.day)}</text
+					class="fill-ink-muted font-mono text-[9px]">{short(d.day)}</text
 				>
 			{/if}
 		{/each}
@@ -161,7 +161,7 @@
 	</svg>
 </section>
 
-<div class="mt-6 grid gap-6 md:grid-cols-2">
+<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
 	<section class="rounded-xl border border-border-case bg-surface-alt p-4">
 		<h2 class="font-semibold text-ink">熱門頁面</h2>
 		{#if data.pages.length === 0}<p class="mt-3 text-sm text-ink-muted">
@@ -179,7 +179,7 @@
 						<a href={p.path} class="min-w-0 truncate text-ink hover:text-accent"
 							>{p.title ?? p.path}</a
 						>
-						<span class="shrink-0 font-mono-hack text-xs text-ink-muted">{p.views}</span>
+						<span class="shrink-0 font-mono text-xs text-ink-muted">{p.views}</span>
 					</span>
 				</li>
 			{/each}
@@ -207,7 +207,7 @@
 								>
 							{/if}
 						</span>
-						<span class="shrink-0 font-mono-hack text-xs text-ink-muted">{s.views}</span>
+						<span class="shrink-0 font-mono text-xs text-ink-muted">{s.views}</span>
 					</span>
 				</li>
 			{/each}
@@ -221,10 +221,10 @@
 		<ol class="mt-3 divide-y divide-border-case text-sm">
 			{#each data.allTime as e, i (e.path)}
 				<li class="flex items-center gap-3 py-2">
-					<span class="w-5 font-mono-hack text-xs text-ink-muted">{i + 1}</span>
+					<span class="w-5 font-mono text-xs text-ink-muted">{i + 1}</span>
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- paths come from the content index -->
 					<a href={e.path} class="min-w-0 flex-1 truncate text-ink hover:text-accent">{e.title}</a>
-					<span class="font-mono-hack text-xs text-ink-muted">{e.views}</span>
+					<span class="font-mono text-xs text-ink-muted">{e.views}</span>
 				</li>
 			{/each}
 		</ol>
