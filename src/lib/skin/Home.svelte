@@ -4,11 +4,12 @@
 	with reduced motion they're laid out flat instead.
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import type { HomeData } from '$lib/home';
 	import type { Heap } from './heap';
 	import Stitch from './Stitch.svelte';
 	import ThingArt from './Thing.svelte';
-	import { things, type Thing } from './things';
+	import { fit, things, type Thing } from './things';
 
 	let { home }: { home: HomeData } = $props();
 
@@ -18,20 +19,31 @@
 	let near = $state<Thing | null>(null);
 	let heap: Heap | undefined;
 
+	function layFlat() {
+		flat = true;
+		fit(box, 0.34);
+	}
+
 	$effect(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			flat = true;
-			return;
+			layFlat();
+			const ro = new ResizeObserver(() => fit(box, 0.34));
+			ro.observe(box);
+			return () => ro.disconnect();
 		}
 		let gone = false;
 		void import('./heap')
-			.then((m) => m.startHeap(box, [...box.querySelectorAll<HTMLElement>('.thing')]))
-			.then((h) => {
-				if (gone) return h.stop();
-				heap = h;
+			.then(async ({ startHeap }) => {
+				if (gone) return;
+				// The class changes the sizes, so it has to be in place before they're measured.
 				live = true;
+				await tick();
+				heap = startHeap(box, [...box.querySelectorAll<HTMLElement>('.thing')]);
 			})
-			.catch(() => (flat = true));
+			.catch(() => {
+				live = false;
+				layFlat();
+			});
 		return () => {
 			gone = true;
 			heap?.stop();
@@ -83,7 +95,7 @@
 
 <style>
 	.jeans {
-		--u: clamp(0.5, calc((100vw + 100svh * 1.2) / 2500px), 1.35);
+		--u: 0.75;
 		position: relative;
 		display: grid;
 		grid-template-rows: auto 1fr;
@@ -225,9 +237,6 @@
 	}
 	.heap:not(.live) .thing {
 		position: relative;
-		font-size: calc(var(--u) * 13.6px);
-		width: calc(var(--w) * var(--u) * 0.85px);
-		height: calc(var(--h) * var(--u) * 0.85px);
 	}
 	.heap.flat .thing:nth-child(odd) {
 		rotate: -4deg;
@@ -260,8 +269,8 @@
 	}
 	@media (max-width: 640px) {
 		.jeans {
-			--u: clamp(0.5, calc((100vw * 1.3 + 100svh) / 2350px), 0.72);
-			min-height: 34rem;
+			--u: 0.44;
+			min-height: 40rem;
 		}
 		.says {
 			padding: 3rem 1.25rem 1rem;
@@ -269,7 +278,7 @@
 	}
 	@media (max-height: 560px) {
 		.jeans {
-			--u: 0.52;
+			--u: 0.4;
 			min-height: 22rem;
 			padding-top: 3.5rem;
 		}

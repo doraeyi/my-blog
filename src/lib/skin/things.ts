@@ -75,3 +75,13 @@ export const things: Thing[] = [
 	},
 	{ id: 'card', label: '友站', what: '別人給的名片：朋友的網站', href: '/friends', w: 268, h: 156 }
 ];
+
+const AREA = things.reduce((sum, t) => sum + t.w * t.h, 0);
+
+/** Scale everything so the lot takes up `share` of the pocket, whatever its size. */
+export function fit(box: HTMLElement, share: number) {
+	const u = Math.sqrt((box.clientWidth * box.clientHeight * share) / AREA);
+	const scale = Math.min(1.35, Math.max(0.36, u));
+	box.style.setProperty('--u', scale.toFixed(3));
+	box.classList.toggle('small', scale < 0.62);
+}

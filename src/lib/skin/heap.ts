@@ -1,4 +1,5 @@
-import type { Body, Constraint } from 'matter-js';
+import M, { type Body, type Constraint } from 'matter-js';
+import { fit } from './things';
 
 /**
  * The physics of the pocket: things drop in, pile up, and can be grabbed and
@@ -11,8 +12,13 @@ export interface Heap {
 	stop(): void;
 }
 
-export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<Heap> {
-	const { default: M } = await import('matter-js');
+/** How much of the pocket the things fill; a phone's is packed tighter. */
+const share = (box: HTMLElement) => (box.clientWidth < 700 ? 0.6 : 0.5);
+const EVERYTHING = 0xffffffff;
+const WALLS = 0x0002;
+
+export function startHeap(box: HTMLElement, els: HTMLElement[]): Heap {
+	fit(box, share(box));
 	const engine = M.Engine.create({ enableSleeping: true, gravity: { x: 0, y: 1.25 } });
 	const world = engine.world;
 
@@ -33,7 +39,7 @@ export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<H
 		const drop = box.clientWidth > 700 ? H * 0.07 : H * 0.03;
 		const slope = Math.atan2(drop, W / 2);
 		const len = W / 2 / Math.cos(slope) + t;
-		const o = { isStatic: true, friction: 0.7 };
+		const o = { isStatic: true, friction: 0.7, collisionFilter: { category: WALLS } };
 		walls = [
 			M.Bodies.rectangle(-t / 2, H / 2, t, H * 6, o),
 			M.Bodies.rectangle(W + t / 2, H / 2, t, H * 6, o),
@@ -134,6 +140,8 @@ export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<H
 			if (Math.hypot(p.x - from.x, p.y - from.y) < 7) return;
 			dragged = true;
 			box.classList.add('grabbing');
+			// In the hand it's above the pile, so it can be pulled out from under.
+			held.bodyB!.collisionFilter.mask = WALLS;
 			M.Composite.add(world, held);
 			wake();
 		}
@@ -143,6 +151,7 @@ export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<H
 		if (!held) return;
 		if (dragged) {
 			const b = held.bodyB!;
+			b.collisionFilter.mask = EVERYTHING;
 			M.Composite.remove(world, held);
 			const v = Math.hypot(b.velocity.x, b.velocity.y);
 			if (v > 28) M.Body.setVelocity(b, { x: (b.velocity.x / v) * 28, y: (b.velocity.y / v) * 28 });
@@ -171,6 +180,7 @@ export async function startHeap(box: HTMLElement, els: HTMLElement[]): Promise<H
 		W = box.clientWidth;
 		H = box.clientHeight;
 		build();
+		fit(box, share(box));
 		for (const it of items) {
 			const k = it.el.offsetWidth / it.w;
 			if (k !== 1) M.Body.scale(it.body, k, k);

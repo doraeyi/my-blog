@@ -408,4 +408,29 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+	/* On a phone the small print gets a floor, and there's less of it. */
+	:global(.small) .badge .sub,
+	:global(.small) .fob span,
+	:global(.small) .note span,
+	:global(.small) .t-main .sub {
+		font-size: 10px;
+	}
+	:global(.small) .film,
+	:global(.small) .card span {
+		font-size: 11px;
+	}
+	:global(.small) .badge img {
+		height: 9.2em;
+	}
+	:global(.small) .receipt :is(.cols, .row) {
+		font-size: 9.5px;
+	}
+	:global(.small) .receipt .row:nth-of-type(n + 5),
+	:global(.small) .card small,
+	:global(.small) .stub {
+		display: none;
+	}
+	:global(.small) .ticket {
+		mask: none;
+	}
 </style>
