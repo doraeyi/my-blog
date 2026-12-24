@@ -171,7 +171,7 @@
 						method="post"
 						action="?/updateProgress"
 						use:enhance
-						class="mt-2 flex items-center gap-1.5"
+						class="mt-2 flex flex-wrap items-center gap-1.5"
 					>
 						<input type="hidden" name="id" value={watching.id} />
 						<span class="text-xs text-ink-muted">S</span>
@@ -309,7 +309,7 @@
 							method="post"
 							action="?/updateProgress"
 							use:enhance
-							class="mt-2 flex items-center gap-1"
+							class="mt-2 flex flex-wrap items-center gap-1"
 						>
 							<input type="hidden" name="id" value={item.id} />
 							<span class="text-[11px] text-ink-muted">S</span>
