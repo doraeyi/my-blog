@@ -982,7 +982,7 @@
 	></canvas>
 	{#if ready}
 		<p
-			class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono-hack text-[0.65rem] tracking-widest text-ink-muted/70"
+			class="font-mono-hack pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[0.65rem] tracking-widest text-ink-muted/70"
 		>
 			拖曳旋轉
 		</p>

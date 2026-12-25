@@ -29,7 +29,7 @@
 	</p>
 {/if}
 {#if form && 'message' in form && form.message}
-	<p class="mt-4 rounded-lg border border-stamp-300 bg-stamp-50 px-3 py-2 text-sm text-stamp-600">
+	<p class="border-stamp-300 bg-stamp-50 mt-4 rounded-lg border px-3 py-2 text-sm text-stamp-600">
 		{form.message}
 	</p>
 {:else if form && 'notice' in form && form.notice}
@@ -86,7 +86,7 @@
 					>
 						<input type="hidden" name="key" value={issue.key} />
 						<button
-							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-white hover:bg-accent-strong disabled:opacity-50"
+							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-on-accent hover:bg-accent-strong disabled:opacity-50"
 							disabled={busy === `s-${issue.key}` || active.length === 0}
 						>
 							<Send class="size-3.5" />
@@ -117,7 +117,7 @@
 								? 'text-brass'
 								: 'text-ink-muted'}">{statusLabel[s.status]}</span
 					>
-					<span class="hidden font-mono-hack text-xs text-ink-muted sm:inline"
+					<span class="hidden font-mono text-xs text-ink-muted sm:inline"
 						>{s.createdAt.toLocaleDateString('zh-TW')}</span
 					>
 					<form

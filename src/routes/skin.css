@@ -1,0 +1,295 @@
+/*
+ * The stir-fry place. White tiles (--tiles), a red sign, fluorescent papers
+ * (.paper-*) brushed with a marker, and a red-ruled order slip (--slip).
+ * Loud on the wall, plain on the page. Lights off, the tiles go bottle green.
+ */
+:root {
+	--bg: #f1f4f2;
+	--grout: #cfd8d4;
+	--page: #ffffff;
+	--card: #ffffff;
+	--card-2: #fff6c2;
+	--ink: #17100e;
+	--muted: #5f514c;
+	--line: #eab3b0;
+	--accent: #d8232a;
+	--accent-strong: #a9151b;
+	--on-accent: #ffffff;
+	--link: #b8161d;
+	--star: #a86200;
+	--slab: #17100e;
+	--on-slab: #fff6c2;
+	--mark: #ffe53b;
+	--on-mark: #17100e;
+	--code-bg: #201815;
+	--code-ink: #fff3e4;
+
+	--sign: #d8232a;
+	--sign-edge: #94131a;
+	--slip: #fffdf8;
+	--slip-ink: #17100e;
+	--slip-rule: #c71d24;
+	--pen: #1c3fae;
+	--tape: rgb(238 226 190 / 0.75);
+	--tiles:
+		linear-gradient(var(--grout) 3px, transparent 3px) 0 0 / 5.5rem 5.5rem,
+		linear-gradient(90deg, var(--grout) 3px, transparent 3px) 0 0 / 5.5rem 5.5rem, var(--bg);
+
+	--shadow: none;
+	--shadow-up: 0 0.8rem 1.8rem rgb(40 20 10 / 0.28);
+	--radius-card: 0;
+	--radius-btn: 0;
+	--radius-chip: 0;
+
+	--sk-font-display: 'LXGW Marker Gothic', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 400;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #17332e;
+	--grout: #0d211d;
+	--page: #1f1715;
+	--card: #2a201d;
+	--card-2: #3a2c27;
+	--ink: #fff4e6;
+	--muted: #cdb8ac;
+	--line: #6b3532;
+	--accent: #ffe53b;
+	--accent-strong: #fff07a;
+	--on-accent: #17100e;
+	--link: #ffd75e;
+	--star: #ffe53b;
+	--slab: #100b0a;
+	--code-bg: #100b0a;
+
+	--sign: #a5181f;
+	--sign-edge: #5f0b10;
+	--slip: #2a201d;
+	--slip-ink: #fff4e6;
+	--slip-rule: #ff7d74;
+	--pen: #8fb0ff;
+	--tape: rgb(238 226 190 / 0.4);
+}
+.paper-yellow {
+	--paper: #ffe53b;
+	--paper-ink: #17100e;
+}
+.paper-pink {
+	--paper: #ff77ae;
+	--paper-ink: #17100e;
+}
+.paper-orange {
+	--paper: #ffa02e;
+	--paper-ink: #17100e;
+}
+.paper-green {
+	--paper: #6be58f;
+	--paper-ink: #17100e;
+}
+.paper-white {
+	--paper: #ffffff;
+	--paper-ink: #c4161d;
+}
+.paper-red {
+	--paper: #d8232a;
+	--paper-ink: #ffe53b;
+}
+
+body {
+	background: var(--tiles);
+}
+.page {
+	width: min(100% - 1.5rem, 78rem);
+	margin: 6.25rem auto 0;
+	padding-top: 1rem;
+	background: var(--page);
+	box-shadow: 0 1rem 2.2rem rgb(40 20 10 / 0.18);
+}
+.page > .back-link {
+	margin-top: 0.25rem;
+}
+.page-head {
+	padding-top: 2rem;
+}
+.page-desc {
+	margin-top: 1.75rem;
+}
+
+.btn {
+	border: 2px solid var(--ink);
+}
+.btn:hover {
+	background: #ffe53b;
+	color: #17100e;
+}
+.btn.primary {
+	border-color: transparent;
+	background: #d8232a;
+	color: #fff;
+}
+.btn.primary:hover {
+	background: #a9151b;
+	color: #fff;
+}
+.icon-btn {
+	border: 2px solid var(--ink);
+}
+.chip {
+	background: var(--card-2);
+}
+
+/* Lists are the printed menu: red rules, a tick box, a highlighter on the row. */
+.files,
+.slips {
+	gap: 0;
+	border-top: 2.5px solid var(--accent);
+}
+:root[data-theme='dark'] :is(.files, .slips, .chapter-line) {
+	border-color: var(--slip-rule);
+}
+.file,
+.slip {
+	border: 0;
+	border-bottom: 1.5px solid var(--line);
+	background: none;
+}
+.file {
+	padding: 1.3rem 0.5rem 0.9rem 3.6rem;
+}
+.file::before {
+	content: '';
+	position: absolute;
+	top: 1.4rem;
+	left: 0.5rem;
+	width: 1.9rem;
+	height: 1.9rem;
+	border: 2px solid var(--slip-rule);
+}
+.file::after {
+	content: '';
+	position: absolute;
+	top: 1rem;
+	left: 0.75rem;
+	width: 2.4rem;
+	height: 1.9rem;
+	background: var(--pen);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M5 15C9 17 12 21 15 26C20 14 27 7 37 3' fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+	clip-path: inset(0 100% 0 0);
+	transition: clip-path 0.22s ease-in;
+}
+.file:is(:hover, :focus-within)::after {
+	clip-path: inset(0);
+}
+.file:hover {
+	background: var(--card-2);
+}
+.file-title {
+	font-size: 1.3rem;
+}
+.month-no {
+	display: inline-grid;
+	place-items: center;
+	min-width: 3.6rem;
+	padding: 0.2rem 0.7rem 0.3rem;
+	background: #ffe53b;
+	color: #17100e;
+	rotate: -3deg;
+}
+.month-head {
+	align-items: center;
+}
+.cat {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 400;
+}
+.cat.is-on {
+	background: #ffe53b;
+	color: #17100e;
+}
+.file-kind,
+.post-kind {
+	color: var(--link);
+}
+
+/* Projects are specials, each on its own paper. */
+.projects {
+	gap: 1.6rem 1.4rem;
+}
+.project {
+	--paper: #ffe53b;
+	border: 0;
+	background: var(--paper);
+	box-shadow: 0 0.4rem 0.9rem rgb(40 20 10 / 0.25);
+	color: #17100e;
+	transition: rotate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.project:nth-child(4n + 2) {
+	--paper: #ff77ae;
+}
+.project:nth-child(4n + 3) {
+	--paper: #6be58f;
+}
+.project:nth-child(4n) {
+	--paper: #ffa02e;
+}
+.project:nth-child(odd) {
+	rotate: -0.6deg;
+}
+.project:nth-child(even) {
+	rotate: 0.7deg;
+}
+.project:hover {
+	rotate: 0deg;
+	box-shadow:
+		inset 0 0 0 4px #17100e,
+		0 0.8rem 1.4rem rgb(40 20 10 / 0.35);
+}
+.project :is(.project-no, .owner, .project-desc, .project-foot, .project-go) {
+	color: #17100e;
+}
+.project-title {
+	font-size: 2.2rem;
+	line-height: 1.2;
+}
+.side,
+.rel,
+.index-card {
+	border: 2px solid var(--slip-rule);
+}
+.side:hover,
+.rel:hover {
+	border-color: var(--slip-rule);
+	background: var(--card-2);
+}
+.chapter-line {
+	width: 100%;
+	padding-bottom: 0.3rem;
+	border-bottom: 2.5px solid var(--accent);
+	font-size: 2rem;
+}
+.date-stamp {
+	background: #d8232a;
+	color: #fff;
+}
+.rules-note {
+	border: 2px dashed var(--slip-rule);
+	background: none;
+}
+.portrait {
+	background: #17100e;
+}
+.tool-chip {
+	background: var(--card-2);
+}
+.empty {
+	border: 2px dashed var(--slip-rule);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.2s;
+}
