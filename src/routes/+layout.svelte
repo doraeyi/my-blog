@@ -10,6 +10,8 @@
 	import Shell from '$lib/skin/Shell.svelte';
 	import Foot from '$lib/skin/Foot.svelte';
 	import { THEME_COLOR } from '$lib/skin/skin';
+	import { pageFor } from '$lib/skin/pages';
+	import { tone } from '$lib/skin/tone.svelte';
 	import SearchPalette from '$lib/components/SearchPalette.svelte';
 	import BackToTop from '$lib/components/BackToTop.svelte';
 	import GlobalFx from '$lib/components/GlobalFx.svelte';
@@ -158,20 +160,23 @@
 <GlobalFx />
 <!-- For keyboards: the first Tab offers a way past the bar, straight to the page. -->
 <a href="#main" class="skip-link">跳到內容</a>
-<Shell user={data.user} unread={data.unread} />
-<SearchPalette />
+<!-- Everything in here takes the colour of its page (skin.css, .tone-*). -->
+<div class="tone tone-{tone.over ?? pageFor(page.url)?.id ?? 'home'}">
+	<Shell user={data.user} unread={data.unread} />
+	<SearchPalette />
 
-<main id="main" tabindex="-1" class:page={!onHome}>
-	{#if backTo}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static app paths from site-nav -->
-		<a href={backTo.href} class="back-link no-print">← {backTo.label}</a>
+	<main id="main" tabindex="-1" class:page={!onHome}>
+		{#if backTo}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- static app paths from site-nav -->
+			<a href={backTo.href} class="back-link no-print">← {backTo.label}</a>
+		{/if}
+		{@render children()}
+	</main>
+	{#if !onHome}
+		{#if !page.url.pathname.startsWith('/admin')}<Foot />{/if}
+		<BackToTop />
 	{/if}
-	{@render children()}
-</main>
-{#if !onHome}
-	{#if !page.url.pathname.startsWith('/admin')}<Foot />{/if}
-	<BackToTop />
-{/if}
+</div>
 
 <div style="display:none">
 	{#each locales as locale (locale)}
