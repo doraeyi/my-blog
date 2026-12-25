@@ -1,9 +1,7 @@
 <!--
-	The evidence board: every post is an index card pinned to cork, every tag a
-	manila tag, and a red string runs from each post to each of its tags — so
-	posts that share a lead hang off the same tag. Hover or focus a card and its
-	strings pull taut while everything else fades back; hover a tag to see every
-	case it ties together.
+	The post map: every post linked to each of its tags, so posts that share a
+	tag hang off the same node. Hover or focus one and its lines light up while
+	everything else fades back.
 
 	Layout is a small deterministic force simulation (springs along strings,
 	repulsion between cards), run once on the server's data. The board is a
@@ -77,7 +75,7 @@
 				y: 80 + rand() * (H - 160),
 				vx: 0,
 				vy: 0,
-				tilt: (rand() - 0.5) * (n.kind === 'post' ? 7 : 10)
+				tilt: 0
 			};
 			nodes.push(node);
 			byId.set(node.id, node);
@@ -284,7 +282,6 @@
 						onfocus={() => (focus = n.id)}
 						onblur={() => (focus = null)}
 					>
-						<span class="pin" aria-hidden="true"></span>
 						<span class="post-meta">{n.post.kind} · {n.post.date}</span>
 						<span class="post-title">{n.post.title}</span>
 						<span class="post-excerpt">{n.post.excerpt}</span>
@@ -305,9 +302,8 @@
 						onpointerleave={() => (focus = null)}
 						onfocus={() => (focus = n.id)}
 						onblur={() => (focus = null)}
-						aria-label="線索 #{n.tag}，{n.count} 篇"
+						aria-label="標籤 #{n.tag}，{n.count} 篇"
 					>
-						<span class="hole" aria-hidden="true"></span>
 						#{n.tag}
 						<span class="tag-count">{n.count}</span>
 					</a>
@@ -321,43 +317,20 @@
 	.board-wrap {
 		position: relative;
 		overflow: hidden;
-		border-radius: 6px;
-		box-shadow:
-			0 0 0 10px #5b3b22,
-			0 0 0 12px #3b2615,
-			0 30px 60px -30px rgba(0, 0, 0, 0.7);
-		margin: 12px;
+		border-radius: var(--radius-card);
+		background: var(--card-2);
 	}
 	.board-wrap.pans {
 		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-	}
-	/* A thinner frame on a phone, so more of the cork fits across. */
-	@media (max-width: 639px) {
-		.board-wrap {
-			margin: 10px 8px;
-			box-shadow:
-				0 0 0 6px #5b3b22,
-				0 0 0 8px #3b2615,
-				0 24px 40px -24px rgba(0, 0, 0, 0.7);
-		}
 	}
 	.board-sizer {
 		position: relative;
 	}
-	/* Cork: warm brown with flecks; a physical object, the same in both themes. */
 	.board {
 		position: absolute;
 		top: 0;
 		left: 0;
 		transform-origin: 0 0;
-		background:
-			radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.12) 0 1px, transparent 2px) 0 0 / 23px 19px,
-			radial-gradient(circle at 70% 60%, rgba(255, 230, 190, 0.14) 0 1px, transparent 2px) 0 0 /
-				31px 27px,
-			radial-gradient(circle at 40% 80%, rgba(60, 30, 10, 0.18) 0 1.5px, transparent 2.5px) 0 0 /
-				41px 37px,
-			radial-gradient(ellipse at 50% 40%, #c4935f, #9c6b3f 75%);
 	}
 	.strings {
 		position: absolute;
@@ -365,23 +338,18 @@
 		width: 100%;
 		height: 100%;
 		pointer-events: none;
-		z-index: 1;
 	}
 	.string {
 		fill: none;
-		stroke: #b3362b;
+		stroke: var(--muted);
 		stroke-width: 2;
-		stroke-linecap: round;
-		opacity: 0.75;
+		opacity: 0.55;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;
-		filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35));
-		transition:
-			opacity 0.2s,
-			stroke-width 0.2s;
+		transition: opacity 0.2s;
 	}
 	.drawn .string {
-		animation: draw 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+		animation: draw 0.9s ease-out forwards;
 	}
 	@keyframes draw {
 		to {
@@ -389,144 +357,81 @@
 		}
 	}
 	.has-focus .string {
-		opacity: 0.15;
+		opacity: 0.12;
 	}
 	.has-focus .string.lit {
+		stroke: var(--accent);
+		stroke-width: 4;
 		opacity: 1;
-		stroke-width: 3;
-		stroke: #d6402f;
 	}
-
 	.card {
 		position: absolute;
 		z-index: 2;
-		transform: rotate(var(--tilt));
 		transition:
-			transform 0.25s cubic-bezier(0.2, 1, 0.3, 1),
-			opacity 0.2s,
-			box-shadow 0.25s;
-		color: #2c2118;
-		text-decoration: none;
+			transform 0.2s,
+			opacity 0.2s;
 	}
 	.card:hover,
 	.card:focus-visible,
 	.card.on {
 		z-index: 3;
-		transform: rotate(0deg) scale(1.06);
-	}
-	.card:focus-visible {
-		outline: 2px solid #f0b429;
-		outline-offset: 3px;
+		transform: scale(1.05);
 	}
 	.card.dim {
-		opacity: 0.35;
+		opacity: 0.3;
 	}
-
 	.post {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
-		padding: 1.1rem 0.9rem 0.8rem;
-		border-top: 2px solid rgba(179, 54, 43, 0.65);
-		border-radius: 2px;
-		background:
-			repeating-linear-gradient(
-				to bottom,
-				transparent 0,
-				transparent 21px,
-				rgba(90, 130, 170, 0.2) 21px,
-				rgba(90, 130, 170, 0.2) 22px
-			),
-			#f8f1df;
-		box-shadow: 0 10px 18px -8px rgba(30, 15, 5, 0.55);
-	}
-	.post:hover,
-	.post.on {
-		box-shadow: 0 18px 30px -10px rgba(30, 15, 5, 0.65);
-	}
-	.pin {
-		position: absolute;
-		top: 6px;
-		left: 50%;
-		width: 14px;
-		height: 14px;
-		margin-left: -7px;
-		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #f07a6c, #b3362b 60%, #74211a);
-		box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.4);
+		padding: 0.8rem 0.9rem;
+		border-radius: var(--radius-card);
+		background: var(--card);
+		box-shadow: var(--shadow);
+		overflow: hidden;
 	}
 	.post-meta {
-		font-family: var(--font-mono-hack);
+		color: var(--muted);
 		font-size: 0.75rem;
-		letter-spacing: 0.08em;
-		color: #6b5336;
+	}
+	.post-title,
+	.post-excerpt {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
 	}
 	.post-title {
-		font-family: var(--font-display);
-		font-size: 0.98rem;
-		line-height: 1.3;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+		font-weight: 700;
+		line-height: 1.35;
 	}
 	.post-excerpt {
-		font-size: 0.75rem;
+		color: var(--muted);
+		font-size: 0.78rem;
 		line-height: 1.45;
-		color: #4a3925;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 	}
-
 	.tag {
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.35rem;
-		padding: 0 0.7rem 0 1.4rem;
-		border-radius: 3px 14px 14px 3px;
-		background: #d4ad6e;
-		font-family: var(--font-mono-hack);
-		font-size: 0.78rem;
+		padding: 0 0.7rem;
+		border-radius: var(--radius-btn);
+		background: var(--accent);
+		color: var(--on-accent);
+		font-size: 0.85rem;
+		font-weight: 600;
 		white-space: nowrap;
 		overflow: hidden;
-		box-shadow: 0 8px 14px -8px rgba(30, 15, 5, 0.6);
-	}
-	.hole {
-		position: absolute;
-		left: 0.5rem;
-		top: 50%;
-		width: 8px;
-		height: 8px;
-		margin-top: -4px;
-		border-radius: 50%;
-		background: #8a5a33;
-		box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
 	}
 	.tag-count {
-		margin-left: auto;
-		padding-left: 0.4rem;
-		color: #4a3820;
-		font-size: 0.75rem;
+		opacity: 0.75;
 	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.string {
-			stroke-dashoffset: 0;
-		}
-		.drawn .string {
 			animation: none;
-		}
-		.card {
-			transition: opacity 0.2s;
-		}
-		.card:hover,
-		.card:focus-visible,
-		.card.on {
-			transform: rotate(var(--tilt));
+			stroke-dashoffset: 0;
 		}
 	}
 </style>

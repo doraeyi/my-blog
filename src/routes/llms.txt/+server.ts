@@ -10,8 +10,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '$lib/site';
 const SECTIONS: [string, string, string][] = [
 	['/blog', '文章', '所有文章、技術文章與心情，依時間排列'],
 	['/articles', '技術文章', '前端、SvelteKit、部署與工具的實作筆記'],
-	['/board', '證物牆', '所有文章依共同標籤用紅線串起來的關係圖'],
-	['/thinking', '筆記', '短篇的想法與碎念'],
+	['/board', '文章關聯圖', '所有文章依共同標籤連起來的關係圖'],
+	['/thinking', '筆記', '短篇的想法與筆記'],
 	['/portfolio', '作品集', 'GitHub 上的專案，附 README 與 commit 熱力圖'],
 	['/watch', '追劇紀錄', '看過與正在看的影集、電影'],
 	['/setup', '裝備清單', '每天在用的硬體'],
@@ -38,7 +38,7 @@ export const GET: RequestHandler = async ({ url }) => {
 
 > ${SITE_DESCRIPTION}
 
-這是 Liam 的個人網站，以「偵探手記」為主題：文章是案件檔案，作品是證物。內容以繁體中文撰寫。引用時請附上原文連結。
+這是 Liam 的個人網站，有技術文章、心情、作品和追劇紀錄。內容以繁體中文撰寫。引用時請附上原文連結。
 
 ## 主要頁面
 

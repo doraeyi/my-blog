@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-A "detective's notebook" (偵探手記): writing presented as case files and evidence, built by the person whose frontend skill it demonstrates.
+One sentence: the homepage introduces Liam in a single sentence set as large as the screen, and its words are the links.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,7 @@ A "detective's notebook" (偵探手記): writing presented as case files and evi
 
 ## Brand Commitments
 
-- Keep the detective's-notebook identity (case-file paper tones, typewriter display face, evidence papers) — confirmed by the user 2026-10-19 — but raise it to its most premium, cinematic rendition.
+- One idea, carried through: the interface is a sentence. No objects, no icons as decoration; type and flat colour only. Replaces the detective's-notebook identity (user request, 2026-12-25).
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand

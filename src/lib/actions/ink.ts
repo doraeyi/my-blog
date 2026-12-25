@@ -1,10 +1,8 @@
 import type { Action } from 'svelte/action';
 
 /**
- * An article's text comes up block by block as you read down to it, like ink
- * coming through: paragraphs rise in, a heading's rule draws across, a photo
- * develops, an evidence bag slides onto the page. Blocks that arrive together
- * follow one another. Pass the rendered HTML (or anything that changes with
+ * An article's text comes up block by block as you read down to it, rising
+ * in. Blocks that arrive together follow one another. Pass the rendered HTML (or anything that changes with
  * it) so a new article starts over. Styles: `.ink-wait` / `.ink-in` in layout.css.
  */
 export const inkReveal: Action<HTMLElement, unknown> = (node) => {

@@ -611,14 +611,14 @@
 			href="https://sketchfab.com/3d-models/logitech-g502-x-lightspeed-cda7107cc1444b4788d747f0361f7d40"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="absolute right-3 bottom-2 font-mono-hack text-[0.6rem] tracking-wider text-ink-muted/60 transition hover:text-ink-muted"
+			class="font-mono-hack absolute right-3 bottom-2 text-[0.6rem] tracking-wider text-ink-muted/60 transition hover:text-ink-muted"
 		>
 			模型：Okopchi · CC BY 4.0
 		</a>
 	{/if}
 	{#if ready}
 		<p
-			class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono-hack text-[0.65rem] tracking-widest text-ink-muted/70"
+			class="font-mono-hack pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[0.65rem] tracking-widest text-ink-muted/70"
 		>
 			拖曳旋轉
 		</p>

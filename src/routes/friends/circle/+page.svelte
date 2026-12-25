@@ -1,5 +1,5 @@
 <script lang="ts">
-	import EmptyEvidence from '$lib/components/EmptyEvidence.svelte';
+	import EmptyState from '$lib/components/EmptyState.svelte';
 	import { resolve } from '$app/paths';
 	import Seo from '$lib/components/Seo.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
@@ -42,7 +42,6 @@
 <div class="mx-auto max-w-3xl px-6 pb-16">
 	<PageHeader
 		title="朋友圈"
-		stamp="情報"
 		description="{data.members.length} 位朋友最近寫的 {data.posts
 			.length} 篇文章，每 3 小時自動更新。"
 	>
@@ -51,7 +50,7 @@
 				href={resolve('/friends')}
 				class="inline-flex items-center gap-1 text-accent hover:underline"
 			>
-				<ArrowLeft class="size-4" /> 線人名單
+				<ArrowLeft class="size-4" /> 友站
 			</a>
 			<button
 				type="button"
@@ -97,24 +96,24 @@
 						/>
 					{/if}
 					{m?.name ?? '全部'}
-					<span class="font-mono-hack opacity-70">{m?.count ?? data.posts.length}</span>
+					<span class="font-mono opacity-70">{m?.count ?? data.posts.length}</span>
 				</button>
 			{/each}
 		</div>
 		{#if data.updatedAt}
-			<p class="mt-3 font-mono-hack text-[11px] text-ink-muted">
+			<p class="mt-3 font-mono text-[11px] text-ink-muted">
 				最後更新：{data.updatedAt.toLocaleString('zh-TW', { hour12: false })}
 			</p>
 		{/if}
 	{/if}
 
 	{#if posts.length === 0}
-		<EmptyEvidence title="朋友們還沒有新文章" note="或是還在抓，晚點再來看看。" tag="線報" />
+		<EmptyState title="朋友們還沒有新文章" note="或是還在抓，晚點再來看看。" />
 	{/if}
 
 	{#each months as month (month.label)}
 		<section class="mt-10" use:reveal={{ delay: 60 }}>
-			<h2 class="font-mono-hack text-xs tracking-widest text-ink-muted">{month.label}</h2>
+			<h2 class="font-mono text-xs tracking-widest text-ink-muted">{month.label}</h2>
 			<ol class="mt-3 border-l border-border-case">
 				{#each month.items as p (p.id)}
 					{@const m = byId.get(p.friendId)}
@@ -124,7 +123,7 @@
 						></span>
 						<div class="flex gap-3">
 							<time
-								class="w-11 shrink-0 pt-0.5 font-mono-hack text-xs text-ink-muted"
+								class="w-11 shrink-0 pt-0.5 font-mono text-xs text-ink-muted"
 								datetime={p.publishedAt.toISOString()}>{mmdd(p.publishedAt)}</time
 							>
 							<div class="min-w-0">

@@ -1,0 +1,400 @@
+/*
+ * One sentence. Every page has a colour (--tone) and the ink that reads on it
+ * (--on-tone); the reading sheet is plain. No boxes, no shadows, no objects:
+ * weight, size and flat colour do all of it. Lights off, the colour moves from
+ * the ground into the letters.
+ */
+:root {
+	--bg: #ffffff;
+	--page: #ffffff;
+	--card: #ffffff;
+	--card-2: #f0f0ee;
+	--ink: #141210;
+	--muted: #5a5650;
+	--line: #cfccc5;
+	--accent: #141210;
+	--accent-strong: #3a3631;
+	--on-accent: #ffffff;
+	--link: #141210;
+	--star: #141210;
+	--slab: #141210;
+	--on-slab: #ffffff;
+	--mark: #ffd21f;
+	--on-mark: #1a1400;
+	--code-bg: #141210;
+	--code-ink: #f6f3ec;
+
+	--shadow: none;
+	--shadow-up: 0 0 0 2px var(--ink);
+	--radius-card: 0;
+	--radius-btn: 0;
+	--radius-chip: 0;
+
+	--sk-font-display: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 800;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #141210;
+	--page: #141210;
+	--card: #141210;
+	--card-2: #2a2723;
+	--ink: #f6f3ec;
+	--muted: #b7b1a6;
+	--line: #4a453e;
+	--accent: #f6f3ec;
+	--accent-strong: #ffffff;
+	--on-accent: #141210;
+	--link: #f6f3ec;
+	--star: #f6f3ec;
+	--slab: #000000;
+	--code-bg: #000000;
+}
+
+.tone {
+	display: contents;
+	--tone: #ffd21f;
+	--on-tone: #1a1400;
+	--lit: #ffd21f;
+}
+.tone-posts {
+	--tone: #2b3cff;
+	--on-tone: #ffffff;
+	--lit: #98a3ff;
+}
+.tone-works {
+	--tone: #ff5f2e;
+	--on-tone: #1c0700;
+	--lit: #ff8059;
+}
+.tone-shows {
+	--tone: #c4005c;
+	--on-tone: #ffffff;
+	--lit: #ff74b1;
+}
+.tone-moods {
+	--tone: #ffb3d1;
+	--on-tone: #3a0018;
+	--lit: #ffb3d1;
+}
+.tone-notes {
+	--tone: #c6f24e;
+	--on-tone: #172000;
+	--lit: #c6f24e;
+}
+.tone-setup {
+	--tone: #35d3b8;
+	--on-tone: #00201a;
+	--lit: #4fe0c7;
+}
+.tone-books {
+	--tone: #6b3df0;
+	--on-tone: #ffffff;
+	--lit: #b9a2ff;
+}
+.tone-friends {
+	--tone: #ffa42b;
+	--on-tone: #241100;
+	--lit: #ffb54d;
+}
+.tone-messages {
+	--tone: #00704f;
+	--on-tone: #ffffff;
+	--lit: #55d9ac;
+}
+.tone-about {
+	--tone: #141210;
+	--on-tone: #ffd21f;
+	--lit: #ffd21f;
+}
+:root[data-theme='dark'] .tone {
+	--tone: #141210;
+	--on-tone: var(--lit);
+}
+
+/* The homepage is all ground; the colour fades over when a word is pointed at. */
+main:has(> .one) {
+	display: block;
+	background: var(--tone);
+	color: var(--on-tone);
+	transition:
+		background-color 0.35s,
+		color 0.35s;
+}
+
+.page {
+	padding-top: 4rem;
+	background: var(--page);
+}
+/* A page opens on its own colour, edge to edge. */
+.page-head {
+	padding-block: 2.5rem 2.75rem;
+	margin-bottom: 2.5rem;
+	background: var(--tone);
+	color: var(--on-tone);
+	box-shadow: 0 0 0 100vmax var(--tone);
+	clip-path: inset(0 -100vmax);
+}
+:root[data-theme='dark'] .page-head {
+	padding-bottom: 1rem;
+}
+.page-head :is(.page-desc, .page-extra, .text-ink-muted, .finder, summary, a, span) {
+	color: inherit;
+}
+.page-desc {
+	margin-top: 1.5rem;
+	font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+.page-head .finder input {
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	border-bottom: 3px solid currentColor;
+	padding-inline: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.35rem;
+}
+.page-head .finder input::placeholder {
+	color: inherit;
+	opacity: 0.75;
+}
+.page-head .finder input:focus {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+	border-color: currentColor;
+}
+.page > .back-link {
+	display: flex;
+	margin-inline: 0;
+	padding-inline: max(1.5rem, calc((100% - 56rem) / 2 + 1.5rem));
+	background: var(--tone);
+	color: var(--on-tone);
+}
+.page > .back-link:hover {
+	color: var(--on-tone);
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+.page > .about {
+	padding-top: 0;
+}
+.about-hero {
+	--ink: var(--on-tone);
+	--muted: var(--on-tone);
+	--page: var(--tone);
+	padding-block: 2.5rem 3rem;
+	background: var(--tone);
+	color: var(--on-tone);
+	box-shadow: 0 0 0 100vmax var(--tone);
+	clip-path: inset(0 -100vmax);
+}
+.about-hero .page-head {
+	margin-bottom: 1rem;
+	padding-block: 0;
+	box-shadow: none;
+	clip-path: none;
+}
+.about-hero .portrait {
+	outline: 2px solid var(--on-tone);
+}
+
+.btn,
+.icon-btn {
+	border: 2px solid currentColor;
+	background: none;
+	color: inherit;
+}
+.btn:hover,
+.icon-btn:hover {
+	background: var(--ink);
+	color: var(--page);
+}
+.btn.primary {
+	border: 2px solid var(--ink);
+	background: var(--ink);
+	color: var(--page);
+}
+.btn.primary:hover {
+	background: var(--page);
+	color: var(--ink);
+}
+.cut .btn.primary {
+	border-color: var(--on-tone);
+	background: var(--on-tone);
+	color: var(--tone);
+}
+.cut .btn:hover {
+	background: var(--on-tone);
+	color: var(--tone);
+}
+
+/* Lists: a rule, the words, and the page's colour when you point at one. */
+.files,
+.slips,
+.projects {
+	gap: 0;
+	border-top: 3px solid var(--ink);
+}
+.file,
+.slip,
+.project {
+	border: 0;
+	border-bottom: 1px solid var(--ink);
+	background: none;
+}
+.file {
+	padding: 1.5rem 0 1rem;
+	transition: padding 0.25s;
+}
+.file-title {
+	font-size: clamp(1.4rem, 3vw, 2rem);
+	font-weight: 700;
+	line-height: 1.35;
+}
+.file-title .ink-line {
+	background: none;
+}
+.file:hover,
+.project:hover,
+.side:hover,
+.rel:hover {
+	background: var(--tone);
+	color: var(--on-tone);
+	--muted: var(--on-tone);
+	--ink: var(--on-tone);
+	--color-ink: var(--on-tone);
+	--color-ink-muted: var(--on-tone);
+}
+:root[data-theme='dark'] :is(.file, .project, .side, .rel):hover {
+	background: var(--lit);
+	color: #141210;
+	--muted: #141210;
+	--ink: #141210;
+	--color-ink: #141210;
+	--color-ink-muted: #141210;
+}
+.file:hover {
+	padding-inline: 1.25rem;
+}
+.month-no {
+	font-size: clamp(4rem, 11vw, 8rem);
+	font-weight: 100;
+	letter-spacing: -0.04em;
+}
+.cats {
+	gap: 1.5rem;
+}
+.cat {
+	padding: 0;
+	font-size: 1.15rem;
+	font-weight: 400;
+}
+.cat-count {
+	display: inline-block;
+}
+.cat:hover {
+	background: none;
+	font-weight: 800;
+}
+.cat.is-on {
+	background: none;
+	color: var(--ink);
+	font-weight: 900;
+	text-decoration: underline;
+	text-decoration-thickness: 4px;
+	text-underline-offset: 0.45em;
+}
+@media (min-width: 640px) {
+	.projects {
+		grid-template-columns: 1fr;
+	}
+}
+.project {
+	min-height: 0;
+	padding: 1.5rem 0;
+	transition: padding 0.25s;
+}
+.project:hover {
+	padding-inline: 1.25rem;
+}
+.project-title {
+	font-size: clamp(2.4rem, 8vw, 5.5rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+.post-title {
+	letter-spacing: -0.01em;
+}
+.post-head .post-title {
+	font-size: clamp(2.1rem, 6vw, 4rem);
+	font-weight: 800;
+}
+.post-kind {
+	display: inline-block;
+	padding: 0.1rem 0.6rem;
+	background: var(--tone);
+	color: var(--on-tone);
+}
+:root[data-theme='dark'] .post-kind {
+	background: var(--lit);
+	color: #141210;
+}
+.chapter-line {
+	font-size: clamp(2.2rem, 6vw, 4rem);
+	border-bottom: 3px solid var(--ink);
+}
+.entry {
+	border-color: var(--ink);
+}
+.entry-name {
+	font-size: 1.15rem;
+}
+.entry:hover .entry-name {
+	font-weight: 900;
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.25em;
+}
+.section-title {
+	font-size: clamp(1.7rem, 4vw, 2.6rem);
+	font-weight: 800;
+}
+.chip,
+.tool-chip,
+.rules-note,
+.empty {
+	background: var(--card-2);
+}
+.side,
+.rel,
+.index-card {
+	border: 2px solid var(--ink);
+}
+.prose a:not(.heading-anchor) {
+	font-weight: 700;
+	text-decoration-thickness: 2px;
+}
+.prose a:not(.heading-anchor):hover {
+	background: var(--mark);
+	color: var(--on-mark);
+}
+.portrait {
+	background: #141210;
+}
+
+/* The colour is already there when the page arrives, so the words just change. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.28s;
+}
+@media (prefers-reduced-motion: reduce) {
+	main:has(> .one),
+	.file,
+	.project {
+		transition: none;
+	}
+}
