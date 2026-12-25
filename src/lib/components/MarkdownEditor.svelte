@@ -47,7 +47,7 @@
 		use:mermaidDiagrams={html}
 	>
 		{#if previewError}
-			<p class="text-sm text-stamp-500 dark:text-stamp-300">{previewError}</p>
+			<p class="dark:text-stamp-300 text-sm text-stamp-500">{previewError}</p>
 		{:else}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- html is server-rendered via renderMarkdown()+rehype-sanitize at /admin/posts/preview, admin-authored content -->
 			{@html html}

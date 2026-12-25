@@ -1,0 +1,216 @@
+/*
+ * The window. Mint walls (--bg), a painted window frame (--frame), wrought iron
+ * (--iron), a terrazzo sill (--stone) and blue enamel plates for every name.
+ * Pages are white paper on the wall. Lights off, the room goes dark; the view
+ * outside keeps its own time either way.
+ */
+:root {
+	--terrazzo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23c9b1a9'%3E%3Cpath d='M8 12l7-3 4 6-8 4zM70 30l9 2-3 7-8-2zM34 78l6-5 6 6-7 5zM98 92l8 1-2 7-8-3zM52 108l6-3 3 5-6 3z'/%3E%3C/g%3E%3Cg fill='%23b3bdb4'%3E%3Cpath d='M40 14l5 1-1 5-6-1zM100 14l7 4-5 5-5-5zM14 52l8-1 1 6-8 2zM76 66l5-4 5 4-4 5zM18 100l6 2-3 6-6-3z'/%3E%3C/g%3E%3Cg fill='%23efe7e2'%3E%3Cpath d='M22 32l7 2-3 5-6-2zM60 50l6-2 3 6-7 1zM104 54l6 3-3 5-6-3zM64 90l8-1-1 6-6 1zM84 6l5 2-2 5-5-2zM4 80l6 1-2 5-5-1z'/%3E%3C/g%3E%3C/svg%3E");
+	--bg: #bfe0d2;
+	--on-bg: #12322d;
+	--on-bg-muted: #33564f;
+	--page: #ffffff;
+	--card: #ffffff;
+	--card-2: #e6f3ed;
+	--ink: #14302c;
+	--muted: #4d6963;
+	--line: #b5cfc5;
+	--accent: #1553a0;
+	--accent-strong: #0e3f7d;
+	--on-accent: #ffffff;
+	--link: #1553a0;
+	--star: #a86a00;
+	--slab: #12322d;
+	--on-slab: #e9f7f0;
+	--mark: #ffd86b;
+	--on-mark: #14302c;
+	--code-bg: #12322d;
+	--code-ink: #e6f5ee;
+
+	--iron: #a9dcc6;
+	--shine: 0.75;
+	--frame: #2b6a5d;
+	--frame-edge: #17443b;
+	--frame-ink: #f1fbf6;
+	--stone: var(--terrazzo) #dccfc8;
+	--stone-edge: #a99a92;
+	--stone-ink: #12322d;
+	--ray: #fff3bd;
+	--ray-on: 0.9;
+
+	--shadow: none;
+	--shadow-up: 0 10px 28px rgb(10 45 38 / 0.25);
+	--radius-card: 0.25rem;
+	--radius-btn: 0.3rem;
+	--radius-chip: 0.2rem;
+
+	--sk-font-display: 'Cactus Classical Serif', 'Songti TC', 'PMingLiU', serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 400;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #0f2422;
+	--on-bg: #dcefe7;
+	--on-bg-muted: #9dbab1;
+	--page: #152e2b;
+	--card: #1b3834;
+	--card-2: #244641;
+	--ink: #e6f4ee;
+	--muted: #a5c0b8;
+	--line: #3a5d56;
+	--accent: #8dbdf5;
+	--accent-strong: #aed0fa;
+	--on-accent: #08234a;
+	--link: #a5cbf8;
+	--star: #ffd86b;
+	--slab: #091816;
+	--code-bg: #091816;
+
+	--shine: 0.35;
+	--iron: #7fb5a0;
+	--frame: #193f38;
+	--frame-edge: #081a17;
+	--stone: var(--terrazzo) #5d5a57;
+	--stone-edge: #2a2927;
+	--stone-ink: #ffffff;
+	--ray: #2b5750;
+	--ray-on: 0.8;
+}
+:root[data-theme='dark'] .sill {
+	background-blend-mode: multiply;
+}
+
+/* A sheet of paper on the wall, under the window. */
+.page {
+	width: min(100% - 1.5rem, 82rem);
+	margin-inline: auto;
+	padding-top: 0.5rem;
+	background: var(--page);
+	box-shadow: 0 1rem 2rem rgb(10 45 38 / 0.14);
+}
+.page:has(.hang) .back-link {
+	position: absolute;
+	right: max(0.75rem, calc((100% - 82rem) / 2));
+	margin-inline: 1.5rem;
+}
+
+.btn {
+	border: 2px solid var(--frame);
+	color: var(--ink);
+}
+.btn.primary {
+	background: #1553a0;
+	box-shadow:
+		inset 0 0 0 1px #1553a0,
+		inset 0 0 0 2.5px #fff;
+	color: #fff;
+}
+.btn.primary:hover {
+	background: #0e3f7d;
+}
+.icon-btn {
+	border: 2px solid var(--frame);
+}
+
+/* Everything framed is framed in iron: two bars, a square at each corner. */
+.file,
+.project,
+.side,
+.rel,
+.slip,
+.index-card {
+	--bar: color-mix(in srgb, var(--frame) 72%, var(--card));
+	border: 2px solid var(--bar);
+	background:
+		linear-gradient(var(--bar) 0 0) 0 0 / 9px 9px,
+		linear-gradient(var(--bar) 0 0) 100% 0 / 9px 9px,
+		linear-gradient(var(--bar) 0 0) 0 100% / 9px 9px,
+		linear-gradient(var(--bar) 0 0) 100% 100% / 9px 9px,
+		var(--card);
+	background-repeat: no-repeat;
+}
+.file:hover,
+.project:hover,
+.side:hover,
+.rel:hover {
+	--bar: #1553a0;
+	border-color: var(--bar);
+	background-color: color-mix(in srgb, var(--card-2) 60%, var(--card));
+}
+:root[data-theme='dark'] :is(.file, .project, .side, .rel):hover {
+	--bar: #8dbdf5;
+}
+.files {
+	gap: 0.9rem;
+}
+.file-title,
+.side-title,
+.rel-title {
+	font-weight: 700;
+}
+.month-head {
+	align-items: center;
+}
+.month-no {
+	padding: 0.2rem 0.75rem 0.3rem;
+	border-radius: 0.3rem;
+	background: #1553a0;
+	box-shadow:
+		inset 0 0 0 2px #1553a0,
+		inset 0 0 0 3.5px #fff;
+	color: #fff;
+	font-size: 1.6rem;
+}
+.month-rule {
+	height: 6px;
+	border-block: 2px solid color-mix(in srgb, var(--frame) 60%, var(--page));
+}
+.cats {
+	padding-bottom: 0.25rem;
+}
+.post-kind,
+.file-kind {
+	color: var(--link);
+}
+.chapter-line {
+	padding-bottom: 0.4rem;
+	border-bottom: 6px double var(--frame);
+}
+.project-title {
+	font-size: 1.8rem;
+}
+.portrait {
+	border: 0.7rem solid var(--frame);
+	background: #0c1230;
+	box-shadow: 0 0 0 2px var(--frame-edge);
+}
+.date-stamp {
+	background: #a12a1d;
+	color: #fff;
+}
+.tool-chip {
+	background: var(--card-2);
+}
+.rules-note,
+.empty {
+	background: var(--terrazzo) var(--card-2);
+	background-blend-mode: soft-light;
+}
+
+/* Into a page, the pane's plate becomes its name. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.25s;
+}
+::view-transition-group(page-plate) {
+	animation-duration: 0.45s;
+	animation-timing-function: cubic-bezier(0.3, 1, 0.3, 1);
+}
+::view-transition-old(page-plate),
+::view-transition-new(page-plate) {
+	height: 100%;
+	object-fit: contain;
+	object-position: left;
+}

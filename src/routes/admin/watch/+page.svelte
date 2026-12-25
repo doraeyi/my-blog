@@ -32,7 +32,7 @@
 	</div>
 </div>
 
-<div class="mt-6 grid gap-4 sm:grid-cols-2">
+<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 	<form
 		method="post"
 		action="?/addByTitle"
@@ -48,19 +48,19 @@
 			<input
 				name="title"
 				placeholder="片名"
-				class="flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+				class="min-w-0 flex-1 rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 				required
 			/>
 			<select
 				name="type"
-				class="rounded-lg border border-border-case bg-surface px-3 py-2 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
+				class="rounded-lg border border-border-case bg-surface py-2 pr-9 pl-3 text-sm text-ink focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"
 			>
 				<option value="movie">電影</option>
 				<option value="tv">影集</option>
 			</select>
 			<button
 				type="submit"
-				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 			>
 				<Plus class="size-4" />
 				新增
@@ -86,11 +86,11 @@
 				name="file"
 				accept=".csv"
 				required
-				class="flex-1 rounded-lg border border-border-case bg-surface px-3 py-1.5 text-sm text-ink file:mr-2 file:rounded-md file:border-0 file:bg-surface-alt file:px-2 file:py-1 file:text-xs file:font-medium file:text-ink"
+				class="min-w-0 flex-1 rounded-lg border border-border-case bg-surface px-3 py-1.5 text-sm text-ink file:mr-2 file:rounded-md file:border-0 file:bg-surface-alt file:px-2 file:py-1 file:text-xs file:font-medium file:text-ink"
 			/>
 			<button
 				type="submit"
-				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+				class="flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-strong"
 			>
 				<Upload class="size-4" />
 				匯入
@@ -101,7 +101,7 @@
 
 {#if form?.message}
 	<p
-		class="mt-3 rounded-lg border border-stamp-200 bg-stamp-50 px-3 py-2 text-sm text-stamp-600 dark:border-stamp-700 dark:bg-stamp-700/10 dark:text-stamp-300"
+		class="border-stamp-200 bg-stamp-50 dark:border-stamp-700 dark:bg-stamp-700/10 dark:text-stamp-300 mt-3 rounded-lg border px-3 py-2 text-sm text-stamp-600"
 	>
 		{form.message}
 	</p>
@@ -115,7 +115,7 @@
 			<li
 				class="flex items-center gap-1.5 {result.ok
 					? 'text-ink'
-					: 'text-stamp-500 dark:text-stamp-300'}"
+					: 'dark:text-stamp-300 text-stamp-500'}"
 			>
 				{#if result.ok}
 					<Check class="size-3.5 shrink-0 text-green-600 dark:text-green-400" />
@@ -171,7 +171,7 @@
 						method="post"
 						action="?/updateProgress"
 						use:enhance
-						class="mt-2 flex items-center gap-1.5"
+						class="mt-2 flex flex-wrap items-center gap-1.5"
 					>
 						<input type="hidden" name="id" value={watching.id} />
 						<span class="text-xs text-ink-muted">S</span>
@@ -236,7 +236,7 @@
 						<button
 							type="submit"
 							title="移除"
-							class="rounded-full p-1.5 text-ink-muted transition hover:bg-stamp-50 hover:text-stamp-500 dark:hover:bg-stamp-700/20"
+							class="hover:bg-stamp-50 dark:hover:bg-stamp-700/20 rounded-full p-1.5 text-ink-muted transition hover:text-stamp-500"
 						>
 							<Trash2 class="size-4" />
 						</button>
@@ -259,7 +259,7 @@
 		<p class="mt-3 text-sm text-ink-muted">還沒有任何紀錄。</p>
 	{/if}
 
-	<ul class="mt-3 grid gap-4 sm:grid-cols-2">
+	<ul class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
 		{#each watched as item (item.id)}
 			<li
 				class="flex gap-3 rounded-2xl border border-border-case bg-surface-alt p-3 shadow-sm transition hover:shadow-md"
@@ -309,7 +309,7 @@
 							method="post"
 							action="?/updateProgress"
 							use:enhance
-							class="mt-2 flex items-center gap-1"
+							class="mt-2 flex flex-wrap items-center gap-1"
 						>
 							<input type="hidden" name="id" value={item.id} />
 							<span class="text-[11px] text-ink-muted">S</span>
@@ -371,7 +371,7 @@
 							<button
 								type="submit"
 								title="移除"
-								class="rounded-full p-1.5 text-ink-muted transition hover:bg-stamp-50 hover:text-stamp-500 dark:hover:bg-stamp-700/20"
+								class="hover:bg-stamp-50 dark:hover:bg-stamp-700/20 rounded-full p-1.5 text-ink-muted transition hover:text-stamp-500"
 							>
 								<Trash2 class="size-3.5" />
 							</button>

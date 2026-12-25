@@ -228,7 +228,7 @@
 </div>
 
 {#if form?.message}
-	<p class="mt-4 rounded-lg border border-stamp-300 bg-stamp-50 px-3 py-2 text-sm text-stamp-600">
+	<p class="border-stamp-300 bg-stamp-50 mt-4 rounded-lg border px-3 py-2 text-sm text-stamp-600">
 		{form.message}
 	</p>
 {/if}
@@ -269,7 +269,7 @@
 					<form method="post" action="?/approve" use:enhance={track(`ok-${f.id}`)}>
 						<input type="hidden" name="id" value={f.id} />
 						<button
-							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-white hover:bg-accent-strong"
+							class="inline-flex items-center gap-1 rounded-md bg-accent px-3 py-1 text-xs font-medium text-on-accent hover:bg-accent-strong"
 						>
 							<Check class="size-3.5" /> 核准
 						</button>
@@ -341,7 +341,7 @@
 						{@render fields(f)}
 						<div class="mt-3 flex justify-end">
 							<button
-								class="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-white hover:bg-accent-strong"
+								class="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-on-accent hover:bg-accent-strong"
 							>
 								{busy === `up-${f.id}` ? '儲存中…' : '儲存'}
 							</button>
@@ -406,7 +406,7 @@
 		</div>
 		<div class="flex justify-end">
 			<button
-				class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong"
+				class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-strong"
 			>
 				{busy === 'create' ? '新增中…' : '新增'}
 			</button>

@@ -27,7 +27,7 @@
 	let {
 		comments,
 		message,
-		title = '證詞',
+		title = '留言',
 		placeholder = '留下你的想法…'
 	}: {
 		comments: Comment[];
@@ -127,11 +127,7 @@
 			>
 				取消
 			</button>
-			<button
-				type="submit"
-				disabled={sending}
-				class="flex items-center gap-1.5 rounded-sm bg-accent px-4 py-1 text-sm font-medium text-white transition hover:bg-accent-strong disabled:opacity-60"
-			>
+			<button type="submit" disabled={sending} class="btn primary">
 				<Send class="size-3.5" />
 				{sending ? '送出中…' : '回覆'}
 			</button>
@@ -144,7 +140,7 @@
 		<span class="inline-flex items-center gap-2">
 			<MessagesSquare class="size-5 text-accent" />
 			{title}
-			<span class="font-mono-hack text-sm font-normal text-ink-muted">{comments.length}</span>
+			<span class="font-mono text-sm font-normal text-ink-muted">{comments.length}</span>
 		</span>
 	</h2>
 
@@ -168,11 +164,7 @@
 			</div>
 			<div class="mt-2 flex items-center justify-between gap-3 pl-12">
 				<p class="text-xs text-ink-muted">以 {user.name} 的身分留言</p>
-				<button
-					type="submit"
-					disabled={sending}
-					class="flex items-center gap-1.5 rounded-sm bg-accent px-4 py-1.5 text-sm font-medium text-white transition hover:bg-accent-strong disabled:opacity-60"
-				>
+				<button type="submit" disabled={sending} class="btn primary">
 					<Send class="size-3.5" />
 					{sending ? '送出中…' : '送出'}
 				</button>
@@ -180,16 +172,11 @@
 		</form>
 	{:else}
 		<div
-			class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-sm border-2 border-dashed border-[#c9b48a] p-4"
+			class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border-case bg-surface p-4"
 		>
 			<p class="text-sm text-ink-muted">登入後就能留言和回覆，頭像跟暱稱會自動帶入。</p>
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- loginHref() builds an app path -->
-			<a
-				href={loginHref(`${page.url.pathname}#comments`)}
-				class="rounded-sm border border-[#b9a682] bg-[#f8f1df] px-4 py-1.5 text-sm font-medium text-ink transition hover:border-accent hover:text-accent"
-			>
-				登入留言
-			</a>
+			<a href={loginHref(`${page.url.pathname}#comments`)} class="btn primary"> 登入留言 </a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</div>
 	{/if}
@@ -199,7 +186,7 @@
 	{/if}
 
 	{#if comments.length === 0}
-		<p class="mt-8 text-center text-sm text-ink-muted">還沒有留言，成為第一個吧 ✦</p>
+		<p class="mt-8 text-center text-sm text-ink-muted">還沒有留言，來當第一個。</p>
 	{:else}
 		<ul class="mt-6 space-y-5">
 			{#each threads as { comment, replies }, i (comment.id)}
@@ -236,64 +223,10 @@
 </section>
 
 <style>
-	/* Each testimony is an index card; it straightens up and lifts when you look at it. */
-	:global(.bubble) {
-		rotate: -0.25deg;
-		transition:
-			rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-			translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-			box-shadow 0.35s;
-	}
-	:global(.bubble):hover {
-		rotate: 0deg;
-		translate: 0 -2px;
-		box-shadow: 0 18px 30px -20px rgb(40 25 10 / 0.45);
-	}
-	/* Replies hang off the comment on a red thread. */
 	.replies {
-		position: relative;
+		border-left: 2px solid var(--line);
 	}
-	.replies::before {
-		content: '';
-		position: absolute;
-		top: -0.4rem;
-		bottom: 1rem;
-		left: 0;
-		width: 1.5px;
-		background: repeating-linear-gradient(
-			var(--b-red) 0 6px,
-			color-mix(in srgb, var(--b-red) 35%, transparent) 6px 9px
-		);
-		transform-origin: top;
-		animation: thread 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
-	}
-	@keyframes thread {
-		from {
-			scale: 1 0;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.replies::before {
-			animation: none;
-		}
-		:global(.bubble) {
-			transition: none;
-		}
-	}
-	/* Landing on a comment from a notification: room for the fixed tools, and a brief red ring. */
-	.comment-anchor {
-		scroll-margin-top: 6rem;
-	}
-	.comment-anchor:target > div > :global(.bubble),
-	.comment-anchor:target > :global(.bubble) {
-		animation: found 1.8s ease-out;
-	}
-	@keyframes found {
-		from {
-			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 70%, transparent);
-		}
-		to {
-			box-shadow: 0 0 0 3px transparent;
-		}
+	.comment-anchor:target .bubble {
+		outline: 3px solid var(--accent);
 	}
 </style>
