@@ -1,0 +1,264 @@
+/*
+ * A watch. One salmon dial, blued steel, polished steel, one red hand. Pages
+ * are quiet and cool under a strip of the same dial. With the lights off the
+ * colour goes and the lume comes up.
+ */
+:root {
+	--desk: #c3c5c7;
+	--desk-lit: #ececec;
+	--on-desk: #17181b;
+	--dial: #cc9379;
+	--sun: conic-gradient(
+		from 20deg,
+		#bd8067,
+		#e2b39b 7%,
+		#c88d73 18%,
+		#bd8067 34%,
+		#c88d73 46%,
+		#e0b098 57%,
+		#c88d73 68%,
+		#bd8067 84%,
+		#bd8067
+	);
+	--bg: #f2f2f2;
+	--on-bg: #17181b;
+	--on-bg-muted: #54575d;
+	--page: #f2f2f2;
+	--card: #fafafa;
+	--card-2: #e4e5e6;
+	--ink: #17181b;
+	--muted: #54575d;
+	--line: #cbcdd0;
+	--accent: #1b356f;
+	--accent-strong: #122550;
+	--on-accent: #ffffff;
+	--link: #1b356f;
+	--star: #94502f;
+	--slab: #1b1d21;
+	--on-slab: #f2f2f2;
+	--mark: #f0c8b3;
+	--on-mark: #17181b;
+	--code-bg: #1b1d21;
+	--code-ink: #ededee;
+
+	--bar: transparent;
+	--on-bar: #17161a;
+	--on-band: #17161a;
+	--menu: #dcdddf;
+	--on-menu: #17181b;
+	--foot: #dfe0e2;
+	--on-foot: #17181b;
+
+	--shadow: none;
+	--shadow-up: 0 14px 34px rgb(20 22 28 / 0.18);
+	--radius-card: 3px;
+	--radius-btn: 3px;
+	--radius-chip: 3px;
+
+	--sk-font-display: 'Jost', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 400;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--desk: #08090a;
+	--desk-lit: #17191c;
+	--on-desk: #e8eaec;
+	--dial: #1a1614;
+	--sun: conic-gradient(
+		from 20deg,
+		#171312,
+		#2f2521 7%,
+		#1c1715 18%,
+		#171312 34%,
+		#1c1715 46%,
+		#2d2420 57%,
+		#1c1715 68%,
+		#171312 84%,
+		#171312
+	);
+	--bg: #0e1012;
+	--on-bg: #e8eaec;
+	--on-bg-muted: #a2a8ae;
+	--page: #0e1012;
+	--card: #171a1d;
+	--card-2: #22262a;
+	--ink: #e8eaec;
+	--muted: #a2a8ae;
+	--line: #32373d;
+	--accent: #9df0cf;
+	--accent-strong: #c1f7e2;
+	--on-accent: #06231a;
+	--link: #9df0cf;
+	--star: #e0a78c;
+	--slab: #060708;
+	--mark: #1d5a45;
+	--on-mark: #f0fff9;
+	--code-bg: #060708;
+	--on-bar: #e8eaec;
+	--on-band: #e8eaec;
+	--menu: #14171a;
+	--on-menu: #e8eaec;
+	--foot: #14171a;
+	--on-foot: #e8eaec;
+}
+
+/* ───────── Page tops: the name sits at the foot of the band ───────── */
+.page {
+	overflow-x: clip;
+}
+.page-head {
+	position: relative;
+	padding-block: 0 1.5rem;
+}
+.page:not(:has(> .about)) .page-head {
+	margin-top: -9rem;
+}
+.page-name {
+	display: grid;
+	align-content: end;
+	height: 9rem;
+	padding-bottom: 1.4rem;
+	color: var(--on-band);
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 6vw, 4.25rem);
+	font-weight: var(--display-weight);
+	letter-spacing: 0.06em;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+.page-name.long {
+	font-size: clamp(1.6rem, 4.4vw, 2.75rem);
+	letter-spacing: 0.02em;
+}
+.page-desc {
+	margin-top: 1.75rem;
+	font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+}
+.page:has(> .back-link):has(.page-head) > .back-link {
+	position: absolute;
+	z-index: 2;
+	margin-top: 2.5rem;
+}
+.about .page-name {
+	height: auto;
+	padding-bottom: 0.5rem;
+	color: var(--ink);
+}
+.about .page-head {
+	padding-bottom: 0.5rem;
+}
+.page .pt-28 {
+	padding-top: 2rem;
+}
+.page-head .finder input {
+	width: 100%;
+	min-width: 0;
+}
+
+/* ───────── Lists: type and hairlines, no boxes ───────── */
+.files,
+.slips {
+	gap: 0;
+	border-top: 1px solid var(--line);
+}
+.file,
+.slip {
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: none;
+	padding: 1.5rem 0;
+}
+.file-title {
+	font-weight: 600;
+	transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.file:hover .file-title {
+	color: var(--link);
+	translate: 0.4rem 0;
+}
+.file-kind,
+.post-kind {
+	color: var(--link);
+	font-weight: 500;
+}
+.month-no {
+	font-size: 2.6rem;
+}
+.month-rule {
+	height: 0;
+}
+.cats {
+	gap: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+.cat {
+	padding: 0;
+	font-weight: 500;
+	border-radius: 0;
+	border-bottom: 1px solid transparent;
+	color: var(--muted);
+}
+.cat:hover {
+	background: none;
+	color: var(--ink);
+}
+.cat.is-on {
+	background: none;
+	border-color: currentColor;
+	color: var(--ink);
+}
+.projects {
+	gap: 0 3rem;
+}
+.project {
+	min-height: 11rem;
+	padding: 1.6rem 0;
+	border-width: 1px 0 0;
+	border-radius: 0;
+	background: none;
+}
+.project:hover .project-title {
+	color: var(--link);
+}
+.index-card,
+.side,
+.rel {
+	background: var(--card);
+}
+.finder input {
+	border-width: 0 0 1px;
+	border-color: var(--muted);
+	border-radius: 0;
+	background: none;
+	padding-inline: 0;
+}
+.finder input:focus {
+	border-color: var(--accent);
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+.tool-chip,
+.rules-note {
+	background: var(--card-2);
+}
+@media (prefers-reduced-motion: reduce) {
+	.file-title {
+		transition: none;
+	}
+	.file:hover .file-title {
+		translate: none;
+	}
+}
+
+:root .bar:not(.onHome) {
+	background: var(--dial);
+}
+.page-name {
+	font-weight: 300;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.4s;
+}

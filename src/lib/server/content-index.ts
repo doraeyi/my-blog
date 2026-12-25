@@ -30,7 +30,7 @@ export interface ContentEntry {
 }
 
 export const kindLabel: Record<EntryKind, string> = {
-	blog: '文章',
+	blog: '長文',
 	article: '技術文章',
 	mood: '心情'
 };

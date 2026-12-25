@@ -52,7 +52,7 @@
 					<input type="hidden" name="id" value={comment.id} />
 					<button
 						type="submit"
-						class="flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600 dark:text-stamp-300 dark:hover:text-stamp-200"
+						class="dark:text-stamp-300 dark:hover:text-stamp-200 flex items-center gap-1 text-sm text-stamp-500 hover:text-stamp-600"
 					>
 						<Trash2 class="size-3.5" /> 刪除
 					</button>
