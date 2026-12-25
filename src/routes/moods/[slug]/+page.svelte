@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { mermaidDiagrams } from '$lib/actions/mermaid';
 	import { inkReveal } from '$lib/actions/ink';
-	import CaseClosed from '$lib/components/CaseClosed.svelte';
+	import PostEnd from '$lib/components/PostEnd.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import CommentThread from '$lib/components/CommentThread.svelte';
-	import CaseHeader from '$lib/components/CaseHeader.svelte';
+	import PostHeader from '$lib/components/PostHeader.svelte';
 	import SeriesBox from '$lib/components/SeriesBox.svelte';
 	import PostFooterNav from '$lib/components/PostFooterNav.svelte';
 	import LikeButton from '$lib/components/LikeButton.svelte';
@@ -36,7 +36,7 @@
 	<div class="w-full max-w-3xl min-w-0">
 		<article class="min-w-0">
 			<div>
-				<CaseHeader
+				<PostHeader
 					kind="mood"
 					title={data.post.title}
 					date={data.post.createdAt.toLocaleDateString('zh-TW')}
@@ -65,7 +65,7 @@
 				{@html data.bodyHtml}
 			</section>
 
-			<CaseClosed />
+			<PostEnd />
 
 			<div class="mt-2 flex flex-wrap items-center justify-center gap-5">
 				<LikeButton liked={data.liked} count={data.likeCount} signedIn={!!data.user} />

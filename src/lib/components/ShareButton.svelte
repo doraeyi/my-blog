@@ -1,7 +1,4 @@
-<!--
-	Passing the file on: the phone's share sheet where there is one, otherwise
-	the link is copied and the slip says so.
--->
+<!-- The phone's share sheet where there is one, otherwise the link is copied. -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import Share from '@lucide/svelte/icons/share-2';
@@ -32,40 +29,10 @@
 	}
 </script>
 
-<button type="button" class="share" onclick={share} aria-live="polite">
+<button type="button" class="btn" onclick={share} aria-live="polite">
 	{#if copied}
 		<Check class="size-4" aria-hidden="true" />已複製連結
 	{:else}
-		<Share class="size-4" aria-hidden="true" />轉寄這份檔案
+		<Share class="size-4" aria-hidden="true" />轉寄這篇文章
 	{/if}
 </button>
-
-<style>
-	.share {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		padding: 0.45rem 0.9rem;
-		border: 1px dashed rgb(60 40 20 / 0.35);
-		border-radius: 2px;
-		background: rgb(255 252 240 / 0.6);
-		color: var(--color-case-800);
-		font-size: 0.85rem;
-		rotate: -1deg;
-		transition:
-			rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-			border-color 0.2s,
-			color 0.2s;
-	}
-	.share:hover,
-	.share:focus-visible {
-		border-color: var(--color-accent);
-		color: var(--color-accent);
-		rotate: 0deg;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.share {
-			transition: none;
-		}
-	}
-</style>

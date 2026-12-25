@@ -1,0 +1,255 @@
+/*
+ * Ten volumes in indigo cloth with foil titles. The room is pale and plain so
+ * the cloth is the only colour; each page opens on a stretch of its own volume.
+ */
+:root {
+	--wall: #c8ccd0;
+	--wall-lit: #eceeef;
+	--on-wall: #141d2a;
+	--foil: linear-gradient(
+		100deg,
+		#c9a866,
+		#f8e9c4 18%,
+		#d5b578 32%,
+		#f3dfb0 48%,
+		#c6a562 62%,
+		#fbf0d3 78%,
+		#d0b073
+	);
+	--bg: #f1f2f3;
+	--on-bg: #151d29;
+	--on-bg-muted: #515b68;
+	--page: #f1f2f3;
+	--card: #f9fafa;
+	--card-2: #e2e6ea;
+	--ink: #151d29;
+	--muted: #515b68;
+	--line: #c8ced5;
+	--accent: #274564;
+	--accent-strong: #1a3049;
+	--on-accent: #f6ecd4;
+	--link: #2a5276;
+	--star: #7d5d1c;
+	--slab: #17273d;
+	--on-slab: #f1f2f3;
+	--mark: #ecd9ae;
+	--on-mark: #151d29;
+	--code-bg: #152236;
+	--code-ink: #edf0f3;
+
+	--bar: transparent;
+	--on-bar: #fbf4e2;
+	--on-band: #f3dfb0;
+	--menu: #17273d;
+	--on-menu: #f4ead2;
+	--foot: #17273d;
+	--on-foot: #f4ead2;
+
+	--shadow: none;
+	--shadow-up: 0 14px 34px rgb(15 25 40 / 0.2);
+	--radius-card: 2px;
+	--radius-btn: 2px;
+	--radius-chip: 2px;
+
+	--sk-font-display: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 600;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--wall: #0a0d12;
+	--wall-lit: #171c24;
+	--on-wall: #e9ecef;
+	--bg: #0f141b;
+	--on-bg: #e6eaee;
+	--on-bg-muted: #a0abb7;
+	--page: #0f141b;
+	--card: #171e27;
+	--card-2: #212b37;
+	--ink: #e6eaee;
+	--muted: #a0abb7;
+	--line: #303c4a;
+	--accent: #e5c98e;
+	--accent-strong: #f3dfb0;
+	--on-accent: #151d29;
+	--link: #e5c98e;
+	--star: #e5c98e;
+	--slab: #090d13;
+	--mark: #5c4a22;
+	--on-mark: #fbf4e2;
+	--code-bg: #090d13;
+	--menu: #111a26;
+	--foot: #111a26;
+}
+
+/* ───────── Page tops: the name sits at the foot of the band ───────── */
+.page {
+	overflow-x: clip;
+}
+.page-head {
+	position: relative;
+	padding-block: 0 1.5rem;
+}
+.page:not(:has(> .about)) .page-head {
+	margin-top: -9rem;
+}
+.page-name {
+	display: grid;
+	align-content: end;
+	height: 9rem;
+	padding-bottom: 1.4rem;
+	color: var(--on-band);
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 6vw, 4.25rem);
+	font-weight: var(--display-weight);
+	letter-spacing: 0.06em;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+.page-name.long {
+	font-size: clamp(1.6rem, 4.4vw, 2.75rem);
+	letter-spacing: 0.02em;
+}
+.page-desc {
+	margin-top: 1.75rem;
+	font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+}
+.page:has(> .back-link):has(.page-head) > .back-link {
+	position: absolute;
+	z-index: 2;
+	margin-top: 2.5rem;
+}
+.about .page-name {
+	height: auto;
+	padding-bottom: 0.5rem;
+	color: var(--ink);
+}
+.about .page-head {
+	padding-bottom: 0.5rem;
+}
+.page .pt-28 {
+	padding-top: 2rem;
+}
+.page-head .finder input {
+	width: 100%;
+	min-width: 0;
+}
+
+/* ───────── Lists: type and hairlines, no boxes ───────── */
+.files,
+.slips {
+	gap: 0;
+	border-top: 1px solid var(--line);
+}
+.file,
+.slip {
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: none;
+	padding: 1.5rem 0;
+}
+.file-title {
+	font-weight: 600;
+	transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.file:hover .file-title {
+	color: var(--link);
+	translate: 0.4rem 0;
+}
+.file-kind,
+.post-kind {
+	color: var(--link);
+	font-weight: 500;
+}
+.month-no {
+	font-size: 2.6rem;
+}
+.month-rule {
+	height: 0;
+}
+.cats {
+	gap: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+.cat {
+	padding: 0;
+	font-weight: 500;
+	border-radius: 0;
+	border-bottom: 1px solid transparent;
+	color: var(--muted);
+}
+.cat:hover {
+	background: none;
+	color: var(--ink);
+}
+.cat.is-on {
+	background: none;
+	border-color: currentColor;
+	color: var(--ink);
+}
+.projects {
+	gap: 0 3rem;
+}
+.project {
+	min-height: 11rem;
+	padding: 1.6rem 0;
+	border-width: 1px 0 0;
+	border-radius: 0;
+	background: none;
+}
+.project:hover .project-title {
+	color: var(--link);
+}
+.index-card,
+.side,
+.rel {
+	background: var(--card);
+}
+.finder input {
+	border-width: 0 0 1px;
+	border-color: var(--muted);
+	border-radius: 0;
+	background: none;
+	padding-inline: 0;
+}
+.finder input:focus {
+	border-color: var(--accent);
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+.tool-chip,
+.rules-note {
+	background: var(--card-2);
+}
+@media (prefers-reduced-motion: reduce) {
+	.file-title {
+		transition: none;
+	}
+	.file:hover .file-title {
+		translate: none;
+	}
+}
+
+.bar:not(.onHome, .atTop) {
+	background: var(--menu);
+}
+.bar.bar.onHome {
+	color: var(--on-wall);
+}
+/* The page's name is stamped in the same foil as the rules under it. */
+.page-head .page-name {
+	padding-bottom: 2.4rem;
+}
+.page:not(:has(> .about)) .page-name {
+	width: fit-content;
+	background: var(--foil) var(--glint, 20%) 0 / 300% 100%;
+	background-clip: text;
+	color: transparent;
+}
+.portrait {
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.45s;
+}
