@@ -14,7 +14,7 @@
 	const faq = [
 		{
 			q: '這裡是什麼地方？',
-			a: `${SITE_DESCRIPTION} 技術文章、心情、碎念、作品和追劇紀錄都放在這。`
+			a: `${SITE_DESCRIPTION} 技術文章、心情、筆記、作品和追劇紀錄都放在這。`
 		},
 		{
 			q: '網站用什麼做的？',
@@ -41,12 +41,11 @@
 	let open = $state<number | null>(0);
 </script>
 
-<Seo title="本站說明" description="關於這個網站：怎麼做的、放了什麼。" />
+<Seo title="這個網站怎麼做的" description="關於這個網站：怎麼做的、放了什麼。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
 	<PageHeader
-		title="本站說明"
-		stamp="公開"
+		title="這個網站怎麼做的"
 		description="一個前端工程師的個人空間：寫技術、記生活，也拿來實驗各種介面想法。"
 	/>
 
@@ -86,12 +85,13 @@
 
 	<p class="mt-8 text-sm text-ink-muted" use:reveal={{ delay: 120 }}>
 		繼續瞭解：
-		<a href={resolve('/history')} class="text-accent underline-offset-4 hover:underline">結案紀錄</a
+		<a href={resolve('/history')} class="text-accent underline-offset-4 hover:underline"
+			>網站改版史</a
 		>
 		— 站點走過的路
 	</p>
 
-	<!-- Only when someone has written here; new notes go to the guestbook (證詞). -->
+	<!-- Only when someone has written here; new notes go to the guestbook . -->
 	{#if data.comments.length}
 		<CommentThread comments={data.comments} message={form?.message} />
 	{/if}

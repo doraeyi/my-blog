@@ -196,9 +196,9 @@ function mailApplicant(
 		},
 		approved: {
 			subject: `友鏈申請通過：${f.name}`,
-			heading: '歡迎加入線人名單',
+			heading: '歡迎加入友站',
 			lines: [
-				'你的網站已經掛上 Liam 偵探手記的友鏈頁了。',
+				'你的網站已經掛上 Liam 的部落格的友鏈頁了。',
 				'如果有填 RSS，你的新文章也會出現在朋友圈。之後有任何資料要改，回信告訴我就好。'
 			],
 			button: '看看你的卡片'
@@ -226,7 +226,7 @@ function mailApplicant(
 				label: copy.button,
 				href: what === 'approved' ? `${SITE_ORIGIN}/friends` : statusUrl
 			},
-			footer: '這封信是因為你在 Liam 偵探手記申請了友鏈。'
+			footer: '這封信是因為你在 Liam 的部落格申請了友鏈。'
 		})
 	}).catch((err) => console.warn('[friends] mail failed:', err?.message ?? err));
 }

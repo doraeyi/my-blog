@@ -36,10 +36,10 @@
 	);
 </script>
 
-<Seo title="案件時間軸" description="文章、心情、作品與追劇，依時間排列的完整紀錄。" />
+<Seo title="時間軸" description="文章、心情、作品與追劇，依時間排列的完整紀錄。" />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="案件時間軸" stamp="編年" description={`共 ${data.total} 筆紀錄`} />
+	<PageHeader title="時間軸" description={`共 ${data.total} 筆紀錄`} />
 
 	<div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="篩選類型">
 		{#each [['all', '全部'], ...Object.entries(kinds).map( ([k, v]) => [k, v.label] )] as [key, label] (key)}
@@ -48,7 +48,7 @@
 				onclick={() => (filter = key as TimelineKind | 'all')}
 				aria-pressed={filter === key}
 				class="rounded-full border px-3 py-1 text-sm transition {filter === key
-					? 'border-accent bg-accent text-white'
+					? 'border-accent bg-accent text-on-accent'
 					: 'border-border-case bg-surface/80 text-ink-muted hover:text-ink'}"
 			>
 				{label}
@@ -63,7 +63,7 @@
 			</h2>
 			{#each year.months as month (month.month)}
 				<div class="mt-6 grid grid-cols-[3.5rem_1fr] gap-4">
-					<p class="pt-0.5 font-mono-hack text-sm text-accent">
+					<p class="pt-0.5 font-mono text-sm text-accent">
 						{String(month.month).padStart(2, '0')} 月
 					</p>
 					<ol class="relative space-y-3 border-l border-dashed border-border-case pl-6">
@@ -78,7 +78,7 @@
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- path comes from the server-built index -->
 								<a href={item.path} class="group flex flex-wrap items-baseline gap-x-3">
 									<span class="text-ink transition group-hover:text-accent">{item.title}</span>
-									<span class="font-mono-hack text-xs text-ink-muted">
+									<span class="font-mono text-xs text-ink-muted">
 										{K.label} · {item.date.getDate()} 日
 									</span>
 								</a>

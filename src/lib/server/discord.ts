@@ -13,11 +13,11 @@ import { listEntries } from '$lib/server/content-index';
  */
 
 const PAGE_TITLES: Record<string, string> = {
-	'/messages': '證詞（留言板）',
-	'/friends': '線人名單',
+	'/messages': '留言板',
+	'/friends': '友站',
 	'/friends/circle': '朋友圈',
 	'/about-site': '本站說明',
-	'/history': '結案紀錄'
+	'/history': '網站改版史'
 };
 
 // One like ping per person per thing in this window, so toggling a heart on

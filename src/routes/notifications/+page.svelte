@@ -11,7 +11,7 @@
 <Seo title="通知" noindex />
 
 <div class="mx-auto max-w-3xl px-6 pb-16">
-	<PageHeader title="通知" stamp="收件" description="有人回覆你的留言時，會出現在這裡。" />
+	<PageHeader title="通知" description="有人回覆你的留言時，會出現在這裡。" />
 
 	{#if data.items.length === 0}
 		<p class="text-sm text-ink-muted">目前沒有通知。</p>
@@ -36,7 +36,7 @@
 								{n.excerpt}
 							</p>
 						{/if}
-						<time class="mt-2 block font-mono-hack text-xs text-case-700">
+						<time class="mt-2 block font-mono text-xs text-case-700">
 							{timeAgo(n.createdAt)}
 						</time>
 					</a>

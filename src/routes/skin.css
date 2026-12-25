@@ -1,0 +1,238 @@
+/*
+ * A dry garden. Grey gravel, dark rock, a little moss, and one low light:
+ * late sun by day, the moon with the lights off. The colour is all in the
+ * garden; pages are plain paper under it, set in type and hairlines.
+ */
+:root {
+	--sand: #cbc9c3;
+	--on-sand: #17191a;
+	--bg: #f1f1ee;
+	--on-bg: #1c1e1f;
+	--on-bg-muted: #55585a;
+	--page: #f1f1ee;
+	--card: #f8f8f6;
+	--card-2: #e4e4df;
+	--ink: #1c1e1f;
+	--muted: #55585a;
+	--line: #c9c9c3;
+	--accent: #46542a;
+	--accent-strong: #333f1c;
+	--on-accent: #f8f8f3;
+	--link: #46542a;
+	--star: #7d6114;
+	--slab: #222526;
+	--on-slab: #f1f1ee;
+	--mark: #cfd8b4;
+	--on-mark: #1c1e1f;
+	--code-bg: #222526;
+	--code-ink: #eeeeea;
+
+	--bar: transparent;
+	--on-bar: var(--on-sand);
+	--on-band: var(--on-sand);
+	--menu: #dbd9d4;
+	--on-menu: #17191a;
+	--foot: #dddcd7;
+	--on-foot: #1c1e1f;
+
+	--shadow: none;
+	--shadow-up: 0 14px 34px rgb(25 28 30 / 0.18);
+	--radius-card: 2px;
+	--radius-btn: 2px;
+	--radius-chip: 2px;
+
+	--sk-font-display: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+	--sk-font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	--sk-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+	--display-weight: 500;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--sand: #22272f;
+	--on-sand: #eef1f5;
+	--bg: #14171b;
+	--on-bg: #e6e8ea;
+	--on-bg-muted: #a5abb2;
+	--page: #14171b;
+	--card: #1c2026;
+	--card-2: #272c33;
+	--ink: #e6e8ea;
+	--muted: #a5abb2;
+	--line: #363c45;
+	--accent: #b4c48a;
+	--accent-strong: #c9d7a4;
+	--on-accent: #171c0c;
+	--link: #bccb95;
+	--star: #dcc06a;
+	--slab: #0c0e11;
+	--mark: #4b5a2c;
+	--on-mark: #f3f5ec;
+	--code-bg: #0c0e11;
+	--menu: #1b1f25;
+	--on-menu: #eef1f5;
+	--foot: #1b1f25;
+	--on-foot: #e6e8ea;
+}
+
+/* ───────── Page tops: the name sits at the foot of the band ───────── */
+.page {
+	overflow-x: clip;
+}
+.page-head {
+	position: relative;
+	padding-block: 0 1.5rem;
+}
+.page:not(:has(> .about)) .page-head {
+	margin-top: -9rem;
+}
+.page-name {
+	display: grid;
+	align-content: end;
+	height: 9rem;
+	padding-bottom: 1.4rem;
+	color: var(--on-band);
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 6vw, 4.25rem);
+	font-weight: var(--display-weight);
+	letter-spacing: 0.06em;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+.page-name.long {
+	font-size: clamp(1.6rem, 4.4vw, 2.75rem);
+	letter-spacing: 0.02em;
+}
+.page-desc {
+	margin-top: 1.75rem;
+	font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+}
+.page:has(> .back-link):has(.page-head) > .back-link {
+	position: absolute;
+	z-index: 2;
+	margin-top: 2.5rem;
+}
+.about .page-name {
+	height: auto;
+	padding-bottom: 0.5rem;
+	color: var(--ink);
+}
+.about .page-head {
+	padding-bottom: 0.5rem;
+}
+.page .pt-28 {
+	padding-top: 2rem;
+}
+.page-head .finder input {
+	width: 100%;
+	min-width: 0;
+}
+
+/* ───────── Lists: type and hairlines, no boxes ───────── */
+.files,
+.slips {
+	gap: 0;
+	border-top: 1px solid var(--line);
+}
+.file,
+.slip {
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: none;
+	padding: 1.5rem 0;
+}
+.file-title {
+	font-weight: 600;
+	transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.file:hover .file-title {
+	color: var(--link);
+	translate: 0.4rem 0;
+}
+.file-kind,
+.post-kind {
+	color: var(--link);
+	font-weight: 500;
+}
+.month-no {
+	font-size: 2.6rem;
+}
+.month-rule {
+	height: 0;
+}
+.cats {
+	gap: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+.cat {
+	padding: 0;
+	font-weight: 500;
+	border-radius: 0;
+	border-bottom: 1px solid transparent;
+	color: var(--muted);
+}
+.cat:hover {
+	background: none;
+	color: var(--ink);
+}
+.cat.is-on {
+	background: none;
+	border-color: currentColor;
+	color: var(--ink);
+}
+.projects {
+	gap: 0 3rem;
+}
+.project {
+	min-height: 11rem;
+	padding: 1.6rem 0;
+	border-width: 1px 0 0;
+	border-radius: 0;
+	background: none;
+}
+.project:hover .project-title {
+	color: var(--link);
+}
+.index-card,
+.side,
+.rel {
+	background: var(--card);
+}
+.finder input {
+	border-width: 0 0 1px;
+	border-color: var(--muted);
+	border-radius: 0;
+	background: none;
+	padding-inline: 0;
+}
+.finder input:focus {
+	border-color: var(--accent);
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+.tool-chip,
+.rules-note {
+	background: var(--card-2);
+}
+@media (prefers-reduced-motion: reduce) {
+	.file-title {
+		transition: none;
+	}
+	.file:hover .file-title {
+		translate: none;
+	}
+}
+
+/* Off the garden the bar needs its own ground once the page scrolls under it. */
+.bar:not(.onHome, .atTop) {
+	background: color-mix(in srgb, var(--sand) 90%, transparent);
+	backdrop-filter: blur(10px);
+}
+.portrait {
+	filter: grayscale(0.35);
+}
+
+/* The light stays where it is; only the ground changes. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.5s;
+}

@@ -3,7 +3,7 @@ import { integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlit
 import { user } from './auth.schema';
 
 /** A project written up as a closed case: what was wrong, how it was traced, what fixed it. */
-export interface CaseReport {
+export interface ProjectReport {
 	/** One line: the project's purpose or the brief. */
 	brief: string;
 	/** Liam's part in it (solo, frontend lead, …). */
@@ -90,8 +90,8 @@ export const project = sqliteTable(
 		description: text('description'),
 		homepageUrl: text('homepage_url'),
 		readmeHtml: text('readme_html'),
-		/** Hand-written 結案報告 (Markdown per section); null until written in the admin. */
-		caseReport: text('case_report', { mode: 'json' }).$type<CaseReport | null>(),
+		/** Hand-written 專案回顧 (Markdown per section); null until written in the admin. */
+		caseReport: text('case_report', { mode: 'json' }).$type<ProjectReport | null>(),
 		starCount: integer('star_count').notNull().default(0),
 		lastSyncedAt: integer('last_synced_at', { mode: 'timestamp' }),
 		createdAt: integer('created_at', { mode: 'timestamp' })
@@ -243,7 +243,7 @@ export const watchItemCastRelations = relations(watchItemCast, ({ one }) => ({
 
 export * from './auth.schema';
 
-// 碎念 — short, title-less posts (a thought, a link, a one-liner). Published as
+// 筆記 — short, title-less posts (a thought, a link, a one-liner). Published as
 // soon as they're written; there's no draft state for something this small.
 export const thought = sqliteTable('thought', {
 	id: text('id')
@@ -256,7 +256,7 @@ export const thought = sqliteTable('thought', {
 		.$defaultFn(() => new Date())
 });
 
-// 線人名單 — friend links. Visitors apply through /friends (status "pending"),
+// 友站 — friend links. Visitors apply through /friends (status "pending"),
 // the owner approves or rejects in /admin/friends. The health fields are kept
 // up to date by the periodic check in friends-service.
 export const friend = sqliteTable('friend', {
