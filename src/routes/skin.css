@@ -148,6 +148,8 @@ main:has(> .one) {
 	font-size: clamp(1.15rem, 2vw, 1.45rem);
 }
 .page-head .finder input {
+	width: 100%;
+	min-width: 0;
 	border: 0;
 	border-bottom: 3px solid currentColor;
 	padding-inline: 0;
