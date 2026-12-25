@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+A dry garden: ten rocks in raked gravel, one for each page. Moving across the homepage rakes the sand.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,8 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One material world, held back: gravel, rock, a little moss, and one low light. Colour stays in the garden; pages are plain paper, type and hairlines. Replaces the detective's-notebook identity (user request, 2026-12-25).
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
