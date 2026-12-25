@@ -84,6 +84,13 @@
 		if (from === to) return;
 		const root = document.documentElement;
 		root.dataset.nav = to === '/' ? 'out' : from === '/' ? 'into' : 'turn';
+		// The plate that opened the page turns into the page's title.
+		const plate =
+			from === '/' &&
+			[...document.querySelectorAll<HTMLElement>('.window .pane')]
+				.find((p) => p.getAttribute('href') === to)
+				?.querySelector<HTMLElement>('.plate');
+		if (plate) plate.style.viewTransitionName = 'page-plate';
 		return new Promise((resolve) => {
 			const t = document.startViewTransition(async () => {
 				resolve();

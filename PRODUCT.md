@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+A window in a Taiwanese flat: every page is a pane of wrought-iron grille, and the view outside keeps Taiwan time.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One idea, carried through: iron grille for structure, blue enamel plates for names, the real time of day outside. Replaces the detective's-notebook identity (user request, 2026-12-25).
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
