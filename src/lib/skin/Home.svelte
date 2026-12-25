@@ -197,6 +197,7 @@
 		line-height: 1;
 	}
 	.note {
+		text-wrap: balance;
 		min-height: 5.2em;
 		margin-top: 1rem;
 		line-height: 1.7;
