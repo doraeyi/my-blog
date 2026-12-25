@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+A mechanical watch that tells the real time. Each hour on the dial is a page, and a red hand swings to the one being pointed at.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,8 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One object, made carefully: a salmon dial, blued and polished steel, one red hand; lume when the lights go off. Pages are quiet and cool under a strip of the same dial. Replaces the detective's-notebook identity (user request, 2026-12-25).
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
