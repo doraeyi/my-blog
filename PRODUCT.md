@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+A Taiwanese stir-fry place: the wall is papered with handwritten specials, the order slip is the navigation.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,8 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One idea, carried through: what is new goes on the wall as a paper strip; where to go is ticked on the order slip. Replaces the detective's-notebook identity (user request, 2026-12-25).
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
