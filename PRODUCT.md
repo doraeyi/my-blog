@@ -18,7 +18,7 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Positioning
 
-{{POSITION}}
+Ten cloth-bound volumes in one indigo, pale to nearly black, one for each page. The foil titles catch the light as the pointer moves.
 
 ## Capabilities and Constraints
 
@@ -28,7 +28,8 @@ Liam's personal site: a frontend engineer (MSI) publishing technical articles, l
 
 ## Brand Commitments
 
-{{BRAND}}
+- One colour, one metal: indigo cloth and foil. Each page opens on a stretch of its own volume's cloth with its name stamped in foil. Replaces the detective's-notebook identity (user request, 2026-12-25).
+
 - User wants strong motion and rich 3D at koimsurai.com's level of intensity, with a lighter fallback on phones.
 
 ## Evidence on Hand
